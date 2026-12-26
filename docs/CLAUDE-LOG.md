@@ -1,5 +1,10 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-26 Trailer
+- The owner asked for a trailer with its own music to share the site. 38 seconds, wide and tall: `public/video/trailer-*.mp4`, a "Watch the trailer" button in the opening, and `/trailer` to share. Nothing downloads before the tap.
+- Made by `tools/trailer/`: `ride.cjs` and `drive.cjs` film the site, `captions.cjs` draws the words, `audio.py` plays the site's own tune at 120 beats a minute, `cut.py` puts it together. One bar is 2 seconds, so keep cuts on whole bars. Film it again when a scene in it changes.
+- "what if i were to have power to change my country in 10 years?" and "welcome to my manifesto" are the owner's own words. Don't reword them.
+
 ## 2026-12-26 Shop lots, a real neighbourhood, and films that play by themselves
 - New `/jalan-kita#shops` from the owner's Seri Iskandar story. Renders: `blender/scripts/integration/visions.py shops-now|shops-then`.
 - Ride map: the masjid sits beside the houses with its own way in, flats behind the railway have a road to the station, and the KL street goes round a block instead of ending at a roundabout. Cars there now keep left.

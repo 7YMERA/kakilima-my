@@ -60,7 +60,7 @@ async function open(url, { w = 1440, h = 900, reduce = true, wait = 5000 } = {})
 }
 
 // ── suites ─────────────────────────────────────────────────────────────────
-const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses'];
+const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses'];
 
 async function suitePages() {
   for (const url of PAGES) for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -122,6 +122,16 @@ async function suiteKeyboard() {
 
 // Popovers, dialogs: open, Escape closes, focus returns to the opener.
 async function suiteDialogs() {
+  const h = await open('', { wait: 2500 });
+  console.log('dialogs  trailer');
+  ok('trailer downloads nothing before the tap', await h.evaluate(() => !document.querySelector('.trailer-box video').src));
+  await h.focus('.ride-trailer'); await h.keyboard.press('Enter'); await h.waitForTimeout(2500);
+  const tr = await h.evaluate(() => { const v = document.querySelector('.trailer-box video'); return { open: v.closest('dialog').open, t: v.currentTime, muted: v.muted, wide: v.videoWidth, secs: Math.round(v.duration) }; });
+  ok('trailer opens and plays with sound', tr.open && tr.t > 0 && !tr.muted && tr.wide > 0 && tr.secs === 38, JSON.stringify(tr));
+  await h.keyboard.press('Escape'); await h.waitForTimeout(300);
+  ok('Escape closes and stops the trailer', await h.evaluate(() => { const v = document.querySelector('.trailer-box video'); return !v.closest('dialog').open && v.paused; }));
+  ok('focus returns to the trailer button', await h.evaluate(() => document.activeElement.classList.contains('ride-trailer')));
+  await h.close2();
   const p = await open('3d/klang-valley', { wait: 4000 });
   console.log('dialogs  landing');
   for (const [btn, pop, label] of [['#v2-music-menu-btn', '#v2-music-popover', 'music popover'], ['#v2-dock-share', '#v2-share-popover', 'share popover']]) {
@@ -261,15 +271,16 @@ async function suiteContrastOver3D() {
 async function suiteLinks() {
   console.log('links');
   const browser = await chromium.launch(LAUNCH); const p = await (await browser.newContext()).newPage();
-  const info = new Map(), queue = ['/'];
+  const info = new Map(), files = new Set(), queue = ['/']; // files: downloads, which have to load but aren't pages
   while (queue.length) {
     const url = queue.shift(); if (info.has(url)) continue;
     const r = await p.goto(base.slice(0, -1) + url, { waitUntil: 'domcontentloaded' });
     if (url.startsWith('/3d/')) await p.waitForSelector('.sm-btn', { state: 'attached', timeout: 15000 }).catch(() => {});
     const d = await p.evaluate(() => ({ ids: [...document.querySelectorAll('[id]')].map((e) => e.id), links: [...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin).map((a) => [a.pathname, decodeURIComponent(a.hash.slice(1))]), bare: [...document.querySelectorAll('a[target=_blank]')].filter((a) => !/noopener/.test(a.rel)).length }));
     info.set(url, { status: r.status(), end: new URL(p.url()).pathname, ...d });
-    for (const [to] of d.links) if (!info.has(to) && !queue.includes(to)) queue.push(to);
+    for (const [to] of d.links) if (/\.\w+$/.test(to)) files.add(to); else if (!info.has(to) && !queue.includes(to)) queue.push(to);
   }
+  for (const u of files) { const r = await p.request.head(base.slice(0, -1) + u); ok(`${u} loads`, r.status() === 200, r.status()); }
   await browser.close();
   const all = [...info.keys()];
   for (const [url, d] of info) {

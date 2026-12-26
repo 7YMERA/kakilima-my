@@ -33,6 +33,7 @@ export const menu: { title: string; pages: Page[] }[] = [
   {
     title: "Who’s behind it",
     pages: [
+      { href: "/trailer", text: "Trailer", note: "All of it in 38 seconds" },
       { href: "/people", text: "People", note: "They were doing this first" },
       { href: "/early-days", text: "Early days", note: "How both sites looked before" },
       { href: "/about", text: "About", note: "Me, and the name" },
@@ -49,7 +50,7 @@ export const navLinks = ["/jalan-kita", "/oku-safety", "/ideas", "/clean-energy"
 /** The reading order, for the previous and next stops. */
 export const route: Page[] = [
   { href: "/", text: "KakiLima", note: "Back to the start" },
-  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/about"].map(
+  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
     (h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!,
   ),
 ];
