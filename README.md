@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://kakilima-my.vercel.app/"><b>Take the ride</b></a> ·
+  <a href="https://kakilima-my.vercel.app/trailer">Watch the trailer</a> ·
   <a href="https://kakilima-my.vercel.app/jalan-kita">Read the plan</a> ·
   <a href="https://kakilima-my.vercel.app/3d/map">Explore the 3D map</a>
 </p>
