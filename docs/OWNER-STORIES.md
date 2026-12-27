@@ -24,6 +24,7 @@ These are first-hand experiences from the owner. Every design choice on the site
 | Cars climb the sidewalk | `/#sidewalk` | Live |
 | Streets that force low speed | `/#slow` | Live |
 | OKU access, lessons from Singapore | `/oku-safety` | Live |
+| “Trains lose money.” So do roads. | `/why-trains` | Built, waiting for the owner to merge |
 | Is it worth the money? | `/worth-it` | Live |
 | Credit the people already doing the work | `/people` | Live |
 | Early versions of both sites | `/early-days` | Live |
@@ -84,6 +85,15 @@ These are first-hand experiences from the owner. Every design choice on the site
 - "not rebuild the whole hypermarket. but transforming the carpark": the shop itself stays exactly as it is, in view.
 - The old site had a scroll from the musty car park to a bustling place. He wants that back.
 - Don't name the hypermarket or the cafés.
+
+## "Have you ever considered the price of maintaining a road?" (2026-12-27)
+*Drives: `/why-trains`.*
+
+- People say trains make a loss and are hard to maintain. True, but so are roads, highways, traffic lights, street lights and all the wiring. Neither was made to be profitable: they serve the community.
+- "Just one more road, believe me, this will solve the traffic jams." It doesn't. That's induced demand, and he wants it shown as an animated film like the others.
+- The page must be easy to find, not hidden.
+- KL tried bus lanes before and they failed for lack of enforcement. He remembered it right: it goes back to Jalan Ipoh in the early 1980s, and a Rapid Bus chief executive said so in 2023. The lanes since 2023 do work.
+- He heard a road near Abdullah Hukum closes until 2029 for a bypass, and finds it pointless. It is the NPE at Pantai Dalam: a diversion, not a closure, until 31 March 2029, for NPE 2. Say what the builder claims as well.
 
 ## "Some people will argue on the economics" (2026-12-25)
 *Drives: `/worth-it` and `/nuclear-101`.*

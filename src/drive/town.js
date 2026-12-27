@@ -51,7 +51,7 @@ function stripMesh(front) {
 }
 
 /* ── shapes built here. They all face +z, towards the road ── */
-function made() {
+export function made() {
   const group = (f) => { const g = new THREE.Group(), mats = {}; const b = (x, y, z, w, h, d, c, ry = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), (mats[c] ??= Object.assign(new THREE.MeshBasicMaterial({ color: c === 'tint' ? 0xffffff : lin(c) }), { name: c === 'tint' ? 'car_paint' : '' }))); m.position.set(x, y + h / 2, z); m.rotation.y = ry; g.add(m); return m; }; f(b, g); return bake(g); };
   const gable = (b, x, y, z, w, h, d, c) => { const r = b(x, y, z, w, .1, d, c); r.geometry = new THREE.CylinderGeometry(.577, .577, w, 3).rotateX(-Math.PI / 2).rotateZ(0).rotateY(Math.PI / 2); r.geometry.computeBoundingBox(); const q = r.geometry.boundingBox; r.geometry.translate(0, -q.min.y, -(q.min.z + q.max.z) / 2).scale(1, h / (q.max.y - q.min.y), d / (q.max.z - q.min.z)); r.position.y = y; return r; };
   return {
@@ -239,7 +239,7 @@ function board(text, w, h) {
 const LOD = { car: 'carFar', tree: 'treeFar', shoplot: 'shoplotFar' }, NEAR = { carFar: 'car', treeFar: 'tree', shoplotFar: 'shoplot' }, LEAFY = new Set(['tree', 'treeFar']), SMALL = new Set([...PEOPLE, 'bench', 'moto', 'bike', 'pole', 'sign']);
 /** Windows that light up after dark, picked out by their colour. */
 const PANES = ['#5f8fb0', '#6f93a8', '#5f7f95', '#7fb6d9', '#2f6f9e', '#7f8f98', '#6f8794', '#ffd48a', '#fff3c4'];
-function lit(m, night) {
+export function lit(m, night) {
   const list = PANES.map((c) => { c = lin(c); return `vec3(${[c.r, c.g, c.b].map((v) => v.toFixed(4))})`; });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.night = night;

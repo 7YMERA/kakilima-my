@@ -181,7 +181,7 @@ export default function WorthItPage() {
         </h2>
         <div className="mt-6 max-w-2xl space-y-5 text-lead">
           <p>I haven’t costed the whole plan. Anyone who gives you one neat number for all of it is guessing, and I’d rather say so.</p>
-          <p>Buses and trains rarely make a profit from tickets. Neither do schools or hospitals. We pay for them because of what everyone else gets to do once they exist.</p>
+          <p>Buses and trains rarely make a profit from tickets. Neither do schools, hospitals or <Link href="/why-trains" className="link">roads</Link>. We pay for them because of what everyone else gets to do once they exist.</p>
           <p>If it’s done badly, with bad contracts or empty buses, it won’t pay back at all. So do one corridor first, publish the results, and only then do the next.</p>
         </div>
         <p className="mt-10 flex flex-wrap gap-3">

@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import CarPark from "@/components/CarPark";
+import Clip from "@/components/Clip";
 import Departures from "@/components/Departures";
 import DriveTeaser from "@/components/DriveTeaser";
 import Ride from "@/components/Ride";
@@ -85,6 +86,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="lane" className="bg-asphalt text-paint">
+        <div className="shell grid gap-x-12 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+          <div className="overflow-hidden rounded-md">
+            <Clip video="/video/one-more-lane-loop.mp4" poster="/video/one-more-lane-wide.webp" name="one more lane" />
+          </div>
+          <div className="lg:order-first lg:col-start-2 lg:row-start-1">
+            <h2 id="lane" className="text-h1">
+              “Trains lose money.” <br />
+              So do roads.
+            </h2>
+            <p className="mt-5 text-lead">Watch what one more lane really does. Then see what we pay every year just to look after the roads we have.</p>
+            <Link href="/why-trains" className={buttonVariants({ className: "mt-7 gap-2 border-lane-moto bg-lane-moto text-[#14191f] hover:bg-white hover:text-[#14191f]" })}>
+              See the real bill <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="doors">
         <h2 id="doors" className="sr-only">
           Two questions everyone asks
@@ -159,6 +178,9 @@ export default function Home() {
             </h2>
             <Link href="/ideas#rail" className={buttonVariants({ variant: "primary", className: "mt-7" })}>
               Where I’d put the trains
+            </Link>
+            <Link href="/why-trains" className={buttonVariants({ className: "mt-3 lg:ml-3" })}>
+              But trains lose money?
             </Link>
           </div>
         </div>

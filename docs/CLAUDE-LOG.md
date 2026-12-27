@@ -1,8 +1,15 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-27 "Trains lose money." So do roads.
+- New `/why-trains`, asked for by the owner: a 3D film of one more lane filling up, the road and rail bills side by side, and honest answers to "but". Linked from the home page, the top bar, the menu, the train meme and `/worth-it`. Not merged yet.
+- The film is `src/lanes/film.js`, a real car-following model in Three.js, filmed by `tools/lanes/shoot.cjs` (how to run it is at the top of the file). Nothing in it ships with the site. How many new cars arrive is our choice, and the page says so.
+- It also covers KL's bus lanes since the 1980s (failed for lack of enforcement, better since 2023) and the NPE 2 diversion at Pantai Dalam, both raised by the owner.
+- Don't claim trains empty the roads: the study we cite (Duranton and Turner) found they don't. And some toll highways do make a profit: 20 of 33 in 2024.
+- The top bar now fits seven links because three have short names ("Ideas", "Energy", "Why trains").
+
 ## 2026-12-27 Courtyard flats made easy to find
 - [Pull request 12](https://github.com/7YMERA/kakilima-my/pull/12), merged 2026-12-27 and live.
-- The owner pointed out `/courtyard-flats` was hidden. It now has its own section on the home page after the car park, and "Flats" in the top bar (`short` in `lib/site.ts`). The bar is full: six links is the most that fits, so a seventh means taking one out.
+- The owner pointed out `/courtyard-flats` was hidden. It now has its own section on the home page after the car park, and "Flats" in the top bar (`short` in `lib/site.ts`). The bar is full.
 
 ## 2026-12-27 The ride takes the bus route, and the lanes logo is back
 - [Pull request 11](https://github.com/7YMERA/kakilima-my/pull/11), merged 2026-12-27 and live.
@@ -26,6 +33,7 @@
 - `blender/scripts/icon.py city` and `city-small` render it, the lanes logo has since replaced it. The close-up is for the browser tab and the header; the full scene is for phone home screens.
 - Not picked, kept in `docs/icons`: A `arch` (from under the kaki lima) and B `face` (the bus). The same script still makes them.
 - The iPhone loading screens of the 3D pages still had the old Jalan Kita logo and "Selamat, bukan nasib". They now have the new icon and slogan.
+- [Pull request 13](https://github.com/7YMERA/kakilima-my/pull/13), the three site cards with clips, merged 2026-12-27 and live.
 - halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Linked from KakiLima since the owner said yes on 2026-12-27: its own card with a silent clip on the board at the bottom of the home page, and a footer link. All three cards play a silent clip (`MY_SITES` in `lib/site.ts`), like the owner's other sites do; two come from the portfolio repo's `assets/clips`.
 
 ## 2026-12-26 Trailer

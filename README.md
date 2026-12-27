@@ -70,6 +70,7 @@ There’s more on the [map of ideas](https://kakilima-my.vercel.app/ideas).
 | [OKU safety](https://kakilima-my.vercel.app/oku-safety) | One trip from front door to train seat, without a single step |
 | [Clean energy](https://kakilima-my.vercel.app/clean-energy) | Why I’d run the trains on nuclear, fact checked |
 | [Nuclear crash course](https://kakilima-my.vercel.app/nuclear-101) | How a reactor works, with a quiz |
+| [“Trains lose money”](https://kakilima-my.vercel.app/why-trains) | So do roads. One more lane in 3D, and the real bills |
 | [Is it worth the money?](https://kakilima-my.vercel.app/worth-it) | What the jams and crashes already cost us |
 | [Explore in 3D](https://kakilima-my.vercel.app/explore) | A bus to drive, a street to build and three more |
 | [Early days](https://kakilima-my.vercel.app/early-days) | How both sites looked before they became one |

@@ -8,13 +8,14 @@ export const menu: { title: string; pages: Page[] }[] = [
       { href: "/jalan-kita", text: "Jalan Kita", note: "The plan for 2036" },
       { href: "/oku-safety", text: "OKU safety", note: "Front door to train seat, no steps" },
       { href: "/courtyard-flats", text: "Courtyard flats", short: "Flats", note: "Homes around a shared garden" },
-      { href: "/ideas", text: "Map of ideas", note: "Every idea as one network" },
+      { href: "/ideas", text: "Map of ideas", short: "Ideas", note: "Every idea as one network" },
     ],
   },
   {
     title: "The arguments",
     pages: [
-      { href: "/clean-energy", text: "Clean energy", note: "Why I’d run trains on nuclear" },
+      { href: "/why-trains", text: "“Trains lose money”", short: "Why trains", note: "So do roads. Here’s the bill" },
+      { href: "/clean-energy", text: "Clean energy", short: "Energy", note: "Why I’d run trains on nuclear" },
       { href: "/nuclear-101", text: "Nuclear crash course", note: "How it works, with a quiz" },
       { href: "/worth-it", text: "Is it worth the money?", note: "What doing nothing costs" },
     ],
@@ -45,12 +46,12 @@ export const menu: { title: string; pages: Page[] }[] = [
 export const DRIVE = menu.flatMap((g) => g.pages).find((p) => p.href === "/3d/drive")!;
 
 /** Shown in the bar on wide screens. */
-export const navLinks = ["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/clean-energy", "/people"].map((h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!);
+export const navLinks = ["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/clean-energy", "/people"].map((h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!);
 
 /** The reading order, for the previous and next stops. */
 export const route: Page[] = [
   { href: "/", text: "KakiLima", note: "Back to the start" },
-  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
+  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
     (h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!,
   ),
 ];
