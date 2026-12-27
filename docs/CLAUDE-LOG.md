@@ -1,5 +1,11 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-27 New icon, not on the site yet
+- The halcyon builder made a 3D shophouse icon for KakiLima as part of a family for the owner's four sites. The owner asked to rework it to cover all their worries, passions and targets.
+- The rework, made by `blender/scripts/icon.py`: shophouse with its five-foot way, a bus in its own lane, a wheelchair user on a level sidewalk, a train, a tree and a nuclear cooling tower with an atom sign. `docs/icons/kakilima-1024.png` is the whole scene, `kakilima-small-512.png` is a close-up for tabs and small sizes.
+- Waiting for the owner's yes before it replaces `app/icon.svg`, the header mark and `assets/pwa/icon-*`.
+- halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Not linked from KakiLima until the owner says so.
+
 ## 2026-12-26 Trailer
 - [Pull request 8](https://github.com/7YMERA/kakilima-my/pull/8), merged 2026-12-26 and live.
 - The owner asked for a trailer with its own music to share the site. 38 seconds, wide and tall: `public/video/trailer-*.mp4`, a "Watch the trailer" button in the opening, and `/trailer` to share. Nothing downloads before the tap.
