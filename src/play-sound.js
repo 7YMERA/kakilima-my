@@ -1,6 +1,6 @@
 // Street Studio sound: the shared ambience engine (src/ambience) fed by the builder's state.
 // Rain on zinc, traffic by lane count, mamak and pasar chatter, LRT passes and station chimes,
-// night insects, plus the gamelan lo-fi music bed. Off until the visitor taps the Sound button.
+// night insects, plus the gamelan lo-fi music bed. Starts by itself when the browser allows it (see src/sound.js).
 import { byId } from './builder/dom.js';
 import { sharedAmbience } from './ambience/engine.js';
 import { mountSoundPanel } from './ambience/panel.js';

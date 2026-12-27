@@ -67,7 +67,7 @@ function Actions() {
   );
 }
 
-const film = { controls: true, playsInline: true, preload: "none", onPlay: () => void sound.set(false), "aria-label": "KakiLima trailer, 38 seconds, with music. The words are on the screen." } as const;
+const film = { controls: true, playsInline: true, preload: "none", onPlay: () => sound.hold(true), "aria-label": "KakiLima trailer, 38 seconds, with music. The words are on the screen." } as const;
 
 /** The button in the opening. Nothing downloads until it's pressed, and that press lets the music play. */
 export function TrailerButton({ className }: { className?: string }) {
@@ -87,10 +87,13 @@ export function TrailerButton({ className }: { className?: string }) {
 
   return (
     <>
-      <button type="button" onClick={open} className={className}>
+      <button type="button" data-quiet onClick={open} className={className}>
         <Play className="size-5" fill="currentColor" aria-hidden="true" /> Watch the trailer
       </button>
-      <dialog ref={box} aria-label="KakiLima trailer" className="trailer-box" onClose={() => video.current!.pause()} onClick={(e) => e.target === box.current && box.current.close()}>
+      <dialog ref={box} aria-label="KakiLima trailer" className="trailer-box" onClose={() => {
+          video.current!.pause();
+          sound.hold(false);
+        }} onClick={(e) => e.target === box.current && box.current.close()}>
         <div>
           <video ref={video} {...film} className={tall ? "is-tall" : undefined} />
           <div className="trailer-bar">
@@ -108,11 +111,27 @@ export function TrailerButton({ className }: { className?: string }) {
 /** The player on /trailer. */
 export function TrailerPlayer() {
   const [tall, setTall] = useState<boolean>();
-  useEffect(() => setTall(isTall()), []);
+  const back = useRef(0);
+  useEffect(() => {
+    setTall(isTall());
+    return () => {
+      clearTimeout(back.current);
+      sound.hold(false);
+    };
+  }, []);
+  // Dragging along the film pauses it for a moment, so the site's music waits before it comes back.
+  const onPause = () => {
+    clearTimeout(back.current);
+    back.current = window.setTimeout(() => sound.hold(false), 1200);
+  };
+  const onPlay = () => {
+    clearTimeout(back.current);
+    sound.hold(true);
+  };
   const t = tall ?? false;
   return (
     <div className="trailer-page">
-      <video key={String(t)} {...film} src={file(t)} poster={`/img/trailer-${t ? "tall" : "wide"}.webp`} className={cn(t && "is-tall")} />
+      <video key={String(t)} {...film} onPlay={onPlay} onPause={onPause} src={file(t)} poster={`/img/trailer-${t ? "tall" : "wide"}.webp`} className={cn(t && "is-tall")} />
       <Actions />
     </div>
   );

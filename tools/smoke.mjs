@@ -203,6 +203,26 @@ async function suiteDialogs() {
 
 // Text over 3D or imagery: sample the real pixels behind each label.
 // The 3D films start on their own when they are on screen, and stop when told to.
+// Sound is on by default: it starts at the first thing the browser accepts, and never after the visitor turned it off.
+async function suiteSound() {
+  const state = (p) => p.evaluate(() => document.querySelector('[data-sound]').getAttribute('aria-pressed'));
+  const until = (p, want) => p.waitForFunction((w) => document.querySelector('[data-sound]').getAttribute('aria-pressed') === w, want, { timeout: 4000 }).then(() => true, () => false);
+  await Promise.all([['ideas', 'tap'], ['ideas', 'key'], ['', 'tap'], ['3d/drive', 'tap'], ['3d/map', 'key'], ['3d/play', 'tap']].map(async ([pg, how]) => {
+    const p = await open(pg, { wait: 2500 }); const got = []; p.on('request', (r) => r.url().includes('/audio/') && got.push(r.url()));
+    const before = await state(p);
+    if (how === 'tap') await p.mouse.click(5, 300); else await p.keyboard.press('Shift');
+    ok(`/${pg} sound starts at the first ${how}`, before === 'false' && await until(p, 'true'), `before=${before} after=${await state(p)}`);
+    if (pg === 'ideas' && how === 'tap') {
+      await p.waitForTimeout(800); ok('sound downloads its music', got.length === 5, String(got.length));
+      await p.click('[data-sound]'); ok('the speaker turns it off', await until(p, 'false'));
+      await p.reload(); await p.waitForTimeout(1500); await p.mouse.click(5, 300); await p.mouse.wheel(0, 300); await p.waitForTimeout(700);
+      ok('it stays off after that', await state(p) === 'false');
+      await p.click('[data-sound]'); ok('the speaker turns it on again', await until(p, 'true'));
+    }
+    await p.close2();
+  }));
+}
+
 async function suiteFilms() {
   await Promise.all(['', 'courtyard-flats'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
     const name = `${path || 'home'} ${w}`;
@@ -292,7 +312,7 @@ async function suiteLinks() {
   }
 }
 
-const SUITES = { links: suiteLinks, pages: suitePages, keyboard: suiteKeyboard, dialogs: suiteDialogs, films: suiteFilms, contrast: suiteContrastOver3D };
+const SUITES = { links: suiteLinks, pages: suitePages, keyboard: suiteKeyboard, dialogs: suiteDialogs, sound: suiteSound, films: suiteFilms, contrast: suiteContrastOver3D };
 for (const [name, fn] of Object.entries(SUITES)) {
   if (only.length && !only.includes(name)) continue;
   try { await fn(); } catch (e) { failed++; console.log(`  FAIL suite ${name} crashed: ${e.message.split('\n')[0]}`); }

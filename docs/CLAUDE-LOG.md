@@ -1,6 +1,12 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-27 Sound on by default
+- The owner wants sound on by default, starting at the first movement. Browsers block sound until a tap, click or key press, so `startWhenAllowed` in `src/sound.js` starts it at the first one, and at a scroll or mouse move where the browser already trusts the site. The opening says "Tap for sound" until then.
+- Turning it off is remembered on every page. Phones on data saver stay silent. Nothing downloads before the browser allows sound.
+- The site's music steps aside for the trailer and comes back after it. The street builder and Klang Valley pages, which have their own sound engine, follow the same rules.
+
 ## 2026-12-27 New icon
+- [Pull request 9](https://github.com/7YMERA/kakilima-my/pull/9), merged 2026-12-27 and live.
 - The owner wanted 3D icons across their four sites, covering their worries, passions and targets, with as little empty space as possible. They picked C, the neighbourhood from above: a bus in its own lane, a bike lane, a crossing, shophouses, trees and a wheelchair user on a level sidewalk.
 - `blender/scripts/icon.py city` and `city-small` render it, `icon_files.py` cuts every size. The close-up is for the browser tab and the header; the full scene is for phone home screens.
 - Not picked, kept in `docs/icons`: A `arch` (from under the kaki lima) and B `face` (the bus). The same script still makes them.
@@ -38,7 +44,7 @@
 
 ## 2026-12-25 Phone test fixes: sound, menu, smoother scroll
 - One menu for every page, also on the 3D pages (`lib/site.ts`, `src/site-menu.js`). `smoke --only links` checks it.
-- Sound (`src/sound.js`, files from `tools/make-audio.py`), off until tapped. Contrast and text size settings removed.
+- Sound (`src/sound.js`, files from `tools/make-audio.py`). Contrast and text size settings removed.
 - Scroll scenes unpack frames off the main thread (`components/useFrames.ts`). The car park and courtyard became films on 2026-12-26.
 - The ride only draws what is on screen (`world.cull`).
 - [Pull request 3](https://github.com/7YMERA/kakilima-my/pull/3) merged and live 2026-12-26.

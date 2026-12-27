@@ -3,7 +3,7 @@
 import { BusFront } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PlayWithSound } from "@/components/Sound";
+import { PlayWithSound, SoundHint } from "@/components/Sound";
 import { TrailerButton } from "@/components/Trailer";
 import { cn } from "@/lib/cn";
 import { sound } from "@/src/sound.js";
@@ -90,7 +90,8 @@ export default function Ride() {
           </a>
         </div>
         <p className={cn("ride-hint", away && "is-away")} aria-hidden="true">
-          Scroll to ride ↓
+          <SoundHint />
+          <span>Scroll <span className="ride-hint-long">to ride </span>↓</span>
         </p>
 
         <a href="#after-ride" className={cn("ride-skip", away && "is-away")}>

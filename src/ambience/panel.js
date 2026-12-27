@@ -1,4 +1,5 @@
 import './ambience.css';
+import { remember, startWhenAllowed } from '../sound.js';
 // A big, obvious sound control: one button, and a small drawer for music, the call to prayer and volume.
 // mountSoundPanel(container, amb) -> element. Works with any host page (city, builder).
 export function mountSoundPanel(host, amb, { label = 'Sound', pillClass = '', musicRow = true, down = false } = {}) {
@@ -21,11 +22,11 @@ export function mountSoundPanel(host, amb, { label = 'Sound', pillClass = '', mu
   }
   // first tap turns it on; tapping again opens the drawer; the Off switch lives in the drawer too
   main.addEventListener('click', () => {
-    if (!amb.on) { amb.setEnabled(true); drawer.hidden = false; main.setAttribute('aria-expanded', 'true'); }
+    if (!amb.on) { amb.setEnabled(true); remember(true); drawer.hidden = false; main.setAttribute('aria-expanded', 'true'); }
     else { drawer.hidden = !drawer.hidden; main.setAttribute('aria-expanded', String(!drawer.hidden)); }
   });
   const off = document.createElement('button'); off.type = 'button'; off.className = 'amb-off'; off.textContent = 'Turn sound off'; drawer.insertBefore(off, drawer.firstChild);
-  off.addEventListener('click', () => { amb.setEnabled(false); drawer.hidden = true; main.setAttribute('aria-expanded', 'false'); });
+  off.addEventListener('click', () => { amb.setEnabled(false); remember(false); drawer.hidden = true; main.setAttribute('aria-expanded', 'false'); });
   // Phones: the drawer is a bottom sheet (see ambience.css). A grab handle and tapping outside close it; swiping the handle down closes it too.
   const phone = matchMedia('(max-width: 640px), (max-height: 500px) and (orientation: landscape)');
   const closeDrawer = () => { drawer.hidden = true; main.setAttribute('aria-expanded', 'false'); drawer.style.transform = ''; };
@@ -40,6 +41,7 @@ export function mountSoundPanel(host, amb, { label = 'Sound', pillClass = '', mu
   if (q('music')) q('music').addEventListener('change', (e) => amb.setMusic(e.target.checked));
   q('prayer').addEventListener('change', (e) => amb.setPrayer(e.target.checked));
   q('vol').addEventListener('input', (e) => amb.setVolume(e.target.value / 100));
-  amb.onChange(sync); sync();
+  main.dataset.sound = ''; const stop = startWhenAllowed(() => { if (!amb.on) amb.setEnabled(true); });
+  amb.onChange(() => { if (amb.on) stop(); sync(); }); sync();
   return wrap;
 }
