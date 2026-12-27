@@ -68,6 +68,23 @@ export default function Home() {
         </div>
       </div>
 
+      <section aria-labelledby="flats" className="bg-[#a9d4ee] text-[#14191f]">
+        <div className="shell grid gap-x-12 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+          <div>
+            <h2 id="flats" className="text-h1">
+              Flats with a garden in the middle
+            </h2>
+            <p className="mt-5 text-lead">Homes wrap around one shared garden, with shops and a bus stop at the front. Watch it go up.</p>
+            <Link href="/courtyard-flats" className={buttonVariants({ variant: "primary", className: "mt-7 gap-2" })}>
+              See the courtyard flats <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+          <Link href="/courtyard-flats" className="block overflow-hidden rounded-md">
+            <Image src="/img/courtyard.webp" alt="Courtyard flats: five low blocks around a shared garden, with shops, a crossing and a bus stop in front" width={1440} height={810} sizes="(min-width: 1024px) 760px, 100vw" className="w-full transition-transform duration-500 hover:scale-[1.03] motion-reduce:transition-none" />
+          </Link>
+        </div>
+      </section>
+
       <section aria-labelledby="doors">
         <h2 id="doors" className="sr-only">
           Two questions everyone asks

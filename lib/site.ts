@@ -1,5 +1,5 @@
 // Every page on the site, in one place. The menu, the footer and the stops at the bottom of each page all come from here.
-export type Page = { href: string; text: string; note: string; /** A static 3D page outside the Next router, so it needs a full page load. */ plain?: boolean };
+export type Page = { href: string; text: string; note: string; /** For the bar at the top, where room is tight. */ short?: string; /** A static 3D page outside the Next router, so it needs a full page load. */ plain?: boolean };
 
 export const menu: { title: string; pages: Page[] }[] = [
   {
@@ -7,7 +7,7 @@ export const menu: { title: string; pages: Page[] }[] = [
     pages: [
       { href: "/jalan-kita", text: "Jalan Kita", note: "The plan for 2036" },
       { href: "/oku-safety", text: "OKU safety", note: "Front door to train seat, no steps" },
-      { href: "/courtyard-flats", text: "Courtyard flats", note: "Homes around a shared garden" },
+      { href: "/courtyard-flats", text: "Courtyard flats", short: "Flats", note: "Homes around a shared garden" },
       { href: "/ideas", text: "Map of ideas", note: "Every idea as one network" },
     ],
   },
@@ -45,7 +45,7 @@ export const menu: { title: string; pages: Page[] }[] = [
 export const DRIVE = menu.flatMap((g) => g.pages).find((p) => p.href === "/3d/drive")!;
 
 /** Shown in the bar on wide screens. */
-export const navLinks = ["/jalan-kita", "/oku-safety", "/ideas", "/clean-energy", "/people"].map((h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!);
+export const navLinks = ["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/clean-energy", "/people"].map((h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!);
 
 /** The reading order, for the previous and next stops. */
 export const route: Page[] = [
