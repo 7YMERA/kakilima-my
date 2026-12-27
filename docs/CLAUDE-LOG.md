@@ -26,7 +26,7 @@
 - `blender/scripts/icon.py city` and `city-small` render it, the lanes logo has since replaced it. The close-up is for the browser tab and the header; the full scene is for phone home screens.
 - Not picked, kept in `docs/icons`: A `arch` (from under the kaki lima) and B `face` (the bus). The same script still makes them.
 - The iPhone loading screens of the 3D pages still had the old Jalan Kita logo and "Selamat, bukan nasib". They now have the new icon and slogan.
-- halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Linked from KakiLima since the owner said yes on 2026-12-27: its own card with a silent clip on the board at the bottom of the home page, and a footer link. The other two cards show the picture each site uses when shared (`img` in `lib/site.ts`).
+- halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Linked from KakiLima since the owner said yes on 2026-12-27: its own card with a silent clip on the board at the bottom of the home page, and a footer link. All three cards play a silent clip (`MY_SITES` in `lib/site.ts`), like the owner's other sites do; two come from the portfolio repo's `assets/clips`.
 
 ## 2026-12-26 Trailer
 - [Pull request 8](https://github.com/7YMERA/kakilima-my/pull/8), merged 2026-12-26 and live.

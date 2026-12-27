@@ -1,9 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { MY_SITES } from "@/lib/site";
 
 // The way out of the site, as a split-flap station board. Names stay under COLS letters.
@@ -87,11 +85,10 @@ export default function Departures() {
   return (
     <div ref={board}>
       <ul className="grid gap-6 lg:grid-cols-2">
-        {[...MY_SITES].sort((a, b) => Number(!!a.clip) - Number(!!b.clip)).map((s, i) => (
-          <li key={s.name} className={cn(s.clip && "departure-wide")}>
-            {s.clip && <Clip {...s.clip} name={s.name} />}
+        {MY_SITES.map((s, i) => (
+          <li key={s.name} className="departure-card">
+            <Clip {...s.clip} name={s.name} />
             <a href={s.href} target="_blank" rel="noopener noreferrer" className="departure">
-              {s.img && <Image src={s.img} alt="" width={1200} height={630} sizes="(min-width: 1024px) 620px, 100vw" className="departure-img" />}
               <span className="sr-only">{s.name}: </span>
               <Flaps text={s.name} run={run} delay={i * 200} />
               <span className="mt-4 block text-lead">{s.note}</span>
