@@ -1,7 +1,7 @@
 // Minimal service worker: it exists only so the home-screen app can show a friendly page when there is no network.
 // Pages and scripts are never cached here, so a deploy is always picked up straight away.
 // 3D models (.glb) are kept after the first visit and refreshed in the background, so repeat visits skip the multi-MB download.
-const CACHE = 'jalankita-offline-v1';
+const CACHE = 'kakilima-offline-v2';
 const OFFLINE = './offline.html';
 const MODELS = 'jalankita-models-v1';
 // Re-wrap the page so a host redirect (clean URLs) is not stored: navigations cannot be answered with a redirected response.

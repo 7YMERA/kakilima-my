@@ -1,10 +1,10 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
-## 2026-12-27 New icon, not on the site yet
-- The halcyon builder made a 3D shophouse icon for KakiLima as part of a family for the owner's four sites. The owner asked to rework it to cover all their worries, passions and targets.
-- The rework, made by `blender/scripts/icon.py`: shophouse with its five-foot way, a bus in its own lane, a wheelchair user on a level sidewalk, a train, a tree and a nuclear cooling tower with an atom sign. `docs/icons/kakilima-1024.png` is the whole scene, `kakilima-small-512.png` is a close-up for tabs and small sizes.
-- The owner didn't like the empty background around the tile and asked for concepts with as little empty space as possible. Three edge-to-edge ones are in `docs/icons`: A `arch` (looking out from under the kaki lima), B `face` (the bus, close up), C `city` (the neighbourhood from above).
-- Waiting for the owner to pick one before it replaces `app/icon.svg`, the header mark and `assets/pwa/icon-*`.
+## 2026-12-27 New icon
+- The owner wanted 3D icons across their four sites, covering their worries, passions and targets, with as little empty space as possible. They picked C, the neighbourhood from above: a bus in its own lane, a bike lane, a crossing, shophouses, trees and a wheelchair user on a level sidewalk.
+- `blender/scripts/icon.py city` and `city-small` render it, `icon_files.py` cuts every size. The close-up is for the browser tab and the header; the full scene is for phone home screens.
+- Not picked, kept in `docs/icons`: A `arch` (from under the kaki lima) and B `face` (the bus). The same script still makes them.
+- The iPhone loading screens of the 3D pages still had the old Jalan Kita logo and "Selamat, bukan nasib". They now have the new icon and slogan.
 - halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Not linked from KakiLima until the owner says so.
 
 ## 2026-12-26 Trailer

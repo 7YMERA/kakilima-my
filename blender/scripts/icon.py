@@ -1,6 +1,6 @@
 """KakiLima's icon: the whole plan on one small tile. The shophouse and its five-foot way, a bus in its own lane, a wheelchair
 user on a level sidewalk, a train behind, and clean power. "small" is a close-up of the first three, for browser tabs.
-  python blender/scripts/icon.py <full|small|arch|face|city> <out.png> [size] [samples]      (needs bpy)
+  python blender/scripts/icon.py <city|city-small|full|small|arch|face> <out.png> [size] [samples]      (needs bpy)
 The house and the helpers come from the icon family in 7YMERA/halcyon, tools/blender/icons.py, so the owner's four sites match."""
 import sys, os, math, random, bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -147,14 +147,14 @@ def train(x0, x1, y, z):  # along x, windows towards you
 def tree(x, y, k=1):
     rod((x, y, -.2), (x, y, .9 * k), .1 * k, mt('bark', '#7a4326', .7)); [orb((x + a * k, y + b * k, c * k), r_ * k, mt('leaf', h, .55), seg=40) for a, b, c, r_, h in [(0, 0, 1.2, .52, '#2fbf5b'), (.18, -.25, .95, .34, '#1fa54c'), (-.15, -.22, 1.5, .35, '#5bd873')]]
 
-def city():
+def city(small=False):
     # looking down on a neighbourhood that runs off every edge
     walk, road, bike, line, white = mt('walk', '#f3dcb4', .6, coat=0), mt('lane', '#1e6bf0', .45), mt('bike', '#1fa877', .5), mt('line', '#ffc02e', .45), mt('paint', '#ffffff', .5)
     block(-14, 14, -14, 16, -.5, -.15, walk, 0); block(-3.35, -1.55, -14, 16, -.3, -.12, road, 0); block(-1.55, -1.4, -14, 16, -.3, -.1, line, .02); block(-4.6, -3.5, -14, 16, -.3, -.12, bike, 0); block(-3.5, -3.35, -14, 16, -.3, -.1, white, .02)
     for i in range(5): block(-3.25 + i * .34, -3.05 + i * .34, -3.6, -2.7, -.2, -.108, white, .01)
     for i, (x, y, c) in enumerate([(.75, .75, '#19b3a3'), (.75, 3.95, '#ff8f7a'), (4.2, .75, '#ffd166'), (4.2, 3.95, '#4aa8ff'), (4.2, -2.6, '#ff8f7a'), (-6.7, 1.2, '#ffd166'), (-6.7, 4.4, '#19b3a3'), (.75, 7.2, '#ffd166'), (-6.7, 7.6, '#ff8f7a')]): moved(lambda: house(c), Matrix.Translation((x, y, -.02)) @ Matrix.Scale(.84, 4))
     moved(bus, Matrix.Translation((-2.45, -2.3, -.13)) @ Matrix.Scale(1.2, 4)); moved(rider, Matrix.Translation((.3, -2.15, -.15)) @ Matrix.Scale(1.3, 4)); tree(2.2, -1.7, 1.1); tree(-.6, -4.4, 1.1); tree(-5.4, -.9, 1.2)
-    c = cam((-9.6, -12.6, 13.0), (-.95, -.35, .7), 80); lamp((-8, -9, 12), (0, 0, 0), 1900, '#ffe0b2', 4); lamp((8, 1, 9), (0, 0, 0), 1100, '#7fd8ff', 4); world('#a9dcdc', .55)
+    c = cam((-9.6, -12.6, 13.0), (-.95, -.75, .95) if small else (-.95, -.35, .7), 122 if small else 80); lamp((-8, -9, 12), (0, 0, 0), 1900, '#ffe0b2', 4); lamp((8, 1, 9), (0, 0, 0), 1100, '#7fd8ff', 4); world('#a9dcdc', .55)
 
 def arch():
     # standing in the five-foot way, looking out: the shophouse arch is the edge of the icon
@@ -197,5 +197,5 @@ def face():
     look = (.1, 0, 2.4); c = cam((-2.6, -13.5, 3.1), look, 80); backdrop(c, look, 40, [(0, '#8fe0cf'), (.5, '#8fe0cf'), (1, '#1f8f98')])
     lamp((-7, -10, 9), (0, 0, 1.5), 2300, '#ffe6c4', 4); lamp((7, -1, 10), (0, 3, 2), 1800, '#9fe0ff', 4); world('#a9dcdc', .6)
 
-{'full': lambda: icon(False), 'small': lambda: icon(True), 'city': city, 'arch': arch, 'face': face}[which]()
+{'full': lambda: icon(False), 'small': lambda: icon(True), 'city': city, 'city-small': lambda: city(True), 'arch': arch, 'face': face}[which]()
 sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.render.threads_mode = 'FIXED'; sc.render.threads = max(1, (os.cpu_count() or 2) // 2); sc.render.resolution_x = sc.render.resolution_y = size; sc.render.resolution_percentage = 100; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = out; bpy.ops.render.render(write_still=True)
