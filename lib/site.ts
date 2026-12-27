@@ -55,8 +55,8 @@ export const route: Page[] = [
   ),
 ];
 
-export const MY_SITES: { name: string; note: string; href: string; /** A silent loop, for the board */ clip?: { video: string; poster: string } }[] = [
-  { name: "Mind the Train", note: "Three rail lines I’d love to ride, with stations you can roll into", href: "https://mindthetrain-my.vercel.app" },
+export const MY_SITES: { name: string; note: string; href: string; /** The picture that site shows when shared */ img?: string; /** A silent loop, for the board */ clip?: { video: string; poster: string } }[] = [
+  { name: "Mind the Train", note: "Three rail lines I’d love to ride, with stations you can roll into", href: "https://mindthetrain-my.vercel.app", img: "/img/site-mind-the-train.webp" },
   { name: "halcyon", note: "My lab: fly behind a kingfisher, and every stop is something I can do", href: "https://halcyon-xy.vercel.app/", clip: { video: "/video/halcyon.mp4", poster: "/img/halcyon.webp" } },
-  { name: "Alif Najmi", note: "My portfolio: who I am and what else I’ve made", href: "https://7ymera.github.io" },
+  { name: "Alif Najmi", note: "My portfolio: who I am and what else I’ve made", href: "https://7ymera.github.io", img: "/img/site-portfolio.webp" },
 ];

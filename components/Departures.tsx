@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Pause, Play } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { MY_SITES } from "@/lib/site";
@@ -90,6 +91,7 @@ export default function Departures() {
           <li key={s.name} className={cn(s.clip && "departure-wide")}>
             {s.clip && <Clip {...s.clip} name={s.name} />}
             <a href={s.href} target="_blank" rel="noopener noreferrer" className="departure">
+              {s.img && <Image src={s.img} alt="" width={1200} height={630} sizes="(min-width: 1024px) 620px, 100vw" className="departure-img" />}
               <span className="sr-only">{s.name}: </span>
               <Flaps text={s.name} run={run} delay={i * 200} />
               <span className="mt-4 block text-lead">{s.note}</span>

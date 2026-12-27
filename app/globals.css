@@ -313,6 +313,8 @@ main:focus-visible {
 .departure:hover .flaps > span { color: #fff; }
 .departure { display: block; height: 100%; padding: 1.25rem; border-radius: 14px; background: #20252b; color: #fff; text-decoration: none; }
 .departure-go { display: inline-flex; min-height: 48px; align-items: center; gap: 0.5rem; margin-top: 1rem; padding-inline: 1.1rem; border-radius: 8px; background: #ffc02e; color: #14191f; font-weight: 700; }
+.departure { overflow: hidden; }
+.departure-img { width: calc(100% + 2.5rem); max-width: none; height: auto; margin: -1.25rem -1.25rem 1.25rem; }
 /* the stop with a film: the clip fills one side, or the top on phones */
 .departure-wide { display: grid; overflow: hidden; border-radius: 14px; background: #20252b; }
 .departure-wide .departure { align-self: center; height: auto; border-radius: 0 0 14px 14px; outline-offset: -4px; }
