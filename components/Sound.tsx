@@ -12,7 +12,7 @@ const useOn = () => useSyncExternalStore(sound.onChange, () => sound.on, () => f
 export function SoundButton() {
   const on = useOn();
   const path = usePathname();
-  useEffect(() => sound.resume(), []);
+  useEffect(() => sound.auto(), []);
   useEffect(() => sound.mood(path === "/" ? { band: 0, jam: 0.9, day: 0, night: 0 } : { band: 0.55, jam: 0, day: 0.45, night: 0 }), [path]);
   const Icon = on ? Volume2 : VolumeX;
   return (
@@ -28,6 +28,18 @@ export function SoundButton() {
       <Icon className="size-6" aria-hidden="true" />
       <span className="max-xl:hidden">Sound {on ? "on" : "off"}</span>
     </button>
+  );
+}
+
+/** What the opening says while the browser is still waiting for a first tap. */
+export function SoundHint() {
+  const waiting = useSyncExternalStore(sound.onChange, () => sound.waiting, () => false);
+  if (!waiting) return null;
+  return (
+    <span className="ride-hint-sound mr-2.5 border-r-2 border-white/40 pr-2.5">
+      <span className="pointer-coarse:hidden">Click</span>
+      <span className="hidden pointer-coarse:inline">Tap</span> for sound
+    </span>
   );
 }
 
