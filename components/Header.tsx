@@ -39,7 +39,7 @@ export default function Header() {
     <header ref={bar} className="edge sticky top-0 z-30 border-x-0 border-t-0 border-border bg-bg">
       <div className="shell flex items-center gap-x-1 py-2">
         <Link href="/" className="mr-auto flex min-h-11 items-center gap-2.5 rounded-md text-text no-underline">
-          <Mark className="size-8" />
+          <Mark className="size-9" />
           <span className="pt-[0.2em] font-display text-[1.3rem] leading-none font-extrabold tracking-tight">KakiLima</span>
         </Link>
         <nav aria-label="Main" className="max-[70rem]:hidden">

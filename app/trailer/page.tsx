@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: "video.other",
     url: "/trailer",
     images: [{ url: "/img/trailer-share.jpg", width: 1200, height: 630, alt: "Shophouses spelling KakiLima turning from grey to bright as a yellow line sweeps past" }],
-    videos: [{ url: "/video/trailer-wide.mp4", width: 1920, height: 1080, type: "video/mp4" }],
+    videos: [{ url: "https://kakilima-my.vercel.app/video/trailer-wide.mp4", width: 1920, height: 1080, type: "video/mp4" }],
   },
 };
 
