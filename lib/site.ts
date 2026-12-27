@@ -55,7 +55,9 @@ export const route: Page[] = [
   ),
 ];
 
+/** My other sites. Each clip is a silent loop, copied from my portfolio or the site itself. */
 export const MY_SITES = [
-  { name: "Mind the Train", note: "Three rail lines I’d love to ride, with stations you can roll into", href: "https://mindthetrain-my.vercel.app" },
-  { name: "Alif Najmi", note: "My portfolio: who I am and what else I’ve made", href: "https://7ymera.github.io" },
+  { name: "Mind the Train", note: "Three rail lines I’d love to ride, with stations you can roll into", href: "https://mindthetrain-my.vercel.app", clip: { video: "/video/mind-the-train.mp4", poster: "/img/mind-the-train.webp" } },
+  { name: "Alif Najmi", note: "My portfolio: who I am and what else I’ve made", href: "https://7ymera.github.io", clip: { video: "/video/portfolio.mp4", poster: "/img/portfolio.webp" } },
+  { name: "halcyon", note: "My lab: fly behind a kingfisher, and every stop is something I can do", href: "https://halcyon-xy.vercel.app/", clip: { video: "/video/halcyon.mp4", poster: "/img/halcyon.webp" } },
 ];

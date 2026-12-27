@@ -206,7 +206,7 @@ export default function Home() {
           <h2 id="departures" className="text-h1">
             Change here for
           </h2>
-          <p className="mt-4 mb-12 max-w-2xl text-lead">That’s the end of this line. I have two more.</p>
+          <p className="mt-4 mb-12 max-w-2xl text-lead">That’s the end of this line. I have three more.</p>
           <Departures />
         </div>
       </section>

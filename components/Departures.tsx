@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MY_SITES } from "@/lib/site";
 
@@ -39,6 +39,38 @@ function Flaps({ text, run, delay }: { text: string; run: boolean; delay: number
   );
 }
 
+/** A silent loop that downloads and plays only while it is on screen. */
+function Clip({ video, poster, name }: { video: string; poster: string; name: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const held = useRef(false); // paused by hand, so scrolling back does not start it again
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const v = ref.current!;
+    held.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = new IntersectionObserver(([e]) => (e.isIntersecting ? held.current || v.play().catch(() => {}) : v.pause()), { threshold: 0.3 });
+    seen.observe(v);
+    return () => seen.disconnect();
+  }, []);
+
+  const toggle = () => {
+    const v = ref.current!;
+    held.current = !v.paused;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
+  const Icon = playing ? Pause : Play;
+
+  return (
+    <div className="departure-clip">
+      <video ref={ref} src={video} poster={poster} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <button type="button" onClick={toggle} aria-label={`${playing ? "Pause" : "Play"} the ${name} clip`}>
+        <Icon className="size-5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export default function Departures() {
   const board = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(false);
@@ -54,7 +86,8 @@ export default function Departures() {
     <div ref={board}>
       <ul className="grid gap-6 lg:grid-cols-2">
         {MY_SITES.map((s, i) => (
-          <li key={s.name}>
+          <li key={s.name} className="departure-card">
+            <Clip {...s.clip} name={s.name} />
             <a href={s.href} target="_blank" rel="noopener noreferrer" className="departure">
               <span className="sr-only">{s.name}: </span>
               <Flaps text={s.name} run={run} delay={i * 200} />
