@@ -24,7 +24,7 @@ These are first-hand experiences from the owner. Every design choice on the site
 | Cars climb the sidewalk | `/#sidewalk` | Live |
 | Streets that force low speed | `/#slow` | Live |
 | OKU access, lessons from Singapore | `/oku-safety` | Live |
-| “Trains lose money.” So do roads. | `/why-trains` | Built, waiting for the owner to merge |
+| “Trains lose money.” So do roads. | `/why-trains` | Live |
 | Is it worth the money? | `/worth-it` | Live |
 | Credit the people already doing the work | `/people` | Live |
 | Early versions of both sites | `/early-days` | Live |

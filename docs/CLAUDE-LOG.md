@@ -1,7 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-27 "Trains lose money." So do roads.
-- New `/why-trains`, asked for by the owner: a 3D film of one more lane filling up, the road and rail bills side by side, and honest answers to "but". Linked from the home page, the top bar, the menu, the train meme and `/worth-it`. Not merged yet.
+- New `/why-trains`, asked for by the owner: a 3D film of one more lane filling up, the road and rail bills side by side, and honest answers to "but". Linked from the home page, the top bar, the menu, the train meme and `/worth-it`. [Pull request 14](https://github.com/7YMERA/kakilima-my/pull/14), merged 2026-12-27 and live.
 - The film is `src/lanes/film.js`, a real car-following model in Three.js, filmed by `tools/lanes/shoot.cjs` (how to run it is at the top of the file). Nothing in it ships with the site. How many new cars arrive is our choice, and the page says so.
 - It also covers KL's bus lanes since the 1980s (failed for lack of enforcement, better since 2023) and the NPE 2 diversion at Pantai Dalam, both raised by the owner.
 - Don't claim trains empty the roads: the study we cite (Duranton and Turner) found they don't. And some toll highways do make a profit: 20 of 33 in 2024.
