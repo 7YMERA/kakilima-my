@@ -1,5 +1,14 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-27 The ride takes the bus route, and the lanes logo is back
+- The owner asked for the home page ride to use the game's winding road instead of a straight line. `src/journey/ride.js` now runs on `src/drive/route.js` and `src/drive/town.js`, shared with the game (`createTown(scene, shadows, true)` adds traffic, the letters' street and the power plant). The camera follows the bus between stops. `/3d/map` keeps the straight map in `src/journey/world.js`, which lends its finished scenes to the road (`pieces()`).
+- Trees never block the view: any tree between the camera and the bus shrinks away (`town.draw` with `eye` and `aim`), and none grow beside a stop. Far trees, cars and shop lots use simple shapes to stay light on phones.
+- Floating bus stops, the owner's idea: the motorbike lane, bike lane and walk curve round the back of the shelter (`bend()`), so nobody rides through the queue.
+- Office crowds, from the owner's own trips: Mid Valley and Abdullah Hukum, then Bangsar, then KL Sentral. The last stop is Hab Pasar Seni, where buses in the Klang Valley usually end. Double-deckers run too.
+- The owner prefers the old lanes logo to the 3D neighbourhood icon. It's redrawn with one vanishing point by `tools/make-icon.mjs`, and `tools/make-splash.py` makes the loading screens. The 3D icon concepts stay in `docs/icons`.
+- Words never cover the picture (the owner's rule): the films keep theirs in a slim bar underneath, and the ride pushes each scene clear of its sign.
+- Open: the trailer, `docs/gifs` and `docs/clips` still show the straight ride. Film them again if the owner agrees.
+
 ## 2026-12-27 Sound on by default
 - [Pull request 10](https://github.com/7YMERA/kakilima-my/pull/10), merged 2026-12-27 and live.
 - The owner wants sound on by default, starting at the first movement. Browsers block sound until a tap, click or key press, so `startWhenAllowed` in `src/sound.js` starts it at the first one, and at a scroll or mouse move where the browser already trusts the site. The opening says "Tap for sound" until then.
@@ -9,7 +18,7 @@
 ## 2026-12-27 New icon
 - [Pull request 9](https://github.com/7YMERA/kakilima-my/pull/9), merged 2026-12-27 and live.
 - The owner wanted 3D icons across their four sites, covering their worries, passions and targets, with as little empty space as possible. They picked C, the neighbourhood from above: a bus in its own lane, a bike lane, a crossing, shophouses, trees and a wheelchair user on a level sidewalk.
-- `blender/scripts/icon.py city` and `city-small` render it, `icon_files.py` cuts every size. The close-up is for the browser tab and the header; the full scene is for phone home screens.
+- `blender/scripts/icon.py city` and `city-small` render it, the lanes logo has since replaced it. The close-up is for the browser tab and the header; the full scene is for phone home screens.
 - Not picked, kept in `docs/icons`: A `arch` (from under the kaki lima) and B `face` (the bus). The same script still makes them.
 - The iPhone loading screens of the 3D pages still had the old Jalan Kita logo and "Selamat, bukan nasib". They now have the new icon and slogan.
 - halcyon, the owner's fourth main site, is live at https://halcyon-xy.vercel.app/. Not linked from KakiLima until the owner says so.

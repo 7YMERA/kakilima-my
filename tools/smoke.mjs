@@ -183,7 +183,7 @@ async function suiteDialogs() {
   await d.focus('#go'); await d.keyboard.press('Enter'); await d.evaluate(() => window.DRIVE.tick(18));
   ok('people get on and tap in', await d.evaluate(() => window.DRIVE.state.tapped === 5 && window.DRIVE.state.aboard === 5 && !window.DRIVE.state.doors));
   for (const v of ['Inside', 'Driver', 'Outside']) { await d.focus('#view'); await d.keyboard.press('Enter'); ok(`the view changes to ${v}`, (await d.textContent('#view-name')) === v); }
-  await d.evaluate(() => { window.DRIVE.at(1299); window.DRIVE.tick(1); }); await d.focus('#go'); await d.keyboard.press('Enter'); await d.evaluate(() => window.DRIVE.tick(15));
+  await d.evaluate(() => { window.DRIVE.at(1499); window.DRIVE.tick(1); }); await d.focus('#go'); await d.keyboard.press('Enter'); await d.evaluate(() => window.DRIVE.tick(15));
   ok('arriving shows the result and moves focus there', (await d.textContent('#title')).startsWith('To KL in') && (await d.evaluate(() => document.activeElement.id)) === 'start');
   await d.close2();
 

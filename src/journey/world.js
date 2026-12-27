@@ -10,11 +10,11 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 const BASE = '/3d/';
 export const EDGE = { x0: -134, x1: 214, z0: -92, z1: 26 };
 export const lin = (c) => new THREE.Color(c).convertSRGBToLinear();
-const items = [], movers = [];
+const items = [], movers = []; let part = '';
 
 /** add(shape, x, z, { y, s: size or [w, h, d], r: degrees, c: colour, year, grow: 'x' | 'y' }) */
 function add(shape, x, z, o = {}) {
-  const s = o.s ?? 1, it = { shape, x, z, y: o.y ?? 0, s: Array.isArray(s) ? s : [s, s, s], r: (o.r ?? 0) * Math.PI / 180, c: o.c ? lin(o.c) : null, year: o.year ?? 0, grow: o.grow, k: 1, move: o.move };
+  const s = o.s ?? 1, it = { shape, x, z, y: o.y ?? 0, s: Array.isArray(s) ? s : [s, s, s], r: (o.r ?? 0) * Math.PI / 180, c: o.c ? lin(o.c) : null, year: o.year ?? 0, grow: o.grow, k: 1, move: o.move, part };
   items.push(it); if (o.move) movers.push(it);
   return it;
 }
@@ -47,7 +47,7 @@ const sign30 = (x, z, year) => { box(x, z, .14, 2.6, .14, '#8d969e', { year }); 
 
 /** west: how far the main road carries on past the home street, for the opening of the home page ride. */
 function build(west = 0, extra) {
-  items.length = movers.length = 0; seed = 11;
+  items.length = movers.length = 0; seed = 11; part = '';
   // the ride has no edges: the land runs on past the letters, and horizon() fades it into the sky
   const { x0, x1, z0, z1 } = EDGE, xa = x0 - west - (west ? PAST : 0), W = x1 - xa, cx = (xa + x1) / 2, D = z1 - z0, cz = (z0 + z1) / 2;
   if (!west) box(cx, cz, W, 7, D, '#6e5a45', { y: -7.3 });
@@ -73,6 +73,7 @@ function build(west = 0, extra) {
   for (const [a, b] of [[xa, 22], [74, x1]]) box((a + b) / 2, -57.6, b - a, 1.3, .7, DEEP);
 
   // 1. home street
+  part = 'home';
   const H = -98;
   flat(H, -35.5, 8, 41, ROAD, .06); flat(H, -53, 15, 6, ROAD, .061);
   for (const s of [-1, 1]) {
@@ -92,6 +93,7 @@ function build(west = 0, extra) {
   walker('Ped_Student', [H - 7, -42.6], [H + 7, -42.6], 36, 1); walker('Ped_Parent_Stroller', [H - 7, -41], [H + 7, -41], 36, .9);
   walker('Ped_Student', [H - 2, -50], [H - 2, -24], 26, 1.2, .3, .1); walker('Ped_Grandmother', [H + 2.2, -24], [H + 2.2, -50], 26, .8, .7, .1);
   add('car', H, -23.4, { c: RED, y: .1, year: 36 });
+  part = '';
   // the masjid, beside the houses, with its own way in from the sidewalk
   const Q = -126.5;
   flat(Q, -42, 15, 21, PAVE, .14); flat(Q, -26, 6, 13, PAVE, .14); flat(Q, -42, 15, 21, NEW, .19, { year: 36, grow: 'z' }); flat(Q, -26, 6, 13, NEW, .19, { year: 36, grow: 'z' });
@@ -116,6 +118,7 @@ function build(west = 0, extra) {
   walker('Ped_Parent_Stroller', [Q - 4.8, -56], [Q - 4.8, -76], 36, .9, undefined, 7.5); walker('Ped_Student', [Q - 4, -76], [Q - 4, -56], 36, 1.2, undefined, 7.5);
 
   // 2. the big car park
+  part = 'carpark';
   const P = -51;
   flat(P, -39, 50, 36, ROAD, .08, { year: 26 }); flat(P, -39, 50, 36, '#8cb765', .1, { year: 36 });
   box(P + 8, -52.5, 33, 7.5, 9, '#eef0f1'); box(P + 8, -47.9, 33.4, 2, .4, BUS, { y: 5 }); box(P + 8, -47.9, 15, 3.4, .2, '#7fb6d9', { y: .1 });
@@ -146,6 +149,7 @@ function build(west = 0, extra) {
   for (const [x, z] of [[-24, -36], [-24, -26], [-10.5, -31], [-9.5, -41], [23.5, -31], [19, -33]]) tree(P + x, z, .5, 36);
   for (let i = 0; i < 6; i++) person(P - 9 + i * 4, -22.6 - rnd(), rnd() * 360, 36, undefined, .1);
 
+  part = '';
   // 3. main road: stop, shops, footbridge
   for (const x of [-12, 7]) add('shops', x, -30, { y: .1 }); flat(-2.5, -24, 40, 9, PAVE, .14); flat(-2.5, -24, 40, 9, NEW, .19, { year: 36 });
   add('shelter', 2, -17.6, { y: .16 }); add('shelter', -9, 17.6, { r: 180, y: .16, year: 36 });
@@ -168,6 +172,7 @@ function build(west = 0, extra) {
   person(46, -21, 0, 26); person(50, -21.5, 0, 26);
 
   // 5. KL
+  part = 'city';
   const K = 126;
   // the street goes round the block: in from the main road, along the railway, and back out past the towers
   const K2 = 158, BACK = -52.5;
@@ -198,6 +203,7 @@ function build(west = 0, extra) {
   person(K + 9, -40, -90, 26); person(K + 9, -42, -90, 26, 'Ped_Wheelchair');
   add('car', K - 2.6, -25, { r: 180, c: '#0b55c4', y: .1, year: 36 }); add('car', K + 2.6, -32, { c: WHITE, y: .1, year: 36 }); add('car', K2 + 2.2, -36, { c: RED, y: .1, year: 36 });
 
+  part = 'power';
   // 6. power, on its own headland behind the railway, well away from the road
   const N = 184, Z = -72; box(182, -118, 64, 7, 52, '#6e5a45', { y: -7.3 }); flat(182, -118, 64, 52, GRASS, 0);
   flat(207, cz - 26, 14, D + 52, '#3f93bd', .05); for (const z of [-128, -104, -84, -44, -30, 6]) flat(205, z, .5, 9, '#9fd0e6', .08);
@@ -213,6 +219,7 @@ function build(west = 0, extra) {
   for (const [x, z] of [[-17, -30], [-17, -42], [-12, -30], [2, -26], [10, -38], [-4, -42], [12, -52], [-31, -98], [-31, -122], [14, -98], [13, -116]]) tree(N + x, z, .5);
   for (const [x, z] of [[-14, -48], [6, -47], [12, -28]]) tree(N + x, z, .5, 36);
 
+  part = '';
   // empty bits get trees in both years
   for (const [x, z] of [[92, -80], [148, -80], [-22, -45], [-6, -48], [12, -46], [-80, -30]]) tree(x, z, .55);
 
@@ -248,6 +255,8 @@ function opening(xa, xb) {
   // your bus: the yellow line is always at its nose
   hero = add('bus', 0, -9.8, { r: 90, y: .1, move: (t, it) => { it.x = lead - 6.6; if (lane !== null) it.z = lane; it.edge = clamp01((it.x - xa + PAST - 4) / 5) * clamp01((EDGE.x1 - 7 - it.x) / 5); } });
 }
+/** The home street, the big car park, the KL street and the power plant, for the town along the winding road (src/drive/town.js). */
+export function pieces() { build(); const out = {}; for (const it of items) if (it.part) (out[it.part] ??= []).push(it); return out; }
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 let hero = null, lead = -1e4, lane = null; // lane: set when a player drives the bus (drive.js)
 

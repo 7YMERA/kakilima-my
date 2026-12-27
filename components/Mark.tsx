@@ -1,7 +1,6 @@
-// The site's icon: a street with its own bus lane, a bike lane, and a wheelchair user on a level sidewalk.
-// Made by blender/scripts/icon.py and icon_files.py.
+// The mark is the plan in miniature: a street with a bus lane, a motorbike lane and a bike lane. Drawn by tools/make-icon.mjs.
 export function Mark({ className = "" }: { className?: string }) {
-  return <img src="/img/logo.webp" alt="" width={128} height={128} className={className} />;
+  return <img src="/img/logo.svg" alt="" width={64} height={64} className={className} />;
 }
 
 // Goal numbers sit on the yellow shield that marks Malaysian federal routes.

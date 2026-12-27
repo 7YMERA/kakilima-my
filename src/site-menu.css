@@ -18,5 +18,5 @@ header.sm-open { z-index: 1000 !important; }
 .sound[aria-pressed="true"] { background: #ffc02e; }
 .sound[aria-pressed="true"] .x, .sound[aria-pressed="false"] .w { display: none; }
 .top { gap: 8px; }
-@media (max-width: 480px) { .topbar-nav .top-link, .bz-top > a:not(.brand) { display: none !important; } .top .brand > :not(svg), .top .brand-name { display: none; } .top .brand { padding: 0 8px; } .sm-btn { padding: 0 11px; } }
+@media (max-width: 480px) { .topbar-nav .top-link, .bz-top > a:not(.brand) { display: none !important; } .top .brand > :not(img), .top .brand-name { display: none; } .top .brand { padding: 0 8px; } .sm-btn { padding: 0 11px; } }
 .topbar .brand { gap: 9px; } .sm-all a span { font-weight: 400; }
