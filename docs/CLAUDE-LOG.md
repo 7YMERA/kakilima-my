@@ -1,6 +1,10 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-27 Courtyard flats made easy to find
+- The owner pointed out `/courtyard-flats` was hidden. It now has its own section on the home page after the car park, and "Flats" in the top bar (`short` in `lib/site.ts`). The bar is full: six links is the most that fits, so a seventh means taking one out.
+
 ## 2026-12-27 The ride takes the bus route, and the lanes logo is back
+- [Pull request 11](https://github.com/7YMERA/kakilima-my/pull/11), merged 2026-12-27 and live.
 - The owner asked for the home page ride to use the game's winding road instead of a straight line. `src/journey/ride.js` now runs on `src/drive/route.js` and `src/drive/town.js`, shared with the game (`createTown(scene, shadows, true)` adds traffic, the letters' street and the power plant). The camera follows the bus between stops. `/3d/map` keeps the straight map in `src/journey/world.js`, which lends its finished scenes to the road (`pieces()`).
 - Trees never block the view: any tree between the camera and the bus shrinks away (`town.draw` with `eye` and `aim`), and none grow beside a stop. Far trees, cars and shop lots use simple shapes to stay light on phones.
 - Floating bus stops, the owner's idea: the motorbike lane, bike lane and walk curve round the back of the shelter (`bend()`), so nobody rides through the queue.

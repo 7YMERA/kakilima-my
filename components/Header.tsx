@@ -42,7 +42,7 @@ export default function Header() {
           <Mark className="size-9" />
           <span className="pt-[0.2em] font-display text-[1.3rem] leading-none font-extrabold tracking-tight">KakiLima</span>
         </Link>
-        <nav aria-label="Main" className="max-[70rem]:hidden">
+        <nav aria-label="Main" className="max-[72rem]:hidden">
           <ul className="flex">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -51,7 +51,7 @@ export default function Header() {
                   aria-current={pathname === l.href ? "page" : undefined}
                   className={cn("flex min-h-11 items-center rounded-md px-3 max-xl:px-2 font-bold whitespace-nowrap no-underline hover:bg-sunk hover:text-brand", pathname === l.href ? "text-brand underline decoration-[3px] underline-offset-8" : "text-text")}
                 >
-                  {l.text}
+                  {l.short ?? l.text}
                 </Link>
               </li>
             ))}
