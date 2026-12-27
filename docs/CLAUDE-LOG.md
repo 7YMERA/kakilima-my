@@ -1,6 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-27 Courtyard flats made easy to find
+- [Pull request 12](https://github.com/7YMERA/kakilima-my/pull/12), merged 2026-12-27 and live.
 - The owner pointed out `/courtyard-flats` was hidden. It now has its own section on the home page after the car park, and "Flats" in the top bar (`short` in `lib/site.ts`). The bar is full: six links is the most that fits, so a seventh means taking one out.
 
 ## 2026-12-27 The ride takes the bus route, and the lanes logo is back
