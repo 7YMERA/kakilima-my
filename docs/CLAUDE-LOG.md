@@ -1,6 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-27 Sound on by default
+- [Pull request 10](https://github.com/7YMERA/kakilima-my/pull/10), merged 2026-12-27 and live.
 - The owner wants sound on by default, starting at the first movement. Browsers block sound until a tap, click or key press, so `startWhenAllowed` in `src/sound.js` starts it at the first one, and at a scroll or mouse move where the browser already trusts the site. The opening says "Tap for sound" until then.
 - Turning it off is remembered on every page. Phones on data saver stay silent. Nothing downloads before the browser allows sound.
 - The site's music steps aside for the trailer and comes back after it. The street builder and Klang Valley pages, which have their own sound engine, follow the same rules.
