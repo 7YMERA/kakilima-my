@@ -1,6 +1,6 @@
 """KakiLima's icon: the whole plan on one small tile. The shophouse and its five-foot way, a bus in its own lane, a wheelchair
 user on a level sidewalk, a train behind, and clean power. "small" is a close-up of the first three, for browser tabs.
-  python blender/scripts/icon.py <full|small> <out.png> [size] [samples]      (needs bpy)
+  python blender/scripts/icon.py <full|small|arch|face|city> <out.png> [size] [samples]      (needs bpy)
 The house and the helpers come from the icon family in 7YMERA/halcyon, tools/blender/icons.py, so the owner's four sites match."""
 import sys, os, math, random, bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
@@ -45,9 +45,9 @@ def backdrop(c, look, dist, stops, wide=60):  # a wall behind everything, facing
     o.data.materials.append(m); o.visible_shadow = False; o.visible_diffuse = False; o.visible_glossy = False; return o
 
 
-def house():
+def house(col='#19b3a3'):
     # a corner shophouse and the covered five-foot way the name comes from
-    wall, trim, roof, dark, shut, tile, glow = mt('wall', '#19b3a3', .5), mt('trim', '#fff3dc', .5), mt('roof', '#ff6a3a', .45), mt('dark', '#0d3b3c', .6), mt('shut', '#ffb82e', .42), mt('tile', '#ffd9a0', .5), mt('glow', '#ffcf7a', emit=2.4)
+    wall, trim, roof, dark, shut, tile, glow = mt('wall', col, .5), mt('trim', '#fff3dc', .5), mt('roof', '#ff6a3a', .45), mt('dark', '#0d3b3c', .6), mt('shut', '#ffb82e', .42), mt('tile', '#ffd9a0', .5), mt('glow', '#ffcf7a', emit=2.4)
     block(-1.7, 1.7, -.75, 1.6, -.15, 3.15, wall, .05)
     block(-1.69, 1.69, -1.95, -.5, 1.52, 3.14, wall, .05); block(-1.82, 1.82, -2.08, .2, 1.40, 1.62, trim, .05); block(-1.82, 1.82, -2.08, 1.7, 3.05, 3.25, trim, .05)
     for x in (-1.5, 0, 1.5): block(x - .2, x + .2, -1.95, -1.55, -.15, 1.45, trim, .05); block(x - .28, x + .28, -2.03, -1.47, -.15, .08, trim, .04); block(x - .28, x + .28, -2.03, -1.47, 1.2, 1.44, trim, .04)
@@ -123,5 +123,79 @@ def icon(small):
     c = cam(loc, look, lens); backdrop(c, look, 40, [(0, '#0b4a5c'), (.45, '#1f8f98'), (1, '#8fe0cf')])
     lamp((-8, -9, 11), (0, 0, 1), 2350, '#ffe0b2', 4); lamp((8, 1, 8), (0, 0, 1.5), 1500, '#7fd8ff', 4); lamp((.85, -.5, .9), (.85, -.5, 0), 30, '#ffb45a', 1.4); world('#a9dcdc', .5)
 
-icon(which == 'small')
+def tower(TX, TY, k=1, face=(-.6, -.8, 0)):
+    M = Matrix.Translation((TX, TY, 0)) @ Matrix.Scale(k, 4)
+    def make():
+        bm = bmesh.new(); S_, K = 72, 28; rings = []
+        for i in range(K + 1): t = i / K; rr = .74 * math.sqrt(1 + ((t - .74) / .42) ** 2 * .62); rings.append([bm.verts.new((math.cos(2 * math.pi * j / S_) * rr, math.sin(2 * math.pi * j / S_) * rr, -.2 + t * 4.7)) for j in range(S_)])
+        for i in range(K):
+            for j in range(S_): bm.faces.new((rings[i][j], rings[i][(j + 1) % S_], rings[i + 1][(j + 1) % S_], rings[i + 1][j]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); mesh('tower', bm, mt('tower', '#e6efe9', .6, coat=.1)); puff = mt('puff', '#ffffff', .9, coat=0)
+        for p, r_ in [((-.1, 0, 4.62), .6), ((.5, 0, 4.95), .56), ((1.12, 0, 5.12), .42)]: orb(p, r_, puff, seg=40)
+        d = Vector(face); gold = mt('gold', '#ffb400', .4, emit=.25); at = Vector((0, 0, 3.62)) + d * .86; q = (d + Vector((0, 0, .12))).to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        for a in range(3):
+            bpy.ops.mesh.primitive_torus_add(major_radius=.46, minor_radius=.05, major_segments=64, minor_segments=12); o = add(bpy.context.object, gold); o.matrix_world = Matrix.Translation(at) @ q @ Matrix.Rotation(math.radians(60 * a), 4, 'Z') @ Matrix.Diagonal((1, .38, 1, 1)); o.matrix_basis = o.matrix_world.copy()
+        orb(at, .12, gold, seg=24)
+    moved(make, M)
+
+def train(x0, x1, y, z):  # along x, windows towards you
+    conc = mt('conc', '#f1e6d0', .6); block(x0, x1, y, y + 1, z - .28, z - .05, conc, .06)
+    w, g, r_ = mt('car', '#ffffff', .25, coat=.7), mt('win', '#0c2733', .08, coat=1), mt('band', '#ff3d2e', .35); block(x0, x1, y + .07, y + .93, z, z + 1, w, .2, 8); block(x0, x1, y + .05, y + .9, z + .12, z + .27, r_, .04)
+    for i in range(int((x1 - x0) / .62)): block(x0 + .1 + i * .62, x0 + .55 + i * .62, y + .045, y + .3, z + .45, z + .84, g, .05)
+    return conc
+
+def tree(x, y, k=1):
+    rod((x, y, -.2), (x, y, .9 * k), .1 * k, mt('bark', '#7a4326', .7)); [orb((x + a * k, y + b * k, c * k), r_ * k, mt('leaf', h, .55), seg=40) for a, b, c, r_, h in [(0, 0, 1.2, .52, '#2fbf5b'), (.18, -.25, .95, .34, '#1fa54c'), (-.15, -.22, 1.5, .35, '#5bd873')]]
+
+def city():
+    # looking down on a neighbourhood that runs off every edge
+    walk, road, bike, line, white = mt('walk', '#f3dcb4', .6, coat=0), mt('lane', '#1e6bf0', .45), mt('bike', '#1fa877', .5), mt('line', '#ffc02e', .45), mt('paint', '#ffffff', .5)
+    block(-14, 14, -14, 16, -.5, -.15, walk, 0); block(-3.35, -1.55, -14, 16, -.3, -.12, road, 0); block(-1.55, -1.4, -14, 16, -.3, -.1, line, .02); block(-4.6, -3.5, -14, 16, -.3, -.12, bike, 0); block(-3.5, -3.35, -14, 16, -.3, -.1, white, .02)
+    for i in range(5): block(-3.25 + i * .34, -3.05 + i * .34, -3.6, -2.7, -.2, -.108, white, .01)
+    for i, (x, y, c) in enumerate([(.75, .75, '#19b3a3'), (.75, 3.95, '#ff8f7a'), (4.2, .75, '#ffd166'), (4.2, 3.95, '#4aa8ff'), (4.2, -2.6, '#ff8f7a'), (-6.7, 1.2, '#ffd166'), (-6.7, 4.4, '#19b3a3'), (.75, 7.2, '#ffd166'), (-6.7, 7.6, '#ff8f7a')]): moved(lambda: house(c), Matrix.Translation((x, y, -.02)) @ Matrix.Scale(.84, 4))
+    moved(bus, Matrix.Translation((-2.45, -2.3, -.13)) @ Matrix.Scale(1.2, 4)); moved(rider, Matrix.Translation((.3, -2.15, -.15)) @ Matrix.Scale(1.3, 4)); tree(2.2, -1.7, 1.1); tree(-.6, -4.4, 1.1); tree(-5.4, -.9, 1.2)
+    c = cam((-9.6, -12.6, 13.0), (-.95, -.35, .7), 80); lamp((-8, -9, 12), (0, 0, 0), 1900, '#ffe0b2', 4); lamp((8, 1, 9), (0, 0, 0), 1100, '#7fd8ff', 4); world('#a9dcdc', .55)
+
+def arch():
+    # standing in the five-foot way, looking out: the shophouse arch is the edge of the icon
+    wall, trim = mt('wall', '#12a493', .5), mt('trim', '#fff3dc', .5)
+    def ring(w, top, y, d, m, big):  # a slab with an arched hole
+        n = 40; hole = [(w * math.cos(math.pi * i / n), top + w * .8 * math.sin(math.pi * i / n)) for i in range(n + 1)]; pts = [(big, -.6), (w, -.6)] + hole + [(-w, -.6), (-big, -.6), (-big, 7), (big, 7)]
+        return plate(pts, d, m, .05, 4, y)
+    ring(2.32, 2.62, -3.3, .5, wall, 5);
+    n = 48; pts = [(2.32, -.6)] + [(2.32 * math.cos(math.pi * i / n), 2.62 + 2.32 * .8 * math.sin(math.pi * i / n)) for i in range(n + 1)] + [(-2.32, -.6)]
+    cu = bpy.data.curves.new('rim', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .13; cu.bevel_resolution = 6; sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for q, (x, z) in zip(sp.points, pts): q.co = (x, -3.55, z, 1)
+    sp.use_smooth = True; o = bpy.data.objects.new('rim', cu); cu.materials.append(trim); sc.collection.objects.link(o)
+    tiles = [mt('t1', '#ff7a4d', .4), mt('t2', '#fff0d2', .4)]
+    for i in range(-5, 6):
+        for j in range(4): block(i * .8 - .4, i * .8 + .4, -3.9 + j * .8, -3.1 + j * .8, -.3, -.15, tiles[(i + j) % 2], .015, 2)
+    block(-9, 9, -.7, -.55, -.3, -.1, mt('line', '#ffc02e', .45), .02); block(-9, 9, -.55, 2.4, -.4, -.14, mt('lane', '#1e6bf0', .45), 0); block(-14, 14, 2.4, 20, -.4, -.12, mt('grass', '#5bd873', .6), 0)
+    moved(rider, Matrix.Translation((-.62, -1.75, -.15)) @ Matrix.Diagonal((-1.32, 1.32, 1.32, 1))); moved(bus, Matrix.Translation((2.75, .55, -.13)) @ Matrix.Rotation(math.radians(90), 4, 'Z') @ Matrix.Scale(1.3, 4) @ Matrix.Diagonal((1, 1.15, 1, 1)))
+    c0 = train(-7, 7, 3.2, 3.15); [block(x - .2, x + .2, 3.4, 4, -.2, 2.95, c0, .05) for x in (-2.2, 2.2)]; tower(.75, 11, 1.62, (0, -1, 0)); tree(-2.1, 2.9, 1.5)
+    for x, h in ((-3.6, '#ff8f7a'), (0, '#ffd166'), (3.6, '#ff8f7a')): moved(lambda: house(h), Matrix.Translation((x, 6.6, -.02)) @ Matrix.Scale(.98, 4))
+    look = (0, 0, 2.0); c = cam((0, -13.5, 2.75), look, 71); backdrop(c, look, 40, [(0, '#8fe0cf'), (.5, '#a9ead9'), (1, '#28a3c9')])
+    lamp((-6, -11, 9), (0, 0, 1.5), 1700, '#ffe6c4', 4); lamp((5, -1, 9), (0, 1, 1), 1200, '#fff0d8', 4); lamp((-5, 2, 8), (0, 7, 4), 900, '#ffe0b2', 4); world('#a9dcdc', .7)
+
+def face():
+    # the bus itself, close enough to touch, with the street behind it
+    white, blue, red, glass, dark, amber = mt('white', '#ffffff', .3, coat=.6), mt('busblue', '#0b4fc4', .35), mt('busred', '#ff3d2e', .35), mt('glass', '#0f3542', .08, coat=1), mt('dark', '#0b1f29', .5), mt('amber', '#ffc02e', emit=1.4)
+    block(-2, 2, 0, 6, -.3, 4, white, .5, 10); block(-2.03, 2.03, -.04, 6, -.3, .95, blue, .3, 8); block(-2.05, 2.05, -.06, 6, .95, 1.15, red, .06)
+    block(-1.7, 1.7, -.08, .3, 1.35, 2.85, glass, .16, 6); block(-1.45, 1.45, -.08, .3, 3.05, 3.7, dark, .1)
+    cu = bpy.data.curves.new('txt', 'FONT'); cu.body = 'KAKI LIMA'; cu.size = .5; cu.extrude = .01; cu.offset = .012; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; o = bpy.data.objects.new('txt', cu); o.location = (0, -.1, 3.375); o.rotation_euler = (math.pi / 2, 0, 0); cu.materials.append(amber); sc.collection.objects.link(o)
+    lampm = mt('lamp', '#fff3c4', emit=2)
+    for x in (-1.5, 1.5): orb((x, -.08, .45), .27, lampm, (1, .5, 1)); block(x * 1.5 - .16, x * 1.5 + .16, -.35, -.1, 1.9, 2.7, dark, .1); rod((x * 1.3, -.05, 2.75), (x * 1.5, -.22, 2.6), .05, dark)
+    # who is on board: the driver on the right-hand side, and two passengers
+    for x, z, k, sh, sk, ha in [(-1.0, 2.0, 1.15, '#ffffff', '#8d5230', '#1d55c4'), (.25, 1.95, .92, '#ff6a3a', '#c98a5b', '#24140f'), (1.08, 1.95, .92, '#ffb82e', '#6f3d22', '#12a493')]:
+        orb((x, -.06, z - .52 * k), .4 * k, mt('sh', sh, .5), (1, .3, .75)); orb((x, -.1, z), .3 * k, mt('sk', sk, .5), (1, .35, 1)); orb((x, -.07, z + .1 * k), .315 * k, mt('ha', ha, .5), (1, .33, .85))
+        orb((x, -.17, z - .03 * k), .25 * k, mt('sk', sk, .5), (1, .3, .9)); [orb((x + s * .09 * k, -.25, z + .01), .035 * k, mt('eye', '#1a0f0a', .3), (1, .5, 1.2), seg=16) for s in (-1, 1)]
+    # the wheelchair sign, on every bus
+    w = mt('sign', '#ffffff', .4); Y = -.1; bpy.ops.mesh.primitive_torus_add(major_radius=.27, minor_radius=.055, location=(-.04, Y, .3), rotation=(math.pi / 2, 0, 0)); add(bpy.context.object, w); orb((-.1, Y, .79), .1, w, (1, .5, 1), seg=24)
+    for a, b in [((-.09, .66), (-.05, .36)), ((-.05, .36), (.24, .36)), ((.24, .36), (.36, .08)), ((-.08, .54), (.16, .54))]: rod((a[0], Y, a[1]), (b[0], Y, b[1]), .055, w); orb((b[0], Y, b[1]), .055, w, seg=16)
+    moved(lambda: house('#ff8f7a'), Matrix.Translation((-3.9, 3.4, -.3)) @ Matrix.Scale(1.35, 4)); moved(lambda: house('#ffd166'), Matrix.Translation((4.2, 5, -.3)) @ Matrix.Scale(1.35, 4)); tree(2.95, .8, 1.7); block(-14, 14, -8, 14, -.6, -.3, mt('lane', '#1e6bf0', .45), 0)
+    c0 = train(-9, 9, 9, 4.75); tower(.75, 13, 1.95, (0, -1, 0))
+    look = (.1, 0, 2.4); c = cam((-2.6, -13.5, 3.1), look, 80); backdrop(c, look, 40, [(0, '#8fe0cf'), (.5, '#8fe0cf'), (1, '#1f8f98')])
+    lamp((-7, -10, 9), (0, 0, 1.5), 2300, '#ffe6c4', 4); lamp((7, -1, 10), (0, 3, 2), 1800, '#9fe0ff', 4); world('#a9dcdc', .6)
+
+{'full': lambda: icon(False), 'small': lambda: icon(True), 'city': city, 'arch': arch, 'face': face}[which]()
 sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.render.threads_mode = 'FIXED'; sc.render.threads = max(1, (os.cpu_count() or 2) // 2); sc.render.resolution_x = sc.render.resolution_y = size; sc.render.resolution_percentage = 100; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = out; bpy.ops.render.render(write_still=True)
