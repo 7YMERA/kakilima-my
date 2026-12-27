@@ -69,7 +69,7 @@ function row(rows, fresh) {
 }
 
 /** The letters, one long row on a wide screen and two short ones on a tall screen. */
-export function createStreet(scene) {
+export function createStreet(scene, z = 0) {
   const now = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0), then = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
   const make = (rows) => {
     const g = new THREE.Group();
@@ -77,7 +77,7 @@ export function createStreet(scene) {
       const { geo, W } = row(rows, fresh), m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, clippingPlanes: [plane], clipShadows: true }));
       m.castShadow = m.receiveShadow = true; g.add(m); g.userData.W = W;
     }
-    scene.add(g); return g;
+    g.position.z = z; scene.add(g); return g;
   };
   const wide = make(['KAKILIMA']), tall = make(['LIMA', 'KAKI']);
   return {

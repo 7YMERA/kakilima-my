@@ -58,14 +58,14 @@ mountSoundButton($('plate')); sound.mood({ band: 0, jam: .9, day: 0, night: 0 })
 /* ── people ── */
 const P = {};
 /** everyone waiting at the stops, with a stop they want */
-function queue() { let n = 0; halts.forEach((h, i) => { h.line = []; for (let k = 0; k < h.on; k++, n++) { const p = bus.person(n); at(h.s + 4.5 - k * 1.5, 10 + (k % 2) * .5, P); p.m.position.set(P.x, .16, P.z); p.m.rotation.y = P.h + Math.PI / 2 + (k % 3 - 1) * .4; p.from = i; h.line.push(p); } }); }
+function queue() { let n = 0; halts.forEach((h, i) => { h.line = []; for (let k = 0; k < h.on; k++, n++) { const p = bus.person(n); if (h.on > 9) at(h.s + 4.5 - Math.floor(k / 2) * 1.3, 9.9 + (k % 2) * 1.1, P); else at(h.s + 4.5 - k * 1.5, 10 + (k % 2) * .5, P); p.m.position.set(P.x, .16, P.z); p.m.rotation.y = P.h + Math.PI / 2 + (k % 3 - 1) * .4; p.from = i; h.line.push(p); } }); }
 function openDoors() {
   const h = near; near = null; held = latched = false; doors = 'open'; h.state = 'got'; dots[halts.indexOf(h)].setAttribute('class', 'got'); sound.cue('door'); $('go').disabled = false; pedal();
   const last = h.s === END, riders = bus.people.filter((p) => p.state === 'sit'), off = last ? riders : riders.slice(0, h.off); let left = off.length, gap = .5;
   const done = () => { if (--left <= 0 && doors) wait(.5, shut); }, shut = () => { doors = 'shut'; sound.cue('door'); wait(.6, () => { doors = ''; pedal(); if (last) finish(); }); };
-  left += h.line.length; carried += off.length; say(off.length && h.line.length ? `${h.name}. ${off.length} off, ${h.line.length} on.` : last ? 'Last stop. Everybody off for the train.' : `${h.name}. ${h.line.length} people getting on.`, 4);
-  off.forEach((p, i) => wait(gap + i * (last ? .45 : .75), () => { const w = [[at(h.s - 2.5 - (i % 3), 11.2 + (i % 2) * .9, P).x, .16, P.z], [at(h.s - 16 - i * 1.4, 11.6 + (i % 2), P).x, .16, P.z]]; bus.alight(p, w, done); })); gap += off.length ? .4 : 0;
-  h.line.forEach((p, i) => wait(gap + .3 + i * 1.05, () => { if (p.state === 'wait') bus.board(p, () => { tapped++; sound.cue('tap'); say(`Beep! ${tapped} tapped in.`, 1.6); }, done); }));
+  left += h.line.length; carried += off.length; say(h.on > 9 ? `${h.line.length} getting on, from Mid Valley and Abdullah Hukum. Most want KL Sentral or Pasar Seni.` : off.length && h.line.length ? `${h.name}. ${off.length} off, ${h.line.length} on.` : last ? 'Hab Pasar Seni. Last stop, everybody off!' : `${h.name}. ${h.line.length} people getting on.`, 4);
+  off.forEach((p, i) => wait(gap + i * (last || h.off > 9 ? .45 : .75), () => { const a = h.s - 4.6 + (i % 3) * .6, w = [[at(a, 11.4, P).x, .2, P.z], [at(a, 18.4, P).x, .16, P.z], [at(a - (i % 2 ? 9 : -9), 18.8 + (i % 2) * .7, P).x, .16, P.z]]; bus.alight(p, w, done); })); gap += off.length ? .4 : 0;
+  h.line.forEach((p, i) => wait(gap + .3 + i * (h.on > 9 ? .6 : 1.05), () => { if (p.state === 'wait') bus.board(p, () => { tapped++; sound.cue('tap'); say(`Beep! ${tapped} tapped in.`, 1.6); }, done); }));
   if (!left) wait(1, shut);
 }
 let timers = []; const wait = (secs, f) => timers.push([clock + secs, f]);
@@ -155,7 +155,7 @@ async function start() {
   function draw() {
     at(front, 0, E); gate.position.set(E.x, .7, E.z); gate.rotation.y = E.h; gate.visible = lane && front < S1 - 5;
     marks.forEach((m, i) => { m.visible = !halts[i].state && Math.abs(halts[i].s - s) < 220; m.userData.c.position.y = 6.4 + (calm ? 0 : Math.sin(clock * 3) * .4); m.userData.c.rotation.y = calm ? 0 : clock; m.userData.c.visible = !on || view === 'out'; });
-    at(s + 22, 0, E); sun.target.position.set(E.x, 0, E.z); sun.position.set(E.x - 80, 165, E.z + 98); town.draw(cam, s, cars, far, small ? 42 : 70); R.render(scene, cam);
+    at(s + 22, 0, E); sun.target.position.set(E.x, 0, E.z); sun.position.set(E.x - 80, 165, E.z + 98); town.draw(cam, s, cars, far, small ? 48 : 80, view === 'out' ? { eye, aim, wide: 4 * close + 4 * intro } : {}); R.render(scene, cam);
     $('min').textContent = Math.round(min); $('aboard').textContent = aboard(); const [x, y] = map.point(Math.min(s, END)); $('me').setAttribute('cx', x); $('me').setAttribute('cy', y);
   }
   function frame(now) {
