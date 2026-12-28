@@ -591,3 +591,14 @@ body:has(.ride) header.sticky { background: color-mix(in srgb, var(--bg) 97%, tr
 .receipt dd { flex-shrink: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .receipt dl > div:last-child { border-top: 4px solid #14191f; font: 850 clamp(1.4rem, 1rem + 1.8vw, 2.2rem)/1.1 var(--font-display); }
 .receipt dl > div:last-child dd { font-weight: inherit; }
+
+/* The cancelled KL to Klang bus route: one thick line with a ring for each stop */
+.brt-line { --dash: repeating-linear-gradient(var(--lane-bus) 0 10px, #0000 10px 17px); }
+.brt-line > li { position: relative; padding: 0 0 1.1rem 2.25rem; line-height: 1.35; }
+.brt-line > li::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 8px; background: var(--lane-bus); }
+.brt-line[data-mixed] > li::before { background: var(--dash); }
+.brt-line > li:first-child::before { top: 0.6rem; }
+.brt-line > li:last-child::before { bottom: auto; height: 0.7rem; }
+.brt-line > li::after { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 5px solid var(--lane-bus); border-radius: 50%; background: #fff; }
+.brt-line > li[data-shared]::after { background: var(--lane-moto); }
+.brt-dash { background: repeating-linear-gradient(90deg, var(--lane-bus) 0 8px, #0000 8px 12px); }

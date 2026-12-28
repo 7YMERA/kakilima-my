@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BusRoute from "@/components/BusRoute";
 import FederalFilm from "@/components/FederalFilm";
 import OneMoreLane from "@/components/OneMoreLane";
 import Src from "@/components/Src";
@@ -162,7 +163,7 @@ const Train = () => (
 );
 
 const brt = [
-  ["34 km", "of bus lane that cars can’t use"],
+  ["34 km", "from Pasar Seni to Klang"],
   ["25", "stations, linked to the LRT, MRT and KTM"],
   ["40 min", "from KL to Klang, down from 70"],
   ["400,000", "trips a day, by the planners’ own forecast"],
@@ -381,6 +382,8 @@ export default function WhyTrainsPage() {
             <Src s={{ name: "The Edge, January 2017", href: "https://theedgemalaysia.com/article/spad-invites-bids-kuala-lumpur-klang-brt" }} />
           </div>
 
+          <BusRoute />
+
           <h3 className="mt-14 text-h2">Why was it cancelled?</h3>
           <div className="mt-5 grid gap-x-14 gap-y-6 lg:grid-cols-2">
             <div>
@@ -399,12 +402,13 @@ export default function WhyTrainsPage() {
             <div>
               <p className="font-display text-h3 font-extrabold">Overlap is the whole point.</p>
               <p className="mt-3">
-                Nobody cancels a highway because there’s already a road nearby. Two ways to get home means that when one breaks down, you still get home. The bus would have stopped along the Federal Highway. The train goes through different neighbourhoods. They’d have fed each other.
+                Nobody cancels a highway because there’s already a road nearby. Two ways to get home means that when one breaks down, you still get home. The bus goes straight down the Federal Highway. The train goes through different neighbourhoods. They’d have met at four stops and fed each other.
               </p>
               <p className="mt-4">
                 Building both at once would have been messy, I’ll give them that. But that’s a reason to do one after the other, not to throw one away. LRT3 is the Shah Alam Line now, and it opened in June 2026. So for eight and a half years, people here got neither.
               </p>
-              <p className="mt-4">The train is running and the road is ours. There’s nothing left to clash with, so bring the bus lane back.</p>
+              <p className="mt-4">The train is running and the road is ours. There’s nothing left to clash with. Even the transport minister said back then that there was space in the middle of the highway. So bring the bus back, and this time give it its own lane all the way to Klang.</p>
+              <Src s={{ name: "FMT, on the space in the middle", href: "https://www.freemalaysiatoday.com/category/nation/2017/04/15/kl-klang-brt-service-ready-in-two-years-says-liow/" }} />
             </div>
           </div>
         </div>
