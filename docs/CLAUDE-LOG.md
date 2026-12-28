@@ -1,6 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-28 Topics in the top bar, and a page for the BRT
+- Merged and live: [PR 18](https://github.com/7YMERA/kakilima-my/pull/18).
 - The bar's links are now five topic dropdowns from `menu` in `lib/site.ts`; on phones the Menu button opens the same topics as folds (`components/Header.tsx`, and `src/site-menu.js` for the 3D pages).
 - `/bring-back-brt` took `#bus-lanes`, `#federal-highway`, `#brt` and `#bike` from `/why-trains`, which was too crowded. `MovedParts` sends old links on. The price bars compare a 2017 analyst estimate with LRT3's final cost, so keep the caveat under them.
 - `Fold` now folds on every screen size, not only phones. `/ideas` shows the opening of each idea and folds the rest.
