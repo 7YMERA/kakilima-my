@@ -57,7 +57,7 @@ export default function BusRoute() {
         </span>
       </p>
       <p className="mt-3 max-w-3xl text-small">
-        Redrawn from Wikipedia. The planners said 25 stops, but no official list is online any more, so a couple may be missing.
+        Redrawn from Wikipedia. The planners said 25 stops, but I couldn’t find their list, so a couple may be missing.
       </p>
       <Src s={{ name: "Wikipedia, BRT Federal Line", href: "https://en.wikipedia.org/wiki/BRT_Federal_Line" }} />
     </div>
