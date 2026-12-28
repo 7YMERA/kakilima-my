@@ -1,5 +1,11 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-28 Tolls, the Federal Highway and who's in charge
+- New pages `/tolls` (cameras instead of booths) and `/who-decides` (his commission journal, fact checked). `/why-trains` gained `#federal-highway`, `#brt` (the KL to Klang busway cancelled in 2017 because it would "overlap with LRT3") and `#bike`.
+- Two new films, both from `src/lanes/roads.js`: `FILM=toll|federal node tools/lanes/shoot.cjs`, then `tools/lanes/cut.sh NAME …`. If you change the timing constants, change the caption steps in `components/TollFilm.tsx` or `FederalFilm.tsx`.
+- No source was found for a cancelled 2018 *bicycle* lane on the Federal Highway, so the site doesn't claim one. LRT3 was cut by the Cabinet in July 2018, never cancelled.
+- Open: what a trial would cost and who pays, and the owner's OK on the six rules in `/who-decides`.
+
 ## 2026-12-27 "Trains lose money." So do roads.
 - New `/why-trains`, asked for by the owner: a 3D film of one more lane filling up, the road and rail bills side by side, and honest answers to "but". Linked from the home page, the top bar, the menu, the train meme and `/worth-it`. [Pull request 14](https://github.com/7YMERA/kakilima-my/pull/14), merged 2026-12-27 and live.
 - The film is `src/lanes/film.js`, a real car-following model in Three.js, filmed by `tools/lanes/shoot.cjs` (how to run it is at the top of the file). Nothing in it ships with the site. How many new cars arrive is our choice, and the page says so.
@@ -85,7 +91,7 @@
 - Main page has a second scroll scene, `components/CarPark.tsx`: the hypermarket car park becomes a café crescent, then evening. Frames from `blender/scripts/integration/gather.py`. Both scroll scenes share `components/useFrames.ts`.
 - `/jalan-kita#under` (land under the DASH), `/ideas#highways` and `/ideas#trains` added, with renders from `blender/scripts/integration/visions.py`.
 - New pages: `/worth-it` (what doing nothing costs, who gains, a car cost calculator, what isn't costed yet) and `/nuclear-101` (cutaway from `blender/scripts/integration/reactor.py`, true or false quiz in `content/crash-course.ts`).
-- Parked: the owner's "strong commission" journal. Feedback given in chat, not published.
+- The owner's "strong commission" journal is now `/who-decides`.
 - The 3D map's car park stop shows the same café crescent.
 - The owner is deleting the `jalankita-my` Vercel project and putting the site live on `kakilima-my` themselves. Don't touch Vercel until they say it's safe.
 

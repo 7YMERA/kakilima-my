@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FederalFilm from "@/components/FederalFilm";
 import OneMoreLane from "@/components/OneMoreLane";
+import Src from "@/components/Src";
 import { buttonVariants } from "@/components/ui/button";
-import type { Source } from "@/content/ideas";
 
 export const metadata: Metadata = {
   title: "“Trains lose money.” So do roads.",
   description: "Why one more lane fills up again, what our roads cost to look after, and why neither roads nor trains were built to make a profit.",
 };
-
-const Src = ({ s }: { s: Source }) => (
-  <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-small text-current underline underline-offset-4">
-    {s.name}
-    <span className="sr-only"> (opens in a new tab)</span>
-  </a>
-);
 
 const star = (path: string) => `https://www.thestar.com.my/news/nation/${path}`;
 
@@ -166,6 +160,13 @@ const Train = () => (
     ))}
   </svg>
 );
+
+const brt = [
+  ["34 km", "of bus lane that cars can’t use"],
+  ["25", "stations, linked to the LRT, MRT and KTM"],
+  ["40 min", "from KL to Klang, down from 70"],
+  ["400,000", "trips a day, by the planners’ own forecast"],
+];
 
 export default function WhyTrainsPage() {
   return (
@@ -344,6 +345,100 @@ export default function WhyTrainsPage() {
           ))}
         </ol>
         <p className="mt-4 max-w-2xl text-lead">So put cameras on the buses, and let them send the fine. That’s cheaper than one more lane, and we can do it while the trains are being built.</p>
+      </section>
+
+      <section aria-labelledby="federal-highway" className="carpark-section mt-20">
+        <div className="shell pt-20 pb-8">
+          <h2 id="federal-highway" className="max-w-4xl text-h1">
+            The Federal Highway is ours again. Let’s use it.
+          </h2>
+          <p className="mt-5 max-w-2xl text-lead">
+            The tolls ended on 1 January 2018 and the government got the whole road back. No highway company to argue with. So here’s what I’d fit on it, without knocking down a single building.
+          </p>
+          <Src s={{ name: "Malay Mail, on who runs it now", href: "https://www.malaymail.com/news/malaysia/2018/02/05/whos-in-charge-of-the-federal-highway-now/1569847" }} />
+        </div>
+        <FederalFilm />
+      </section>
+      <div className="bg-asphalt text-paint">
+        <p className="shell py-6 text-small">My idea in 3D, not an official plan. Some stretches are tighter than this, so it would need a proper survey first.</p>
+      </div>
+
+      <section aria-labelledby="brt" className="bg-lane-moto text-[#14191f]">
+        <div className="shell py-20">
+          <h2 id="brt" className="max-w-4xl text-h1">
+            What we could have had
+          </h2>
+          <p className="mt-5 max-w-2xl text-lead">That bus lane isn’t something I made up. It was a real plan, KL to Klang, and it was supposed to be running by 2018.</p>
+          <dl className="mt-10 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
+            {brt.map(([n, what]) => (
+              <div key={what} className="flex flex-col-reverse justify-end border-t-4 border-[#14191f] pt-3">
+                <dt>{what}</dt>
+                <dd className="font-display text-h2 font-black">{n}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 flex flex-wrap gap-x-8">
+            <Src s={{ name: "The Edge, January 2017", href: "https://theedgemalaysia.com/article/spad-invites-bids-kuala-lumpur-klang-brt" }} />
+          </div>
+
+          <h3 className="mt-14 text-h2">Why was it cancelled?</h3>
+          <div className="mt-5 grid gap-x-14 gap-y-6 lg:grid-cols-2">
+            <div>
+              <p>
+                The transport commission called it the most important of 12 bus corridors, and asked companies to bid in January 2017. By the middle of the year, a council chaired by the prime minister had dropped it. The bidders got a short notice on a website.
+              </p>
+              <p className="mt-4">In November, Parliament asked why. The answer:</p>
+              <blockquote className="mt-4 border-l-4 border-[#14191f] pl-5 text-lead font-bold">
+                “The BRT would overlap with LRT3 and both projects can’t be constructed at the same time.”
+              </blockquote>
+              <p className="flex flex-wrap gap-x-8">
+                <Src s={{ name: "Malay Mail, 28 November 2017", href: "https://www.malaymail.com/news/malaysia/2017/11/28/kl-klang-brt-scrubbed-due-to-overlap-with-lrt3-says-putrajaya/1520125" }} />
+                <Src s={{ name: "The Edge, on how it was dropped", href: "https://theedgemalaysia.com/article/rm2b-klklang-busway-shelved" }} />
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-h3 font-extrabold">Overlap is the whole point.</p>
+              <p className="mt-3">
+                Nobody cancels a highway because there’s already a road nearby. Two ways to get home means that when one breaks down, you still get home. The bus would have stopped along the Federal Highway. The train goes through different neighbourhoods. They’d have fed each other.
+              </p>
+              <p className="mt-4">
+                Building both at once would have been messy, I’ll give them that. But that’s a reason to do one after the other, not to throw one away. LRT3 is the Shah Alam Line now, and it opened in June 2026. So for eight and a half years, people here got neither.
+              </p>
+              <p className="mt-4">The train is running and the road is ours. There’s nothing left to clash with, so bring the bus lane back.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="bike" className="shell pt-20">
+        <h2 id="bike" className="max-w-4xl text-h1">
+          Bicycles were meant to be there from the start
+        </h2>
+        <div className="mt-6 grid gap-x-14 gap-y-4 lg:grid-cols-2">
+          <div>
+            <p>
+              That narrow strip beside the highway was built in the 1970s for motorbikes and bicycles. Today it’s nearly all motorbikes, and cyclists have been asking for their space back.
+            </p>
+            <Src s={{ name: "The Star, October 2025", href: "https://www.thestar.com.my/metro/metro-news/2025/10/24/cranking-up-call-to-reclaim-bike-lane" }} />
+          </div>
+          <div>
+            <p>
+              RM20 million is going into fixing it for motorbikes, with 800 solar lights. Good. But the works ministry also said in December 2025 that it won’t upgrade the highway itself, because buying land costs too much. My version starts with the road we already have.
+            </p>
+            <p className="flex flex-wrap gap-x-8">
+              <Src s={{ name: "The Star, on the RM20 million", href: star("2026/05/21/federal-highway-motorcycle-lane-upgrade-to-be-done-in-august") }} />
+              <Src s={{ name: "The Star, on no upgrade", href: star("2025/12/15/no-plan-to-upgrade-federal-highway-too-costly-says-nanta") }} />
+            </p>
+          </div>
+        </div>
+        <p className="mt-8 flex flex-wrap gap-3">
+          <Link href="/tolls" className={buttonVariants({ variant: "primary" })}>
+            Why do we still stop to pay tolls?
+          </Link>
+          <Link href="/who-decides" className={buttonVariants()}>
+            Who decides all this?
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="buts" className="shell pt-20">
