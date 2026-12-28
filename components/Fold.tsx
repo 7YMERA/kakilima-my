@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Folded behind a tap on phones, always open on wider screens (see .fold in globals.css).
+// Detail that stays folded until you ask for it, so a page shows its main points first.
 export function Fold({ label, topic, children }: { label: string; topic: string; children: ReactNode }) {
   return (
     <details className="fold group">

@@ -7,7 +7,7 @@ import { CHECKED, ideas } from "@/content/ideas";
 
 export const metadata: Metadata = {
   title: "Clean energy",
-  description: "Why I think nuclear should power Malaysia’s trains and what comes after them, with every claim checked, including the ones I got wrong.",
+  description: "Why I think nuclear should power Malaysia’s trains and what comes after them, with the numbers and where they come from.",
 };
 
 const power = ideas.find((i) => i.id === "power")!;
@@ -66,10 +66,10 @@ export default function CleanEnergyPage() {
         <h2 id="case" className="max-w-3xl text-h1">
           {power.title}
         </h2>
-        <IdeaBody idea={power} level={3} />
+        <IdeaBody idea={power} level={3} facts />
       </section>
       <p className="mt-10 text-small text-muted">
-        All figures checked on {CHECKED}. See how power fits with the rest on the <Link href="/ideas" className="link">map of ideas</Link>.
+        Figures from {CHECKED}. See how power fits with the rest on the <Link href="/ideas" className="link">map of ideas</Link>.
       </p>
     </div>
   );

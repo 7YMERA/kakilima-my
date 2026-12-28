@@ -175,7 +175,7 @@ export default function TollsPage() {
           A plaza can be more than twice as wide as the road it’s on. Take the booths out and that space can be trees, a bus stop, a bike lane or a rest area. Just please, not two more lanes.
         </p>
         <p className="mt-8 flex flex-wrap gap-3">
-          <Link href="/why-trains#federal-highway" className={buttonVariants({ variant: "primary" })}>
+          <Link href="/bring-back-brt#federal-highway" className={buttonVariants({ variant: "primary" })}>
             What I’d do with the Federal Highway
           </Link>
           <Link href="/who-decides" className={buttonVariants()}>

@@ -53,7 +53,7 @@ let step = 0, tour = null, roofUp = false;
 
 /* ── the scene ── */
 const stage = $('stage'), cv = $('cv'); let R;
-try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (_) { $('text').textContent = 'This needs 3D graphics, and this browser has them turned off. The story behind it is on the “Trains lose money” page.'; throw _; }
+try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (_) { $('text').textContent = 'This needs 3D graphics, and this browser has them turned off. The story behind it is on the “Bring back the BRT” page.'; throw _; }
 R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = !touch; R.shadowMap.type = THREE.PCFSoftShadowMap; R.clippingPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -X0 + .02), new THREE.Plane(new THREE.Vector3(-1, 0, 0), X1 + .02)];
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .5, 700); scene.background = new THREE.Color('#a9d4ee');
 const sun = new THREE.DirectionalLight('#fff2dc', 1.0); sun.position.set(-70, 110, 80); scene.add(sun, sun.target, new THREE.HemisphereLight('#eaf3fb', '#b9ab93', .72));

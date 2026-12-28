@@ -527,14 +527,6 @@ body:has(.ride) header.sticky { background: color-mix(in srgb, var(--bg) 97%, tr
 .ride[data-state="off"] .ride-pick { display: inline; }
 .ride[data-state="off"] .ride-stage img { width: 100%; aspect-ratio: 16 / 9; object-position: 50% 100%; border-radius: 14px; margin-bottom: 2rem; }
 
-/* Fold.tsx: open on wide screens. Browsers without ::details-content keep the tap. */
-@supports selector(details::details-content) {
-  @media (min-width: 640px) {
-    .fold > summary { display: none; }
-    .fold::details-content { content-visibility: visible; height: auto; }
-  }
-}
-
 /* Early days: two train lines run down the page and become one at the merge. */
 .early, .early-key { --kl: var(--green); --jk: var(--brand); --one: #ffc02e; }
 .early > li { position: relative; padding: 0 0 4.5rem 3.25rem; scroll-margin-top: 6rem; }

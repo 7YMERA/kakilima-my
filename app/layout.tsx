@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 ))}
               </ul>
             </div>
-            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-5">
               {menu.map((g) => (
                 <nav key={g.title} aria-label={g.title}>
                   <p className="font-display font-extrabold">{g.title}</p>

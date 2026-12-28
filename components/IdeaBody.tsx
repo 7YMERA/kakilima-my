@@ -4,8 +4,8 @@ import RideMaths from "@/components/RideMaths";
 import { buttonVariants } from "@/components/ui/button";
 import type { Idea } from "@/content/ideas";
 
-/** The argument on one side, the fact check on the other. `level` keeps the headings in order on each page. */
-export default function IdeaBody({ idea, level = 4 }: { idea: Idea; level?: 3 | 4 }) {
+/** The argument on one side, the fact check on the other. `facts` states each point plainly instead of quoting a claim and checking it. `level` keeps the headings in order on each page. */
+export default function IdeaBody({ idea, level = 4, facts = false }: { idea: Idea; level?: 3 | 4; facts?: boolean }) {
   const H = `h${level}` as "h3" | "h4";
   return (
     <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-2">
@@ -65,11 +65,11 @@ export default function IdeaBody({ idea, level = 4 }: { idea: Idea; level?: 3 | 
         </Link>
       </div>
       <div className="lg:sticky lg:top-24 lg:self-start">
-        <H className="text-h3">Fact check</H>
+        <H className="text-h3">{facts ? "The facts" : "Fact check"}</H>
         <dl className="mt-3">
           {idea.checks.map((c) => (
             <div key={c.claim} className="edge border-x-0 border-b-0 border-border py-4">
-              <dt className="font-bold">“{c.claim}”</dt>
+              <dt className="font-bold">{facts ? c.claim : `“${c.claim}”`}</dt>
               <dd className="mt-1">
                 {c.finding}
                 {c.sources.length > 0 && (

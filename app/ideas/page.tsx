@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fold } from "@/components/Fold";
 import IdeaBody from "@/components/IdeaBody";
 import IdeasMap from "@/components/IdeasMap";
 import { CHECKED, ideas } from "@/content/ideas";
@@ -22,9 +23,9 @@ export default function IdeasPage() {
       <nav aria-label="Map of the ideas" className="mt-12">
         <IdeasMap />
       </nav>
-      <h2 className="mt-24 max-w-3xl text-h1">The bigger ones, fact checked</h2>
+      <h2 className="mt-24 max-w-3xl text-h1">The bigger ones</h2>
       <p className="mt-5 max-w-2xl text-lead">
-        These go further than Jalan Kita, so I checked my own claims, including the ones I got wrong. Nuclear has <Link href="/clean-energy" className="link">its own page</Link>.
+        These go further than Jalan Kita, and each one links to where its numbers come from. Nuclear has <Link href="/clean-energy" className="link">its own page</Link>.
       </p>
 
       <div className="mt-14 grid gap-28">
@@ -37,7 +38,10 @@ export default function IdeasPage() {
             {i.image && (
               <Image src={i.image.src} alt={i.image.alt} width={1600} height={900} sizes="(min-width: 1248px) 1168px, 100vw" className={cn("mt-8 rounded-md", i.image.bg)} />
             )}
-            <IdeaBody idea={i} />
+            <p className="mt-8 max-w-3xl text-lead">{i.body[0]}</p>
+            <Fold label="The rest of the idea, and the fact check" topic={i.title}>
+              <IdeaBody idea={{ ...i, body: i.body.slice(1) }} />
+            </Fold>
           </section>
         ))}
       </div>

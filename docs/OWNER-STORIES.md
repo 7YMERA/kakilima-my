@@ -29,7 +29,8 @@ These are first-hand experiences from the owner. Every design choice on the site
 | Credit the people already doing the work | `/people` | Live |
 | Early versions of both sites | `/early-days` | Live |
 | Tolls by camera, not booths | `/tolls` | Built |
-| Federal Highway for bikes, buses and motorbikes | `/why-trains#federal-highway` | Built |
+| Federal Highway for bikes, buses and motorbikes | `/bring-back-brt#federal-highway` | Live |
+| Bring back the KL to Klang BRT | `/bring-back-brt` | Built |
 | One strong transport commission | `/who-decides` | Published with fact checks. Still open: pilot cost, who pays, and the owner’s OK on the rules |
 | Social posting, logins, community wall | Removed | Dropped by the owner |
 
@@ -226,8 +227,17 @@ After: courts, seats, bike lanes, walk paths, parks, a riverside, flood mitigati
 - The road needs homes, malls, shop lots and parks, with twists and turns.
 - In a before and after picture, never make it look like a building was destroyed for a bike lane.
 
+## Bring back the BRT (2026-12-28)
+*Drives: `/bring-back-brt`.*
+
+- He really wants the BRT revived, and it matters for everyone. Stops are cheap to build and easy to add. Not everyone has easy access to the LRT, and buses fill that gap.
+- He takes the bus to work, and so do many others, to reach the LRT, the MRT or offices along the road. KL, Shah Alam and Klang are congested, and this helps people who are fed up with it.
+- Leaving the car at home saves petrol, tolls and maintenance in a hard economy. One Rapid KL pass pays for all of it.
+- Pages were too crowded, with too many topics in one place. Group things by topic.
+- On nuclear, state the facts plainly. Don't say he fact checked himself or his Instagram stories. Keep the meme.
+
 ## Tolls and the Federal Highway (2026-12-28)
-*Drives: `/tolls`, `/why-trains#federal-highway`.*
+*Drives: `/tolls`, `/bring-back-brt#federal-highway`.*
 
 - He's stressed that the government won't go all out on camera-only tolls "like in the US", so the lanes can shrink and there's no buffer to queue in. "There's already a solution in front of our eyes yet they're putting a blind eye to it."
 - The Federal Highway belongs to the government already, so make it multi-use: motorbikes, bicycles, buses.

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import BusRoute from "@/components/BusRoute";
-import FederalFilm from "@/components/FederalFilm";
+import { Fold } from "@/components/Fold";
+import MovedParts from "@/components/MovedParts";
 import OneMoreLane from "@/components/OneMoreLane";
 import Src from "@/components/Src";
 import { buttonVariants } from "@/components/ui/button";
@@ -84,34 +83,6 @@ const lanes = [
   },
 ];
 
-const busLanes = [
-  {
-    when: "Early 1980s",
-    body: "KL tries a bus lane on Jalan Ipoh. It fades away because nobody enforces it.",
-    s: { name: "Paul Barter, 2004 (PDF)", href: "https://lkyspp.nus.edu.sg/docs/default-source/faculty-publications/paul-a-barter/barter-lockin-in-kl-idpr-paper.pdf?sfvrsn=9230940b_2" },
-  },
-  {
-    when: "1997",
-    body: "Bus lanes go in on the city’s main roads. By 2004 most had been dropped, says the same paper. A 2011 study called them almost non-existent, and weak enforcement was the first reason it listed.",
-    s: { name: "Meliti and Hamsa, 2011 (PDF)", href: "https://www.jstage.jst.go.jp/article/easts/9/0/9_0_986/_pdf" },
-  },
-  {
-    when: "2023",
-    body: "Rapid Bus’s chief executive says that without enforcement they’d need about 41 more buses, so keeping the lanes clear is the better deal.",
-    s: { name: "Malay Mail", href: "https://www.malaymail.com/news/malaysia/2023/07/14/rapid-bus-stricter-enforcement-to-clear-bus-lanes-in-kl/79820" },
-  },
-  {
-    when: "2025",
-    body: "City Hall fines 23 drivers for using bus lanes in the whole year. Three had paid. Meanwhile a test with cameras on three buses kept spotting drivers in the lane, over 1,300 on average. It was only a test, so nobody was fined.",
-    s: { name: "Berita Harian, in Malay", href: "https://www.bharian.com.my/amp/berita/nasional/2026/02/1506383/lebih-1300-secara-purata-pemandu-kenderaan-dikesan-ceroboh-lorong" },
-  },
-  {
-    when: "Now",
-    body: "The newer lanes work. Rapid Bus says buses there went from about 10 to 20 km/h at rush hour and save 5 to 20 minutes. Another 47 km is planned by the end of 2027.",
-    s: { name: "The Star, May 2026", href: "https://www.thestar.com.my/metro/metro-news/2026/05/22/three-new-bus-lanes-for-kl-city" },
-  },
-];
-
 const buts = [
   {
     q: "“But highways do make money.”",
@@ -163,16 +134,10 @@ const Train = () => (
   </svg>
 );
 
-const brt = [
-  ["34 km", "from Pasar Seni to Klang"],
-  ["25", "stations, linked to the LRT, MRT and KTM"],
-  ["40 min", "from KL to Klang, down from 70"],
-  ["400,000", "trips a day, by the planners’ own forecast"],
-];
-
 export default function WhyTrainsPage() {
   return (
     <div className="pb-24">
+      <MovedParts to="/bring-back-brt" ids={["bus-lanes", "federal-highway", "brt", "bike"]} />
       <section aria-labelledby="top" className="carpark-section">
         <div className="shell pt-12 pb-8">
           <h1 id="top" className="max-w-4xl text-hero leading-[0.92] font-black tracking-[-0.035em]">
@@ -210,26 +175,26 @@ export default function WhyTrainsPage() {
           <h2 id="npe" className="max-w-3xl text-h1">
             And we’re building the next one right now
           </h2>
-          <div className="mt-6 grid gap-x-14 gap-y-6 lg:grid-cols-2">
-            <div>
+          <div className="mt-6 max-w-3xl">
               <p className="text-lead">
                 Since 18 December 2026, part of the New Pantai Expressway at Pantai Dalam has been on a diversion. It stays that way until <strong>31 March 2029</strong>. They’re adding NPE 2, a RM1.7 billion elevated highway to Jalan Istana.
               </p>
               <p className="mt-4">You can still get through on temporary routes. It’s an area that already has KTM and LRT stations.</p>
               <Src s={{ name: "Malay Mail, on the diversion", href: "https://www.malaymail.com/news/malaysia/2026/12/17/npe-motorists-face-27-month-traffic-diversion-at-pantai-dalam-pantai-sentral-from-tomorrow/247542" }} />
-            </div>
-            <div>
+            <Fold label="What the builder says, and what makes me nervous" topic="New Pantai Expressway">
+              <div className="mt-5">
               <p>
                 <strong>What the builder says:</strong> it takes about 40% of the traffic off Jalan Bangsar and saves up to 25 minutes at rush hour. The company is borrowing for it and drivers pay it back in tolls, so it isn’t your tax money.
               </p>
               <p className="mt-4">
                 <strong>What makes me nervous:</strong> the same company expects 40,000 vehicles a day in the first year, then 2 to 3% more every year. So even their plan has it getting busier. I hope it works. I’d just like the next RM1.7 billion to move people, not only cars.
               </p>
+              </div>
               <p className="flex flex-wrap gap-x-8">
                 <Src s={{ name: "The Star, on the 40%", href: "https://www.thestar.com.my/business/business-news/2026/06/25/npe-2-targeted-for-october-2029-completion" }} />
                 <Src s={{ name: "The Edge, on the traffic forecast", href: "https://theedgemalaysia.com/node/808079" }} />
               </p>
-            </div>
+            </Fold>
           </div>
         </div>
       </section>
@@ -330,155 +295,26 @@ export default function WhyTrainsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="bus-lanes" className="shell pt-20">
-        <h2 id="bus-lanes" className="max-w-4xl text-h1">
-          We already had a cheap fix. We just didn’t guard it.
-        </h2>
-        <p className="mt-5 max-w-2xl text-lead">A bus lane is paint on a road we’ve already built. KL has been trying them since the 1980s, and the same thing keeps going wrong: cars drive in them.</p>
-        <ol className="mt-8">
-          {busLanes.map((b) => (
-            <li key={b.when} className="edge grid gap-x-10 gap-y-1 border-x-0 border-b-0 border-border py-5 lg:grid-cols-[12rem_1fr]">
-              <h3 className="text-h3">{b.when}</h3>
-              <div className="max-w-2xl">
-                <p>{b.body}</p>
-                <Src s={b.s} />
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 max-w-2xl text-lead">So put cameras on the buses, and let them send the fine. That’s cheaper than one more lane, and we can do it while the trains are being built.</p>
-      </section>
-
-      <section aria-labelledby="federal-highway" className="carpark-section mt-20">
-        <div className="shell pt-20 pb-8">
-          <h2 id="federal-highway" className="max-w-4xl text-h1">
-            The Federal Highway is ours again. Let’s use it.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lead">
-            The tolls ended on 1 January 2018 and the government got the whole road back. No highway company to argue with. So here’s what I’d fit on it, without knocking down a single building.
-          </p>
-          <Src s={{ name: "Malay Mail, on who runs it now", href: "https://www.malaymail.com/news/malaysia/2018/02/05/whos-in-charge-of-the-federal-highway-now/1569847" }} />
-        </div>
-        <FederalFilm />
-      </section>
-      <div className="bg-asphalt text-paint">
-        <p className="shell py-6 text-small">My idea in 3D, not an official plan. Some stretches are tighter than this, so it would need a proper survey first.</p>
-      </div>
-
-      <section aria-labelledby="brt" className="bg-lane-moto text-[#14191f]">
-        <div className="shell py-20">
-          <h2 id="brt" className="max-w-4xl text-h1">
-            What we could have had
-          </h2>
-          <p className="mt-5 max-w-2xl text-lead">That bus lane isn’t something I made up. It was a real plan, KL to Klang, and it was supposed to be running by 2018.</p>
-          <dl className="mt-10 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
-            {brt.map(([n, what]) => (
-              <div key={what} className="flex flex-col-reverse justify-end border-t-4 border-[#14191f] pt-3">
-                <dt>{what}</dt>
-                <dd className="font-display text-h2 font-black">{n}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6 flex flex-wrap gap-x-8">
-            <Src s={{ name: "The Edge, January 2017", href: "https://theedgemalaysia.com/article/spad-invites-bids-kuala-lumpur-klang-brt" }} />
-          </div>
-
-          <BusRoute />
-
-          <div className="mt-14 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
-            <a href="/3d/brt" className="block overflow-hidden rounded-xl">
-              <Image src="/img/brt.webp" alt="A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars." width={1280} height={720} sizes="(min-width: 1024px) 56vw, 100vw" className="h-auto w-full" />
-            </a>
-            <div>
-              <h3 className="text-h2">How would you get to a stop in the middle of a highway?</h3>
-              <p className="mt-4">Over it, across it or under it. I built all three in 3D, so you can walk in and see what each one costs you.</p>
-              <a href="/3d/brt" className={buttonVariants({ variant: "primary", className: "mt-6" })}>
-                Go inside the stop
-              </a>
-            </div>
-          </div>
-
-          <h3 className="mt-14 text-h2">Why was it cancelled?</h3>
-          <div className="mt-5 grid gap-x-14 gap-y-6 lg:grid-cols-2">
-            <div>
-              <p>
-                The transport commission called it the most important of 12 bus corridors, and asked companies to bid in January 2017. By the middle of the year, a council chaired by the prime minister had dropped it. The bidders got a short notice on a website.
-              </p>
-              <p className="mt-4">In November, Parliament asked why. The answer:</p>
-              <blockquote className="mt-4 border-l-4 border-[#14191f] pl-5 text-lead font-bold">
-                “The BRT would overlap with LRT3 and both projects can’t be constructed at the same time.”
-              </blockquote>
-              <p className="flex flex-wrap gap-x-8">
-                <Src s={{ name: "Malay Mail, 28 November 2017", href: "https://www.malaymail.com/news/malaysia/2017/11/28/kl-klang-brt-scrubbed-due-to-overlap-with-lrt3-says-putrajaya/1520125" }} />
-                <Src s={{ name: "The Edge, on how it was dropped", href: "https://theedgemalaysia.com/article/rm2b-klklang-busway-shelved" }} />
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-h3 font-extrabold">Overlap is the whole point.</p>
-              <p className="mt-3">
-                Nobody cancels a highway because there’s already a road nearby. Two ways to get home means that when one breaks down, you still get home. The bus goes straight down the Federal Highway. The train goes through different neighbourhoods. They’d have met at four stops and fed each other.
-              </p>
-              <p className="mt-4">
-                Building both at once would have been messy, I’ll give them that. But that’s a reason to do one after the other, not to throw one away. LRT3 is the Shah Alam Line now, and it opened in June 2026. So for eight and a half years, people here got neither.
-              </p>
-              <p className="mt-4">The train is running and the road is ours. There’s nothing left to clash with. Even the transport minister said back then that there was space in the middle of the highway. So bring the bus back, and this time give it its own lane all the way to Klang.</p>
-              <Src s={{ name: "FMT, on the space in the middle", href: "https://www.freemalaysiatoday.com/category/nation/2017/04/15/kl-klang-brt-service-ready-in-two-years-says-liow/" }} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="bike" className="shell pt-20">
-        <h2 id="bike" className="max-w-4xl text-h1">
-          Bicycles were meant to be there from the start
-        </h2>
-        <div className="mt-6 grid gap-x-14 gap-y-4 lg:grid-cols-2">
-          <div>
-            <p>
-              That narrow strip beside the highway was built in the 1970s for motorbikes and bicycles. Today it’s nearly all motorbikes, and cyclists have been asking for their space back.
-            </p>
-            <Src s={{ name: "The Star, October 2025", href: "https://www.thestar.com.my/metro/metro-news/2025/10/24/cranking-up-call-to-reclaim-bike-lane" }} />
-          </div>
-          <div>
-            <p>
-              RM20 million is going into fixing it for motorbikes, with 800 solar lights. Good. But the works ministry also said in December 2025 that it won’t upgrade the highway itself, because buying land costs too much. My version starts with the road we already have.
-            </p>
-            <p className="flex flex-wrap gap-x-8">
-              <Src s={{ name: "The Star, on the RM20 million", href: star("2026/05/21/federal-highway-motorcycle-lane-upgrade-to-be-done-in-august") }} />
-              <Src s={{ name: "The Star, on no upgrade", href: star("2025/12/15/no-plan-to-upgrade-federal-highway-too-costly-says-nanta") }} />
-            </p>
-          </div>
-        </div>
-        <p className="mt-8 flex flex-wrap gap-3">
-          <Link href="/tolls" className={buttonVariants({ variant: "primary" })}>
-            Why do we still stop to pay tolls?
-          </Link>
-          <Link href="/who-decides" className={buttonVariants()}>
-            Who decides all this?
-          </Link>
-        </p>
-      </section>
-
       <section aria-labelledby="buts" className="shell pt-20">
         <h2 id="buts" className="text-h1">
           “But…”
         </h2>
-        <dl className="mt-6">
+        <div className="mt-8">
           {buts.map((b) => (
-            <div key={b.q} className="edge grid gap-x-10 gap-y-2 border-x-0 border-b-0 border-border py-6 lg:grid-cols-[22rem_1fr]">
-              <dt className="font-display text-h3 leading-snug font-extrabold">{b.q}</dt>
-              <dd className="max-w-2xl">
-                {b.a}
-                {b.s && (
-                  <>
-                    <br />
-                    <Src s={b.s} />
-                  </>
-                )}
-              </dd>
-            </div>
+            <details key={b.q} className="edge group border-x-0 border-b-0 border-border">
+              <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-md py-3 font-display text-h3 leading-snug font-extrabold hover:text-brand">
+                {b.q}
+                <span aria-hidden="true" className="text-h2 leading-none group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="max-w-2xl pb-6">
+                <p>{b.a}</p>
+                {b.s && <Src s={b.s} />}
+              </div>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
 
       <section aria-labelledby="serve" className="shell pt-16">
@@ -489,7 +325,10 @@ export default function WhyTrainsPage() {
           They’re there so people can get to work, school and the clinic. So let’s stop asking whether a train makes money, and ask how many people it gets home on time.
         </p>
         <p className="mt-8 flex flex-wrap gap-3">
-          <Link href="/ideas#rail" className={buttonVariants({ variant: "primary" })}>
+          <Link href="/bring-back-brt" className={buttonVariants({ variant: "primary" })}>
+            The cheap fix: bring back the BRT
+          </Link>
+          <Link href="/ideas#rail" className={buttonVariants()}>
             Where I’d put the trains
           </Link>
           <Link href="/worth-it" className={buttonVariants()}>

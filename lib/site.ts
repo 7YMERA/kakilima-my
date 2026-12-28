@@ -1,23 +1,29 @@
-// Every page on the site, in one place. The menu, the footer and the stops at the bottom of each page all come from here.
-export type Page = { href: string; text: string; note: string; /** For the bar at the top, where room is tight. */ short?: string; /** A static 3D page outside the Next router, so it needs a full page load. */ plain?: boolean };
+// Every page on the site, in one place. The bar at the top, the menu, the footer and the stops at the bottom of each page all come from here.
+export type Page = { href: string; text: string; note: string; /** A static 3D page outside the Next router, so it needs a full page load. */ plain?: boolean };
 
 export const menu: { title: string; pages: Page[] }[] = [
   {
-    title: "The ideas",
+    title: "Streets and homes",
     pages: [
       { href: "/jalan-kita", text: "Jalan Kita", note: "The plan for 2036" },
       { href: "/oku-safety", text: "OKU safety", note: "Front door to train seat, no steps" },
-      { href: "/courtyard-flats", text: "Courtyard flats", short: "Flats", note: "Homes around a shared garden" },
-      { href: "/ideas", text: "Map of ideas", short: "Ideas", note: "Every idea as one network" },
+      { href: "/courtyard-flats", text: "Courtyard flats", note: "Homes around a shared garden" },
+      { href: "/ideas", text: "Map of ideas", note: "Every idea as one network" },
     ],
   },
   {
-    title: "The arguments",
+    title: "Buses and trains",
     pages: [
-      { href: "/why-trains", text: "“Trains lose money”", short: "Why trains", note: "So do roads. Here’s the bill" },
+      { href: "/bring-back-brt", text: "Bring back the BRT", note: "KL to Klang, past the jam" },
+      { href: "/why-trains", text: "“Trains lose money”", note: "So do roads. Here’s the bill" },
       { href: "/tolls", text: "Why do we still stop to pay?", note: "Swap toll booths for cameras" },
       { href: "/who-decides", text: "Who’s in charge?", note: "One boss for trains, buses and roads" },
-      { href: "/clean-energy", text: "Clean energy", short: "Energy", note: "Why I’d run trains on nuclear" },
+    ],
+  },
+  {
+    title: "Energy and money",
+    pages: [
+      { href: "/clean-energy", text: "Clean energy", note: "Why I’d run trains on nuclear" },
       { href: "/nuclear-101", text: "Nuclear crash course", note: "How it works, with a quiz" },
       { href: "/worth-it", text: "Is it worth the money?", note: "What doing nothing costs" },
     ],
@@ -35,7 +41,7 @@ export const menu: { title: string; pages: Page[] }[] = [
     ],
   },
   {
-    title: "Who’s behind it",
+    title: "About",
     pages: [
       { href: "/trailer", text: "Trailer", note: "All of it in 38 seconds" },
       { href: "/people", text: "People", note: "They were doing this first" },
@@ -48,13 +54,10 @@ export const menu: { title: string; pages: Page[] }[] = [
 /** The game, which gets its own button on every page. */
 export const DRIVE = menu.flatMap((g) => g.pages).find((p) => p.href === "/3d/drive")!;
 
-/** Shown in the bar on wide screens. */
-export const navLinks = ["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/clean-energy", "/people"].map((h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!);
-
 /** The reading order, for the previous and next stops. */
 export const route: Page[] = [
   { href: "/", text: "KakiLima", note: "Back to the start" },
-  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/tolls", "/who-decides", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
+  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/bring-back-brt", "/why-trains", "/tolls", "/who-decides", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
     (h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!,
   ),
 ];

@@ -1,8 +1,14 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-28 Topics in the top bar, and a page for the BRT
+- The bar's links are now five topic dropdowns from `menu` in `lib/site.ts`; on phones the Menu button opens the same topics as folds (`components/Header.tsx`, and `src/site-menu.js` for the 3D pages).
+- `/bring-back-brt` took `#bus-lanes`, `#federal-highway`, `#brt` and `#bike` from `/why-trains`, which was too crowded. `MovedParts` sends old links on. The price bars compare a 2017 analyst estimate with LRT3's final cost, so keep the caveat under them.
+- `Fold` now folds on every screen size, not only phones. `/ideas` shows the opening of each idea and folds the rest.
+- `IdeaBody` has `facts`, used for nuclear: points stated plainly, no "fact check" wording (owner's request).
+
 ## 2026-12-28 Tolls, the Federal Highway and who's in charge
 - Merged and live: [PR 15](https://github.com/7YMERA/kakilima-my/pull/15).
-- `/3d/brt` "Inside a BRT stop" (owner's request, live since [PR 16](https://github.com/7YMERA/kakilima-my/pull/16); a source link per step since [PR 17](https://github.com/7YMERA/kakilima-my/pull/17)): an imagined island stop built by `blender/scripts/brt_station.py` (saved as `blender/brt_station.blend`, exported to `assets/models/brt/station.glb`), viewer in `src/brt/`. Three ways in (flyover, crossing, underground), seven steps and a walk-through. If the layout in the script moves, the routes in `station.js` must move too. Linked from the menu, `/explore`, home and `/why-trains#brt`. Has the site's music since 2026-12-28 (it was missing at first: every new 3D page needs `mountSoundButton`).
+- `/3d/brt` "Inside a BRT stop" (owner's request, live since [PR 16](https://github.com/7YMERA/kakilima-my/pull/16); a source link per step since [PR 17](https://github.com/7YMERA/kakilima-my/pull/17)): an imagined island stop built by `blender/scripts/brt_station.py` (saved as `blender/brt_station.blend`, exported to `assets/models/brt/station.glb`), viewer in `src/brt/`. Three ways in (flyover, crossing, underground), seven steps and a walk-through. If the layout in the script moves, the routes in `station.js` must move too. Linked from the menu, `/explore`, home and `/bring-back-brt#brt`. Has the site's music since 2026-12-28 (it was missing at first: every new 3D page needs `mountSoundButton`).
 - `components/BusRoute.tsx` has two lists, keep them apart: the cancelled BRT (23 of 25 stops known) and today's ordinary KL to Klang buses (28 stops, from the owner's Wikipedia screenshot).
 - New pages `/tolls` (cameras instead of booths) and `/who-decides` (his commission journal, fact checked). `/why-trains` gained `#federal-highway`, `#brt` (the KL to Klang busway cancelled in 2017 because it would "overlap with LRT3") and `#bike`.
 - Two new films, both from `src/lanes/roads.js`: `FILM=toll|federal node tools/lanes/shoot.cjs`, then `tools/lanes/cut.sh NAME …`. If you change the timing constants, change the caption steps in `components/TollFilm.tsx` or `FederalFilm.tsx`.
