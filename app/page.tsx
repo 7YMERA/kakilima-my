@@ -135,6 +135,9 @@ export default function Home() {
               <Link href="/why-trains#federal-highway" className={buttonVariants({ variant: "primary" })}>
                 See the Federal Highway
               </Link>
+              <a href="/3d/brt" className={buttonVariants()}>
+                Go inside a BRT stop
+              </a>
               <Link href="/who-decides" className={buttonVariants()}>
                 Who’s in charge?
               </Link>

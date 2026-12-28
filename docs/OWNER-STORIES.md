@@ -232,3 +232,4 @@ After: courts, seats, bike lanes, walk paths, parks, a riverside, flood mitigati
 - He's stressed that the government won't go all out on camera-only tolls "like in the US", so the lanes can shrink and there's no buffer to queue in. "There's already a solution in front of our eyes yet they're putting a blind eye to it."
 - The Federal Highway belongs to the government already, so make it multi-use: motorbikes, bicycles, buses.
 - The KL to Klang bus lane was dropped because it "overlaps with the Shah Alam Line". His answer: it's there to give people options.
+- He wants the BRT stop as one Blender build you can go through, zoom into and understand, like his train stations in Mind the Train: how it works, and how you get in by flyover, crossing the road or underground. Drives `/3d/brt`.

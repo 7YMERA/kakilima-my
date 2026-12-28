@@ -71,6 +71,7 @@ There’s more on the [map of ideas](https://kakilima-my.vercel.app/ideas).
 | [Clean energy](https://kakilima-my.vercel.app/clean-energy) | Why I’d run the trains on nuclear, fact checked |
 | [Nuclear crash course](https://kakilima-my.vercel.app/nuclear-101) | How a reactor works, with a quiz |
 | [“Trains lose money”](https://kakilima-my.vercel.app/why-trains) | So do roads. One more lane in 3D, and the real bills |
+| [Inside a BRT stop](https://kakilima-my.vercel.app/3d/brt) | A bus stop in the middle of a highway in 3D. Get in by flyover, crossing or underground, and walk onto the bus |
 | [Why do we still stop to pay?](https://kakilima-my.vercel.app/tolls) | Toll booths, the cameras that could replace them, and what’s in the way |
 | [Who’s actually in charge?](https://kakilima-my.vercel.app/who-decides) | One strong commission for trains, buses, roads and pavements |
 | [Is it worth the money?](https://kakilima-my.vercel.app/worth-it) | What the jams and crashes already cost us |
