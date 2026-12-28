@@ -15,6 +15,8 @@ export const menu: { title: string; pages: Page[] }[] = [
     title: "The arguments",
     pages: [
       { href: "/why-trains", text: "“Trains lose money”", short: "Why trains", note: "So do roads. Here’s the bill" },
+      { href: "/tolls", text: "Why do we still stop to pay?", note: "Swap toll booths for cameras" },
+      { href: "/who-decides", text: "Who’s in charge?", note: "One boss for trains, buses and roads" },
       { href: "/clean-energy", text: "Clean energy", short: "Energy", note: "Why I’d run trains on nuclear" },
       { href: "/nuclear-101", text: "Nuclear crash course", note: "How it works, with a quiz" },
       { href: "/worth-it", text: "Is it worth the money?", note: "What doing nothing costs" },
@@ -51,7 +53,7 @@ export const navLinks = ["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ide
 /** The reading order, for the previous and next stops. */
 export const route: Page[] = [
   { href: "/", text: "KakiLima", note: "Back to the start" },
-  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
+  ...["/jalan-kita", "/oku-safety", "/courtyard-flats", "/ideas", "/why-trains", "/tolls", "/who-decides", "/clean-energy", "/nuclear-101", "/worth-it", "/explore", "/people", "/early-days", "/trailer", "/about"].map(
     (h) => menu.flatMap((g) => g.pages).find((p) => p.href === h)!,
   ),
 ];

@@ -24,11 +24,13 @@ These are first-hand experiences from the owner. Every design choice on the site
 | Cars climb the sidewalk | `/#sidewalk` | Live |
 | Streets that force low speed | `/#slow` | Live |
 | OKU access, lessons from Singapore | `/oku-safety` | Live |
-| “Trains lose money.” So do roads. | `/why-trains` | Built, waiting for the owner to merge |
+| “Trains lose money.” So do roads. | `/why-trains` | Live |
 | Is it worth the money? | `/worth-it` | Live |
 | Credit the people already doing the work | `/people` | Live |
 | Early versions of both sites | `/early-days` | Live |
-| One strong transport commission | Not on the site | Parked: needs who appoints the board, camera data rules and pilot costs |
+| Tolls by camera, not booths | `/tolls` | Built |
+| Federal Highway for bikes, buses and motorbikes | `/why-trains#federal-highway` | Built |
+| One strong transport commission | `/who-decides` | Published with fact checks. Still open: pilot cost, who pays, and the owner’s OK on the rules |
 | Social posting, logins, community wall | Removed | Dropped by the owner |
 
 ---
@@ -224,3 +226,9 @@ After: courts, seats, bike lanes, walk paths, parks, a riverside, flood mitigati
 - The road needs homes, malls, shop lots and parks, with twists and turns.
 - In a before and after picture, never make it look like a building was destroyed for a bike lane.
 
+## Tolls and the Federal Highway (2026-12-28)
+*Drives: `/tolls`, `/why-trains#federal-highway`.*
+
+- He's stressed that the government won't go all out on camera-only tolls "like in the US", so the lanes can shrink and there's no buffer to queue in. "There's already a solution in front of our eyes yet they're putting a blind eye to it."
+- The Federal Highway belongs to the government already, so make it multi-use: motorbikes, bicycles, buses.
+- The KL to Klang bus lane was dropped because it "overlaps with the Shah Alam Line". His answer: it's there to give people options.

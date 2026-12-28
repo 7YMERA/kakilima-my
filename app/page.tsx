@@ -104,6 +104,45 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="tolls" className="bg-lane-bus text-paint">
+        <div className="shell grid gap-x-12 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+          <div className="overflow-hidden rounded-md lg:order-last">
+            <Clip video="/video/tolls-loop.mp4" poster="/video/tolls-wide.webp" name="toll booths to cameras" />
+          </div>
+          <div>
+            <h2 id="tolls" className="text-h1">
+              Why do we still stop to pay?
+            </h2>
+            <p className="mt-5 text-lead">Put cameras over the road, take the toll booths out, and plant trees where the queue used to be.</p>
+            <Link href="/tolls" className={buttonVariants({ className: "mt-7 gap-2 border-lane-moto bg-lane-moto text-[#14191f] hover:bg-white hover:text-[#14191f]" })}>
+              See what’s stopping us <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="federal">
+        <div className="shell grid gap-x-12 gap-y-8 py-16 sm:py-24 lg:grid-cols-[1.5fr_1fr] lg:items-center">
+          <div className="overflow-hidden rounded-md">
+            <Clip video="/video/federal-highway-loop.mp4" poster="/video/federal-highway-wide.webp" name="the Federal Highway" />
+          </div>
+          <div>
+            <h2 id="federal" className="text-h1">
+              We nearly got a bus lane from KL to Klang
+            </h2>
+            <p className="mt-5 text-lead">It was cancelled because it would “overlap” with the LRT. Here’s how I’d bring it back, with room for bikes too.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/why-trains#federal-highway" className={buttonVariants({ variant: "primary" })}>
+                See the Federal Highway
+              </Link>
+              <Link href="/who-decides" className={buttonVariants()}>
+                Who’s in charge?
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="doors">
         <h2 id="doors" className="sr-only">
           Two questions everyone asks

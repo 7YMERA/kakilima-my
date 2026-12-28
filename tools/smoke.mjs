@@ -60,7 +60,7 @@ async function open(url, { w = 1440, h = 900, reduce = true, wait = 5000 } = {})
 }
 
 // ── suites ─────────────────────────────────────────────────────────────────
-const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'why-trains', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses'];
+const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses'];
 
 async function suitePages() {
   for (const url of PAGES) for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -224,7 +224,7 @@ async function suiteSound() {
 }
 
 async function suiteFilms() {
-  await Promise.all(['', 'courtyard-flats', 'why-trains'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
+  await Promise.all(['', 'courtyard-flats', 'why-trains', 'tolls'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
     const name = `${path || 'home'} ${w}`;
     const p = await open(path, { w, h, reduce: false, wait: 500 });
     const film = () => p.evaluate(() => { const v = document.querySelector('.film video'); return { t: v.currentTime, paused: v.paused, w: v.videoWidth, wide: innerWidth > innerHeight }; });
