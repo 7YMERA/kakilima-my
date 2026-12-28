@@ -1,6 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-28 Tolls, the Federal Highway and who's in charge
+- Merged and live: [PR 15](https://github.com/7YMERA/kakilima-my/pull/15).
 - New pages `/tolls` (cameras instead of booths) and `/who-decides` (his commission journal, fact checked). `/why-trains` gained `#federal-highway`, `#brt` (the KL to Klang busway cancelled in 2017 because it would "overlap with LRT3") and `#bike`.
 - Two new films, both from `src/lanes/roads.js`: `FILM=toll|federal node tools/lanes/shoot.cjs`, then `tools/lanes/cut.sh NAME …`. If you change the timing constants, change the caption steps in `components/TollFilm.tsx` or `FederalFilm.tsx`.
 - `components/BusRoute.tsx` redraws the cancelled bus route from Wikipedia. Its picture of the Asia Jaya station is SPAD artwork and non-free, so don't add it. Sources disagree on stops (23 on the map, 24 or 25 in reports) and riders (400,000 or 600,000); the page uses SPAD's 2017 numbers.
