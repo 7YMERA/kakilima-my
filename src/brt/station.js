@@ -19,18 +19,18 @@ const WAYS = {
   bridge: {
     lift: [KERB, [48, .14, 32.2], [40, .14, 32.2], [39, .14, 34.3], [42.3, .14, 34.3, 'in'], [42.3, DECK, 34.3, 'ride'], [39, DECK, 34.3], [39, DECK, 0], [42.3, DECK, 0, 'in'], [42.3, FLOOR, 0, 'ride'], [39, FLOOR, 0], ...HALL],
     walk: [KERB, [48, .14, 31.6], [24.8, .14, 31.6], [24.8, .14, 34], [25.9, .14, 34], [36.6, DECK, 34], [39, DECK, 33], [39, DECK, -1.8], [36.8, DECK, -1.85], [26.4, FLOOR, -1.85], [18.4, FLOOR, -1.3]],
-    title: 'Take the flyover', text: 'It lands on both sides of the road, with stairs, an escalator and a lift on each side. A roof keeps you out of the sun and rain.', catch: 'it’s the biggest climb, because lorries have to fit under it. If the lift breaks, some people can’t get in at all.', climb: 'up and down again',
+    title: 'Take the flyover', src: ['BRT guide, access for everyone', 'universal-access/station-access'], text: 'It lands on both sides of the road, with stairs, an escalator and a lift on each side. A roof keeps you out of the sun and rain.', catch: 'it’s the biggest climb, because lorries have to fit under it. If the lift breaks, some people can’t get in at all.', climb: 'up and down again',
     cam: [[38, 3.5, 17], .62, .34, 47],
   },
   crossing: {
     lift: [KERB, [46, .14, 33], [39, .14, 30], [39, .12, 22.4, 'wait'], [39, .16, 3], [39, .16, 1.2], [36, .16, 1.7], [31, FLOOR, 1.8], [18, FLOOR, 1.78]],
-    title: 'Just walk across', text: 'Flat the whole way, and the shortest walk. The BRT guide says this is the best way in, as long as the cars are slow.', catch: 'this only works on a city street at 50 km/h or less. On the Federal Highway, you’d be crossing in front of cars doing highway speed.', climb: 'all flat',
+    title: 'Just walk across', src: ['BRT guide, getting to the station', 'pedestrian-access/station-access'], text: 'Flat the whole way, and the shortest walk. The BRT guide says this is the best way in, as long as the cars are slow.', catch: 'this only works on a city street at 50 km/h or less. On the Federal Highway, you’d be crossing in front of cars doing highway speed.', climb: 'all flat',
     cam: [[39, .5, 11], .6, .5, 40],
   },
   under: {
     lift: [KERB, [48, .14, 34.6], [39.8, .14, 34.6], [39.8, .14, 32.4], [42.8, .14, 32.4, 'in'], [42.8, TUN, 32.4, 'ride'], [39.4, TUN, 32.4], [39.4, TUN, 0], [42.8, TUN, 0, 'in'], [42.8, FLOOR, 0, 'ride'], [40, FLOOR, 1.2], ...HALL],
     walk: [KERB, [48, .14, 29.6], [27.4, .14, 29.6], [27.4, .14, 31.3], [28.6, .14, 31.3], [36.4, TUN, 31.3], [39, TUN, 31], [39, TUN, -1.8], [36.6, TUN, -1.85], [28.6, FLOOR, -1.85], [18.4, FLOOR, -1.3]],
-    title: 'Go under the road', text: 'It’s a shorter climb than the flyover, because people need less headroom than lorries. There’s room for a gentle ramp too, so you don’t need the lift.', catch: 'it has to stay bright, busy and dry. KL floods fast, so the pumps matter as much as the stairs.', climb: 'down and up again',
+    title: 'Go under the road', src: ['BRT guide, access for everyone', 'universal-access/station-access'], text: 'It’s a shorter climb than the flyover, because people need less headroom than lorries. There’s room for a gentle ramp too, so you don’t need the lift.', catch: 'it has to stay bright, busy and dry. KL floods fast, so the pumps matter as much as the stairs.', climb: 'down and up again',
     cam: [[31, -1.5, 27], .16, .2, 50], tall: [[37.5, -1.2, 28], -.02, .16, 27],
   },
 };
@@ -38,14 +38,15 @@ for (const w of Object.values(WAYS)) { w.walk ??= w.lift; let d = 0; w.lift.forE
 let way = 'bridge';
 
 /* ── the steps. cam: what to look at, angle round, angle up, distance ── */
+const GUIDE = 'https://brtguide.itdp.org/branch/master/guide/';
 const STEPS = [
-  { title: 'A bus stop that works like a train station', text: 'Cars crawl on the outside. Buses run in the middle, on their own blue lanes. Pick a way in, then walk through it.', cam: [[10, 0, 3], .5, .55, 128], pin: null },
+  { title: 'A bus stop that works like a train station', src: ['Wikipedia, the BRT we do have in Sunway', 'https://en.wikipedia.org/wiki/BRT_Sunway_Line'], text: 'Cars crawl on the outside. Buses run in the middle, on their own blue lanes. Pick a way in, then walk through it.', cam: [[10, 0, 3], .5, .55, 128], pin: null },
   { title: 'Get to the stop', text: 'Walk, cycle or take a small feeder bus from home. There’s shade to wait under and somewhere to lock your bike.', cam: [[55, 1, 33], -.35, .4, 34], pin: [58, 3.6, 36.6] },
   { cross: true, pin: { bridge: [39, 10, 17], crossing: [39, 1.8, 12], under: [39, .8, 17] } },
-  { title: 'Tap in before the bus comes', text: 'You pay at a gate, like the MRT. So nobody queues beside the driver, and everyone can use all three doors. One gate is wide, for wheelchairs, prams and luggage.', cam: [[16, 1.1, 0], -.95, .42, 15], open: true, pin: [15, 3.7, 0] },
-  { title: 'Wait at the same height as the bus', text: 'The platform is as high as the bus floor, so you roll straight in. Glass doors keep everyone off the road and only open when a bus is there. The raised yellow line guides a white cane.', cam: [[-2, .8, 0], 1.0, .72, 23], open: true, pin: [4, 4, 0] },
-  { title: 'Get on from the right', text: 'The platform is in the middle of the road, so it’s on the bus’s right. Our normal buses only have doors on the left. These need doors on both sides.', cam: [[-2.4, 1.2, 3.2], 2.62, .55, 14], open: true, bus: true, pin: [-3, 3.9, 4.6] },
-  { title: 'Let the express go past', text: 'A second lane at the stop means a full bus doesn’t wait behind another one. It also makes the road wider right here, so not every spot has room for it.', cam: [[-6, 0, 6], -.45, .5, 42], pin: [-34, 3.8, 8.35] },
+  { title: 'Tap in before the bus comes', src: ['BRT guide, faster boarding', 'system-speed-and-capacity/optimizing-the-station-to-vehicle-interface'], text: 'You pay at a gate, like the MRT. So nobody queues beside the driver, and everyone can use all three doors. One gate is wide, for wheelchairs, prams and luggage.', cam: [[16, 1.1, 0], -.95, .42, 15], open: true, pin: [15, 3.7, 0] },
+  { title: 'Wait at the same height as the bus', src: ['BRT guide, faster boarding', 'system-speed-and-capacity/optimizing-the-station-to-vehicle-interface'], text: 'The platform is as high as the bus floor, so you roll straight in. Glass doors keep everyone off the road and only open when a bus is there. The raised yellow line guides a white cane.', cam: [[-2, .8, 0], 1.0, .72, 23], open: true, pin: [4, 4, 0] },
+  { title: 'Get on from the right', src: ['BRT guide, planning the service', 'service-planning/basic-service-planning-concepts'], text: 'The platform is in the middle of the road, so it’s on the bus’s right. Our normal buses only have doors on the left. These need doors on both sides.', cam: [[-2.4, 1.2, 3.2], 2.62, .55, 14], open: true, bus: true, pin: [-3, 3.9, 4.6] },
+  { title: 'Let the express go past', src: ['BRT guide, station layouts', 'roadway-and-station-configurations/station-configurations'], text: 'A second lane at the stop means a full bus doesn’t wait behind another one. It also makes the road wider right here, so not every spot has room for it.', cam: [[-6, 0, 6], -.45, .5, 42], pin: [-34, 3.8, 8.35] },
 ];
 let step = 0, tour = null, roofUp = false;
 
@@ -155,6 +156,7 @@ const pins = STEPS.map((s, i) => { if (!s.pin) return null; const b = document.c
 function ui() {
   const s = STEPS[step], w = WAYS[way]; document.body.dataset.step = step; $('title').textContent = s.cross ? w.title : s.title; $('text').textContent = s.cross ? w.text : s.text;
   $('catch').hidden = $('facts').hidden = !s.cross; $('catch').textContent = s.cross ? w.catch : ''; if (s.cross) $('facts').innerHTML = `<div><dt>kerb to gate</dt><dd>${w.far} m</dd></div><div><dt>${w.climb}</dt><dd>${w.high < 1 ? '0' : w.high.toFixed(1)} m</dd></div>`;
+  const src = s.cross ? w.src : s.src; $('src').hidden = !src; if (src) { $('src-link').firstChild.data = src[0]; $('src-link').href = /^http/.test(src[1]) ? src[1] : GUIDE + src[1]; }
   $('count').textContent = `${step + 1} of ${STEPS.length}`; $('walk').textContent = tour ? 'Stop' : 'Walk in'; $('walk').hidden = calm; pins.forEach((p, i) => p?.setAttribute('aria-current', i === step)); $('pins').hidden = document.querySelector('.tools').hidden = !!tour; const up = roofUp || !!s.open; $('roof').setAttribute('aria-pressed', up); $('roof').textContent = up ? 'Put the roof back' : 'Lift the roof';
 }
 function show(i, walking) { step = wrap(i, STEPS.length); roofUp = false; if (!walking) { if (tour) return endWalk(step); fly(); } ui(); }

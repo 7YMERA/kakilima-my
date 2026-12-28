@@ -23,6 +23,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .step dl { display: flex; gap: 26px; margin: 14px 0 0; } .step dl[hidden] { display: none; }
 .step dl div { display: flex; flex-direction: column-reverse; } .step dt { font-size: 1rem; line-height: 1.3; } .step dd { margin: 0; font: 850 1.7rem/1.2 "Overpass Variable", sans-serif; font-variant-numeric: tabular-nums; }
 .catch::before { content: "The catch: "; font-weight: 700; }
+.src { font-size: 1rem; } .src a { color: #fff; font-weight: 700; text-underline-offset: 4px; }
 .do { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #walk { min-height: 52px; padding: 3px 26px 0; border: 0; border-radius: 10px; background: #f5b518; color: #14191f; font: 850 1.25rem/1 "Overpass Variable", sans-serif; }
 #walk:hover { background: #ffc93e; } #walk[hidden] { display: none; }
@@ -41,8 +42,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin b { display: grid; place-items: center; width: 34px; height: 34px; margin: 5px; padding-top: 2px; border: 3px solid #fff; border-radius: 50%; background: #0b55c4; color: #fff; font: 850 1.05rem/1 "Overpass Variable", sans-serif; }
 .pin:hover b { background: #14191f; } .pin[aria-current="true"] b { background: #f5b518; color: #14191f; } .pin[hidden] { display: none; }
 @media (max-width: 860px), (orientation: portrait) {
-  .stage { left: 0; bottom: 22.5rem; }
-  .panel { top: auto; right: 0; width: auto; height: 22.5rem; gap: 8px; padding: 12px 16px max(8px, env(safe-area-inset-bottom)); }
+  .stage { left: 0; bottom: 24rem; }
+  .panel { top: auto; right: 0; width: auto; height: 24rem; gap: 8px; padding: 12px 16px max(8px, env(safe-area-inset-bottom)); }
   .panel h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ways legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ways span { min-height: 44px; }
   .step { overflow-y: auto; } .step h2 { font-size: 1.25rem; } .step p { margin-top: 4px; font-size: 1rem; line-height: 1.38; } .step dl { margin-top: 6px; } .step dd { font-size: 1.25rem; }
