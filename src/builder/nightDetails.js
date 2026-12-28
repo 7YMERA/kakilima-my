@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { unpack } from './unpack.js';
 
 /**
  * Neon signs for the cute shophouse rows (assets/models/cute/shop/cute_shop_details.glb):
@@ -24,7 +25,7 @@ function bake(root) {
   const byMat = new Map();
   root.traverse((o) => {
     if (!o.isMesh) return;
-    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    let g = unpack(o.geometry); if (g.index) g = g.toNonIndexed();
     g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
     const key = o.material.uuid;
     if (!byMat.has(key)) byMat.set(key, { material: o.material, geos: [] });

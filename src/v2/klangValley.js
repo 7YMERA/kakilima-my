@@ -52,7 +52,7 @@ export function subAngle(x) {
 
 /** District camera focus targets & bounds for crisp 1-click flights. */
 export const DISTRICT_VIEWS = {
-  overview:       { x: 0,   y: 4, z: 0,   dist: 245, yaw: 0.785, pitch: 0.62 },
+  overview:       { x: 14,  y: 4, z: 0,   dist: 300, yaw: 0.6,   pitch: 0.6 },
   'section-13':   { x: -72, y: 4, z: 8,   dist: 108, yaw: 0.72,  pitch: 0.56 },
   'subang-pj':    { x: -18, y: 3, z: 12,  dist: 88,  yaw: 0.62,  pitch: 0.48 },
   'midvalley-okr':{ x: 24,  y: 3, z: -8,  dist: 94,  yaw: 0.85,  pitch: 0.52 },

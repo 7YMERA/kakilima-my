@@ -28,9 +28,10 @@ Run lint, check, build and smoke before pushing.
 | `/people` | Credits: who was already doing the work | `data/advocates.ts` |
 | `/explore` | The way into the 3D pages | `app/explore/page.tsx` |
 | `/3d/map` | Home to KL: six stops, 2026 and 2036 | `map.html`, `src/journey/` (words in `stops.js`, scene in `world.js`) |
-| `/3d/klang-valley` | The older, detailed Klang Valley map | `klang-valley.html`, `src/mapMode.js`, `src/v2/` |
+| `/3d/klang-valley` | The Klang Valley map | `klang-valley.html`, `src/v2/valley.js`, `src/panel.css` |
 | `/3d/drive` | Drive my bus | `drive.html`, `src/drive/` (`route.js` the winding road, `town.js` what stands along it, `bus.js` the bus and its people, `game.js` the rules, controls and camera) |
-| `/3d/play`, `/3d/buses` | Vite and Three.js pages | `play.html`, `buses.html`, `src/` |
+| `/3d/play` | Build your street | `play.html`, `src/builder/`, `src/play3d.js`, `src/panel.css` |
+| `/3d/buses` | Run the bus stop | `buses.html`, `src/` |
 
 ## Blender pictures
 

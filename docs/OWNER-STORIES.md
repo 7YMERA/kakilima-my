@@ -30,7 +30,7 @@ These are first-hand experiences from the owner. Every design choice on the site
 | Early versions of both sites | `/early-days` | Live |
 | Tolls by camera, not booths | `/tolls` | Built |
 | Federal Highway for bikes, buses and motorbikes | `/bring-back-brt#federal-highway` | Live |
-| Bring back the KL to Klang BRT | `/bring-back-brt` | Built |
+| Bring back the KL to Klang BRT | `/bring-back-brt` | Live |
 | One strong transport commission | `/who-decides` | Published with fact checks. Still open: pilot cost, who pays, and the owner’s OK on the rules |
 | Social posting, logins, community wall | Removed | Dropped by the owner |
 
@@ -243,3 +243,10 @@ After: courts, seats, bike lanes, walk paths, parks, a riverside, flood mitigati
 - The Federal Highway belongs to the government already, so make it multi-use: motorbikes, bicycles, buses.
 - The KL to Klang bus lane was dropped because it "overlaps with the Shah Alam Line". His answer: it's there to give people options.
 - He wants the BRT stop as one Blender build you can go through, zoom into and understand, like his train stations in Mind the Train: how it works, and how you get in by flyover, crossing the road or underground. Drives `/3d/brt`.
+
+## The big 3D pages (2026-12-28)
+*Drives: `/3d/klang-valley`, `/3d/play`.*
+
+- Both looked bad, above all on a phone. Laptop was good but could be better.
+- He couldn't get out of the builder's tutorial, because he kept pressing what was behind it. Don't put a window over a 3D page.
+- He never knew the two pages were on the site. Anything new has to be on the home page, not only in the menu.

@@ -265,7 +265,7 @@ export function createStreetStudio3D(canvas, initialConfig, opts = {}) {
   }
 
   const isPhone = getSize().w <= 820;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.0 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(getSize().w, getSize().h, false);
   renderer.shadowMap.enabled = !isPhone;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1234,7 +1234,7 @@ export function createStreetStudio3D(canvas, initialConfig, opts = {}) {
     camera.aspect = w / Math.max(1, h);
     camera.fov = w <= 720 ? 54 : 44;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w <= 820 ? 1.0 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(w, h, false);
     if (reducedMotion) renderer.render(scene, camera);
   }
@@ -1390,6 +1390,11 @@ export function createStreetStudio3D(canvas, initialConfig, opts = {}) {
         renderer.render(scene, camera);
       }
     },
+    zoom(k) { cam.tDist = Math.max(24, Math.min(82, cam.tDist * k)); if (reducedMotion) { updateCamera(1); renderer.render(scene, camera); } },
+    turn(yaw, pitch) { cam.tYaw = Math.max(-1.45, Math.min(1.45, cam.tYaw + yaw)); cam.tPitch = Math.max(0.09, Math.min(1.32, cam.tPitch + pitch)); if (reducedMotion) { updateCamera(1); renderer.render(scene, camera); } },
+    scene,
+    /** One frame by hand, for filming. */
+    draw(dt) { stopLoop(); lastTs = 0; frame(dt * 1000); stopLoop(); },
     getLayout() {
       return { ...currentLayout };
     },
