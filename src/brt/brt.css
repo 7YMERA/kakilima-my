@@ -1,0 +1,56 @@
+/* Inside a BRT stop (brt.html). The words sit beside or under the model, never on top of it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #a9d4ee; color: #14191f; font: 400 1.0625rem/1.5 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 4px solid #14191f; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.top { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(14px, 2vw, 24px); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 9px; border-radius: 12px; background: #fff; color: #14191f; }
+.panel { position: fixed; z-index: 2; left: 0; top: 0; bottom: 0; width: 25rem; display: flex; flex-direction: column; gap: 18px; padding: 84px 24px 18px; overflow-y: auto; background: #0b55c4; color: #fff; }
+.panel :focus-visible { outline-color: #fff; }
+.panel h1 { margin: 0; font: 850 2.2rem/1.02 "Overpass Variable", sans-serif; letter-spacing: -.03em; }
+.ways { display: grid; grid-template-columns: 1fr 1.05fr 1.35fr; gap: 6px; margin: 0; padding: 0; border: 0; }
+.ways legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.ways input { position: absolute; opacity: 0; }
+.ways span { display: grid; place-items: center; min-height: 48px; padding: 3px 6px 0; border: 3px solid #fff; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.ways span:hover { background: #0a489f; }
+.ways input:checked + span { background: #f5b518; border-color: #f5b518; color: #14191f; }
+.ways input:focus-visible + span { outline: 4px solid #fff; outline-offset: 3px; }
+.step { flex: 1; }
+.step h2 { margin: 0; font: 850 1.55rem/1.1 "Overpass Variable", sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.step p { margin: 10px 0 0; }
+.step dl { display: flex; gap: 26px; margin: 14px 0 0; } .step dl[hidden] { display: none; }
+.step dl div { display: flex; flex-direction: column-reverse; } .step dt { font-size: 1rem; line-height: 1.3; } .step dd { margin: 0; font: 850 1.7rem/1.2 "Overpass Variable", sans-serif; font-variant-numeric: tabular-nums; }
+.catch::before { content: "The catch: "; font-weight: 700; }
+.do { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#walk { min-height: 52px; padding: 3px 26px 0; border: 0; border-radius: 10px; background: #f5b518; color: #14191f; font: 850 1.25rem/1 "Overpass Variable", sans-serif; }
+#walk:hover { background: #ffc93e; } #walk[hidden] { display: none; }
+.next { display: flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 700; white-space: nowrap; }
+.next button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 3px solid #fff; border-radius: 10px; background: none; color: #fff; }
+.next button:hover { background: #0a489f; }
+.note { margin: 0; font-size: 1rem; line-height: 1.4; } .note a { color: #fff; text-underline-offset: 4px; }
+.stage { position: fixed; left: 25rem; right: 0; top: 0; bottom: 0; }
+#cv { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } #cv:active { cursor: grabbing; } #cv:focus-visible { outline-offset: -6px; }
+.tools { position: absolute; right: clamp(12px, 2vw, 24px); bottom: 20px; display: flex; gap: 8px; }
+.tools[hidden] { display: none; } .tools button { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; font-weight: 700; }
+.tools button:hover { background: #ffe39a; } .tools button[aria-pressed="true"] { background: #14191f; color: #fff; }
+.hint { position: absolute; left: 20px; bottom: 20px; margin: 0; padding: 9px 14px 7px; border-radius: 10px; background: #14191f; color: #fff; transition: opacity .4s; pointer-events: none; } .hint.off { opacity: 0; }
+#pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pin { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -44px 0 0 -22px; padding: 0; border: 0; background: none; pointer-events: auto; }
+.pin b { display: grid; place-items: center; width: 34px; height: 34px; margin: 5px; padding-top: 2px; border: 3px solid #fff; border-radius: 50%; background: #0b55c4; color: #fff; font: 850 1.05rem/1 "Overpass Variable", sans-serif; }
+.pin:hover b { background: #14191f; } .pin[aria-current="true"] b { background: #f5b518; color: #14191f; } .pin[hidden] { display: none; }
+@media (max-width: 860px), (orientation: portrait) {
+  .stage { left: 0; bottom: 22.5rem; }
+  .panel { top: auto; right: 0; width: auto; height: 22.5rem; gap: 8px; padding: 12px 16px max(8px, env(safe-area-inset-bottom)); }
+  .panel h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ways legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ways span { min-height: 44px; }
+  .step { overflow-y: auto; } .step h2 { font-size: 1.25rem; } .step p { margin-top: 4px; font-size: 1rem; line-height: 1.38; } .step dl { margin-top: 6px; } .step dd { font-size: 1.25rem; }
+  #walk { min-height: 46px; } .next button { width: 46px; height: 46px; }
+  body:not([data-step="0"]) .note { display: none; } .step dl { gap: 4px 18px; flex-wrap: wrap; } .step dl div { flex-direction: row-reverse; align-items: baseline; gap: 6px; }
+  .note { font-size: .9375rem; line-height: 1.3; } .top { padding: 10px 12px; } .tools { bottom: 10px; right: 10px; gap: 6px; } .hint { left: 10px; bottom: 66px; font-size: 1rem; padding: 6px 12px 4px; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .stage { left: 21rem; bottom: 0; } .panel { top: 0; bottom: 0; right: auto; width: 21rem; height: auto; padding: 70px 14px 8px; gap: 8px; } .hint { display: none; }
+}
+@media (forced-colors: active) { .ways input:checked + span, .pin[aria-current="true"] b { background: Highlight; forced-color-adjust: none; } }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import BusRoute from "@/components/BusRoute";
 import FederalFilm from "@/components/FederalFilm";
@@ -383,6 +384,19 @@ export default function WhyTrainsPage() {
           </div>
 
           <BusRoute />
+
+          <div className="mt-14 grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.35fr_1fr]">
+            <a href="/3d/brt" className="block overflow-hidden rounded-xl">
+              <Image src="/img/brt.webp" alt="A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars." width={1280} height={720} sizes="(min-width: 1024px) 56vw, 100vw" className="h-auto w-full" />
+            </a>
+            <div>
+              <h3 className="text-h2">How would you get to a stop in the middle of a highway?</h3>
+              <p className="mt-4">Over it, across it or under it. I built all three in 3D, so you can walk in and see what each one costs you.</p>
+              <a href="/3d/brt" className={buttonVariants({ variant: "primary", className: "mt-6" })}>
+                Go inside the stop
+              </a>
+            </div>
+          </div>
 
           <h3 className="mt-14 text-h2">Why was it cancelled?</h3>
           <div className="mt-5 grid gap-x-14 gap-y-6 lg:grid-cols-2">

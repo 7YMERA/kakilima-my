@@ -18,6 +18,15 @@ const places = [
     alt: "Behind a bus in its own blue lane, on a winding road past trees, shops and a mall",
   },
   {
+    href: "/3d/brt",
+    title: "Inside a BRT stop",
+    body: "A bus stop in the middle of a highway. Try the flyover, the crossing and the underground way in, zoom in anywhere, then walk from the kerb onto the bus.",
+    action: "Go inside",
+    size: "Works on phones.",
+    img: "/img/brt.webp",
+    alt: "A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars.",
+  },
+  {
     href: "/3d/play",
     title: "Street builder",
     body: "You have 36 metres. Add lanes, trees, stops and crossings, and see how many people your street moves, how loud it is and who it leaves out.",
@@ -59,7 +68,7 @@ export default function ExplorePage() {
   return (
     <div className="shell pt-12 pb-24">
       <h1 className="text-h1">Explore in 3D</h1>
-      <p className="mt-4 max-w-2xl text-lead">Five ways into the plan. They run in your browser, with nothing to install.</p>
+      <p className="mt-4 max-w-2xl text-lead">Six ways into the plan. They run in your browser, with nothing to install.</p>
       <div className="mt-12 grid gap-16">
         {places.map((p) => (
           <article key={p.href} className="grid gap-x-12 gap-y-5 lg:grid-cols-[1.45fr_1fr] lg:items-center">

@@ -60,7 +60,7 @@ async function open(url, { w = 1440, h = 900, reduce = true, wait = 5000 } = {})
 }
 
 // ── suites ─────────────────────────────────────────────────────────────────
-const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses'];
+const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses', '3d/brt'];
 
 async function suitePages() {
   for (const url of PAGES) for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -186,6 +186,19 @@ async function suiteDialogs() {
   await d.evaluate(() => { window.DRIVE.at(1499); window.DRIVE.tick(1); }); await d.focus('#go'); await d.keyboard.press('Enter'); await d.evaluate(() => window.DRIVE.tick(15));
   ok('arriving shows the result and moves focus there', (await d.textContent('#title')).startsWith('To KL in') && (await d.evaluate(() => document.activeElement.id)) === 'start');
   await d.close2();
+
+  console.log('dialogs  BRT stop');
+  const r = await open('3d/brt', { wait: 500, reduce: false });
+  await r.waitForSelector('body[data-ready]', { timeout: 40000 });
+  for (const [v, title] of [['crossing', 'Just walk across'], ['under', 'Go under the road'], ['bridge', 'Take the flyover']]) {
+    await r.evaluate((v) => document.querySelector(`[value=${v}]`).click(), v);
+    ok(`${v} shows its own step`, (await r.textContent('#title')) === title && await r.evaluate(() => !document.getElementById('catch').hidden));
+    const end = await r.evaluate(() => { window.BRT.startWalk(); let n = 0; const seen = new Set(); while (window.BRT.tour && n++ < 2400) { seen.add(window.BRT.tour.step); window.BRT.draw(.05, false); } return { secs: n / 20, seen: [...seen].join() }; });
+    ok(`the ${v} walk gets on the bus`, end.secs < 60 && end.seen.endsWith('3,4,5'), JSON.stringify(end));
+  }
+  await r.evaluate(() => window.BRT.startWalk()); await r.keyboard.press('Escape');
+  ok('Escape stops the walk', await r.evaluate(() => !window.BRT.tour));
+  await r.close2();
 
   console.log('dialogs  builder coach');
   const b = await open('3d/play', { wait: 4000, reduce: true });

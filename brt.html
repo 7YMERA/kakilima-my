@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inside a BRT stop · KakiLima</title>
+  <meta name="description" content="Walk through a bus stop in the middle of a highway in 3D. Try the flyover, the crossing and the underground way in.">
+  <meta name="theme-color" content="#0b55c4">
+  <meta property="og:title" content="Inside a BRT stop">
+  <meta property="og:description" content="Walk through a bus stop in the middle of a highway in 3D. Try the flyover, the crossing and the underground way in.">
+  <meta property="og:image" content="https://kakilima-my.vercel.app/img/brt.webp">
+  <meta property="og:url" content="https://kakilima-my.vercel.app/3d/brt">
+  <link rel="canonical" href="https://kakilima-my.vercel.app/3d/brt">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/theme.css">
+  <link rel="stylesheet" href="./src/brt/brt.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Back to KakiLima"><img src="/img/logo.svg" alt="" width="32" height="32"><span class="brand-name">KakiLima</span></a>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" role="img" aria-label="3D model of a bus stop in the middle of a highway. Buses run on their own blue lanes beside a glass platform, with cars crawling on both sides. Drag to turn it, scroll or pinch to zoom."></canvas>
+    <div id="pins"></div>
+    <div class="tools">
+      <button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" id="roof" aria-pressed="false">Lift the roof</button>
+    </div>
+    <p class="hint" id="hint">Drag to look around. Scroll or pinch to zoom.</p>
+  </div>
+  <main class="panel">
+    <h1>Inside a BRT stop</h1>
+    <fieldset class="ways">
+      <legend>How do you get in?</legend>
+      <label><input type="radio" name="way" value="bridge" checked><span>Flyover</span></label>
+      <label><input type="radio" name="way" value="crossing"><span>Crossing</span></label>
+      <label><input type="radio" name="way" value="under"><span>Underground</span></label>
+    </fieldset>
+    <div class="step" aria-live="polite">
+      <h2 id="title">A bus stop that works like a train station</h2>
+      <p id="text"></p>
+      <dl id="facts" hidden></dl>
+      <p class="catch" id="catch" hidden></p>
+    </div>
+    <div class="do">
+      <button type="button" id="walk">Walk in</button>
+      <div class="next"><button type="button" id="prev" aria-label="Previous step"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span id="count">1 of 7</span><button type="button" id="next" aria-label="Next step"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    </div>
+    <p class="note">My own idea in 3D, not an official design. <a href="https://brtguide.itdp.org/branch/master/guide/universal-access/station-access" target="_blank" rel="noopener noreferrer">Read the BRT guide on access<span class="sr"> (opens in a new tab)</span></a> · <a href="/why-trains#brt">Why we never got one</a></p>
+  </main>
+  <noscript>This page needs JavaScript. The story behind it is at /why-trains.</noscript>
+  <script type="module" src="./src/brt/station.js"></script>
+  <script type="module" src="./src/site-menu.js"></script>
+</body>
+</html>

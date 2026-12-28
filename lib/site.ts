@@ -27,6 +27,7 @@ export const menu: { title: string; pages: Page[] }[] = [
     pages: [
       { href: "/explore", text: "Explore in 3D", note: "All of them, with pictures" },
       { href: "/3d/drive", text: "Drive my bus", note: "Pick people up on the way to KL", plain: true },
+      { href: "/3d/brt", text: "Inside a BRT stop", note: "Flyover, crossing or underground?", plain: true },
       { href: "/3d/map", text: "Home to KL", note: "Six stops, two years", plain: true },
       { href: "/3d/play", text: "Street builder", note: "You have 36 metres", plain: true },
       { href: "/3d/buses", text: "Run the bus stop", note: "How often should it come?", plain: true },
