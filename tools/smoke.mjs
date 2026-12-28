@@ -221,7 +221,7 @@ async function suiteDialogs() {
 async function suiteSound() {
   const state = (p) => p.evaluate(() => document.querySelector('[data-sound]').getAttribute('aria-pressed'));
   const until = (p, want) => p.waitForFunction((w) => document.querySelector('[data-sound]').getAttribute('aria-pressed') === w, want, { timeout: 4000 }).then(() => true, () => false);
-  await Promise.all([['ideas', 'tap'], ['ideas', 'key'], ['', 'tap'], ['3d/drive', 'tap'], ['3d/map', 'key'], ['3d/play', 'tap']].map(async ([pg, how]) => {
+  await Promise.all([['ideas', 'tap'], ['ideas', 'key'], ['', 'tap'], ['3d/drive', 'tap'], ['3d/map', 'key'], ['3d/play', 'tap'], ['3d/brt', 'tap']].map(async ([pg, how]) => {
     const p = await open(pg, { wait: 2500 }); const got = []; p.on('request', (r) => r.url().includes('/audio/') && got.push(r.url()));
     const before = await state(p);
     if (how === 'tap') await p.mouse.click(5, 300); else await p.keyboard.press('Shift');
