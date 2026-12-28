@@ -60,7 +60,7 @@ async function open(url, { w = 1440, h = 900, reduce = true, wait = 5000 } = {})
 }
 
 // ── suites ─────────────────────────────────────────────────────────────────
-const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses', '3d/brt'];
+const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'bring-back-brt', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses', '3d/brt'];
 
 async function suitePages() {
   for (const url of PAGES) for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -104,7 +104,7 @@ async function suiteKeyboard() {
       const d = await p.evaluate(() => {
         const e = document.activeElement; if (!e || e === document.body) return null;
         const s = getComputedStyle(e);
-        const sig = e.tagName + '#' + e.id + '.' + String(e.getAttribute("class")).slice(0, 30) + ':' + (e.textContent || e.getAttribute('aria-label') || '').slice(0, 20);
+        const sig = e.tagName + '#' + e.id + '.' + String(e.getAttribute("class")).slice(0, 30) + ':' + (e.textContent || e.getAttribute('aria-label') || '').slice(0, 20) + '@' + [...document.querySelectorAll('*')].indexOf(e);
         return { sig, ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none' };
       });
       if (!d) continue;
@@ -221,7 +221,7 @@ async function suiteDialogs() {
 async function suiteSound() {
   const state = (p) => p.evaluate(() => document.querySelector('[data-sound]').getAttribute('aria-pressed'));
   const until = (p, want) => p.waitForFunction((w) => document.querySelector('[data-sound]').getAttribute('aria-pressed') === w, want, { timeout: 4000 }).then(() => true, () => false);
-  await Promise.all([['ideas', 'tap'], ['ideas', 'key'], ['', 'tap'], ['3d/drive', 'tap'], ['3d/map', 'key'], ['3d/play', 'tap']].map(async ([pg, how]) => {
+  await Promise.all([['ideas', 'tap'], ['ideas', 'key'], ['', 'tap'], ['3d/drive', 'tap'], ['3d/map', 'key'], ['3d/play', 'tap'], ['3d/brt', 'tap']].map(async ([pg, how]) => {
     const p = await open(pg, { wait: 2500 }); const got = []; p.on('request', (r) => r.url().includes('/audio/') && got.push(r.url()));
     const before = await state(p);
     if (how === 'tap') await p.mouse.click(5, 300); else await p.keyboard.press('Shift');
@@ -238,7 +238,7 @@ async function suiteSound() {
 }
 
 async function suiteFilms() {
-  await Promise.all(['', 'courtyard-flats', 'why-trains', 'tolls'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
+  await Promise.all(['', 'courtyard-flats', 'bring-back-brt', 'why-trains', 'tolls'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
     const name = `${path || 'home'} ${w}`;
     const p = await open(path, { w, h, reduce: false, wait: 500 });
     const film = () => p.evaluate(() => { const v = document.querySelector('.film video'); return { t: v.currentTime, paused: v.paused, w: v.videoWidth, wide: innerWidth > innerHeight }; });

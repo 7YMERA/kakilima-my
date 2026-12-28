@@ -128,19 +128,16 @@ export default function Home() {
           </div>
           <div>
             <h2 id="federal" className="text-h1">
-              We nearly got a bus lane from KL to Klang
+              Bring back the BRT, KL to Klang
             </h2>
-            <p className="mt-5 text-lead">It was cancelled because it would “overlap” with the LRT. Here’s how I’d bring it back, with room for bikes too.</p>
+            <p className="mt-5 text-lead">Not everyone lives near the LRT. A bus with its own lane is cheap to build, easy to add to, and can get them there. We nearly had one, and I want it back.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/why-trains#federal-highway" className={buttonVariants({ variant: "primary" })}>
-                See the Federal Highway
+              <Link href="/bring-back-brt" className={buttonVariants({ variant: "primary" })}>
+                Why I want it back
               </Link>
               <a href="/3d/brt" className={buttonVariants()}>
                 Go inside a BRT stop
               </a>
-              <Link href="/who-decides" className={buttonVariants()}>
-                Who’s in charge?
-              </Link>
             </div>
           </div>
         </div>

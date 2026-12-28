@@ -3,7 +3,7 @@ import { bake, lin, load, MODELS, PEOPLE, shapes } from '../journey/world.js';
 import { lit, made } from '../drive/town.js';
 
 /*
- * Two more road films, shot the same way as film.js: ?film=toll (/tolls) and ?film=federal (/why-trains#federal-highway).
+ * Two more road films, shot the same way as film.js: ?film=toll (/tolls) and ?film=federal (/bring-back-brt#federal-highway).
  * Cars follow each other with the same model (IDM). They look at where the car in front is on their own path, so merging after the booths jams by itself.
  * x runs along the road, +z is towards the camera. u is how far a car has come along its own side. Metres and seconds.
  */

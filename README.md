@@ -68,8 +68,9 @@ There’s more on the [map of ideas](https://kakilima-my.vercel.app/ideas).
 | [Jalan Kita](https://kakilima-my.vercel.app/jalan-kita) | The plan, what it costs and who gives something up |
 | [Courtyard flats](https://kakilima-my.vercel.app/courtyard-flats) | New flats around a garden every kitchen can see |
 | [OKU safety](https://kakilima-my.vercel.app/oku-safety) | One trip from front door to train seat, without a single step |
-| [Clean energy](https://kakilima-my.vercel.app/clean-energy) | Why I’d run the trains on nuclear, fact checked |
+| [Clean energy](https://kakilima-my.vercel.app/clean-energy) | Why I’d run the trains on nuclear, with sources |
 | [Nuclear crash course](https://kakilima-my.vercel.app/nuclear-101) | How a reactor works, with a quiz |
+| [Bring back the BRT](https://kakilima-my.vercel.app/bring-back-brt) | The KL to Klang bus lane we nearly got, what it would cost, and why I want it back |
 | [“Trains lose money”](https://kakilima-my.vercel.app/why-trains) | So do roads. One more lane in 3D, and the real bills |
 | [Inside a BRT stop](https://kakilima-my.vercel.app/3d/brt) | A bus stop in the middle of a highway in 3D. Get in by flyover, crossing or underground, and walk onto the bus |
 | [Why do we still stop to pay?](https://kakilima-my.vercel.app/tolls) | Toll booths, the cameras that could replace them, and what’s in the way |

@@ -43,7 +43,7 @@ export default function WhoDecidesPage() {
             Who’s actually in charge?
           </h1>
           <p className="mt-6 max-w-2xl text-lead">
-            I recorded myself ranting about this for 17 minutes. Then I fact-checked the rant. This is what survived.
+            I recorded myself ranting about this for 17 minutes. Here’s the short version, with the sources.
           </p>
           <h2 className="mt-16 text-h2">Try to find the boss</h2>
           <dl className="mt-6 max-w-5xl">
@@ -127,7 +127,7 @@ export default function WhoDecidesPage() {
         </p>
         <p className="mt-4 max-w-2xl">What I don’t know yet: what the trial would cost, and who’d pay for the first year. I’m not going to make up a number.</p>
         <p className="mt-8 flex flex-wrap gap-3">
-          <Link href="/why-trains#federal-highway" className={buttonVariants({ variant: "primary" })}>
+          <Link href="/bring-back-brt#federal-highway" className={buttonVariants({ variant: "primary" })}>
             See that road in 3D
           </Link>
           <Link href="/ideas" className={buttonVariants()}>

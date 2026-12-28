@@ -21,6 +21,7 @@ const lines: Line[] = [
     stops: [
       { text: "Own lanes", href: "/jalan-kita#goal-1", x: 180, y: 110, at: "above" },
       { text: "More buses", href: "/ideas#buses", x: 325, y: 110, at: "above" },
+      { text: "Bring back the BRT", href: "/bring-back-brt", x: 405, y: 110, at: "below" },
       { text: "Stops with a roof", href: "/jalan-kita#fixes", x: 480, y: 110, at: "above" },
     ],
   },

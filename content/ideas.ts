@@ -256,8 +256,8 @@ export const ideas: Idea[] = [
     links: { goal: "goal-2", text: "Goal 2: a city around every station" },
     checks: [
       {
-        claim: "Electricity decides what a train costs to run",
-        finding: "A big part of it. In January 2025 the transport minister put power at 30 to 35% of running costs for our MRT, LRT and Prasarana operators, who pay the same rates as businesses.",
+        claim: "Electricity is a big part of what a train costs to run",
+        finding: "In January 2025 the transport minister put power at 30 to 35% of running costs for our MRT, LRT and Prasarana operators, who pay the same rates as businesses.",
         sources: [{ name: "The Star", href: "https://www.thestar.com.my/news/nation/2025/01/07/mot-proposes-special-electricity-tariff-for-public-transport-operators" }],
       },
       {
@@ -270,29 +270,29 @@ export const ideas: Idea[] = [
         ],
       },
       {
-        claim: "Nuclear is what will power it",
+        claim: "The current plan only has a little nuclear",
         finding:
-          "Not on current plans. The ministry’s first scenario has about 2 GW of nuclear, phased in by 2040. That’s a small slice, so I’m arguing for more than the plan does. Factories that open before then will run on gas, solar and hydro.",
+          "The ministry’s first scenario has about 2 GW of nuclear, phased in by 2040. That’s a small slice, so I’m arguing for more than the plan does. Factories that open before then will run on gas, solar and hydro.",
         sources: [{ name: "Asia Daily", href: "https://asiadaily.org/news/20782/" }],
       },
       {
         claim: "Coal is far deadlier than nuclear",
         finding:
-          "True. For the same electricity, nuclear causes over 99% fewer deaths than coal and about 99% fewer than gas, with Chernobyl and Fukushima counted. Wind and solar are about as safe as nuclear.",
+          "For the same electricity, nuclear causes over 99% fewer deaths than coal and about 99% fewer than gas, with Chernobyl and Fukushima counted. Wind and solar are about as safe as nuclear.",
         sources: [{ name: "Our World in Data", href: "https://ourworldindata.org/safest-sources-of-energy" }],
       },
       {
-        claim: "We still burn mostly coal",
-        finding: "True for the Peninsula: 58.6% coal and 33.1% gas in 2025. Across the whole country coal is lower, at about 46%.",
+        claim: "The Peninsula still runs mostly on coal",
+        finding: "It was 58.6% coal and 33.1% gas in 2025. Across the whole country coal is lower, at about 46%.",
         sources: [
           { name: "The Star", href: "https://www.thestar.com.my/business/business-news/2026/01/08/malaysia-steps-up-gas-fired-power-use-in-december-as-reliance-on-coal-falls" },
           { name: "Enerdata", href: "https://www.enerdata.net/estore/country-profiles/malaysia.html" },
         ],
       },
       {
-        claim: "Nuclear is the cheaper option",
+        claim: "A new nuclear plant costs more, then runs for decades",
         finding:
-          "Not when it’s new. US estimates for 2026 put a new nuclear plant at US$175 to 255 per MWh, against US$72 to 177 for coal, 51 to 129 for gas and 40 to 98 for solar. The case for it is steady, clean power over a long life.",
+          "US estimates for 2026 put a new nuclear plant at US$175 to 255 per MWh, against US$72 to 177 for coal, 51 to 129 for gas and 40 to 98 for solar. The case for it is steady, clean power over a long life.",
         sources: [
           { name: "Utility Dive, on Lazard’s 2026 report", href: "https://www.utilitydive.com/news/renewables-remain-cheapest-lcoe-rising-lazard/825443/" },
         ],
@@ -306,8 +306,8 @@ export const ideas: Idea[] = [
         ],
       },
       {
-        claim: "Malaysia is going nuclear",
-        finding: "Not decided. In October 2026 the government said it would choose after four studies, due within 12 months. Selangor is looking at its coast from Kuala Langat to Sabak Bernam, with no site picked.",
+        claim: "Malaysia is studying it now",
+        finding: "In October 2026 the government said it would choose after four studies, due within 12 months. Selangor is looking at its coast from Kuala Langat to Sabak Bernam, with no site picked.",
         sources: [
           { name: "Bernama", href: "https://www.bernama.com/en/general/news.php?id=2625919" },
           { name: "Malay Mail", href: "https://www.malaymail.com/news/malaysia/2026/11/20/nuclear-plant-in-selangor-state-scouting-coast-from-kuala-langat-to-sabak-bernam-but-nothing-final-yet/244086" },

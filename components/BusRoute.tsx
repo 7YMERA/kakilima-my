@@ -22,6 +22,13 @@ const parts: { title: string; note: string; mixed?: boolean; stops: Stop[] }[] =
   },
 ];
 
+// Where the ordinary KL to Klang buses stop now, from the "KL–Klang bus route via Federal Highway" table. Not the BRT plan.
+const today = [
+  ["Pasar Seni bus hub", "TM Brickfields", "SM Kuen Cheng", "MCOBA", "KTM Mid Valley", "PPUM", "Asia Jaya", "Highway Center", "KTM Seri Setia", "Plaza Seri Setia"],
+  ["KTM Setia Jaya", "Batu 10", "Subang Jaya Interchange", "Batu Tiga Interchange", "Batu Tiga (Stadium Shah Alam)", "Bulatan Melawati", "Bulatan Bunga Lawang", "UiTM Shah Alam", "Seksyen 7"],
+  ["Central i-City", "Intan Millennium Square", "Centro Mall", "Klinik Kesihatan Bukit Kuda", "Rack Master Industries", "SM Pin Hwa", "Goldcourse Shopping Mall", "Masjid Bandar Diraja Klang Utara", "Klang bus terminal"],
+];
+
 export default function BusRoute() {
   return (
     <div className="mt-14 rounded-md bg-[#fff] px-5 py-8 sm:px-8">
@@ -57,9 +64,32 @@ export default function BusRoute() {
         </span>
       </p>
       <p className="mt-3 max-w-3xl text-small">
-        Redrawn from Wikipedia. The planners said 25 stops, but I couldn’t find their list, so a couple may be missing.
+        Redrawn from Wikipedia. The transport minister said 25 stations, but I couldn’t find the official list, so a couple may be missing.
       </p>
       <Src s={{ name: "Wikipedia, BRT Federal Line", href: "https://en.wikipedia.org/wiki/BRT_Federal_Line" }} />
+
+      <h3 className="mt-14 text-h2">Buses already make this trip</h3>
+      <p className="mt-3 max-w-2xl">
+        They just sit in the same jam as the cars. Today’s KL to Klang buses have {today.flat().length} stops, end to end. Between Seksyen 7 and Klang terminal they have 8, where I could only find 1 on the BRT plan. If it comes back, that’s where I’d look for more stops.
+      </p>
+      <details className="group mt-5">
+        <summary className="inline-flex min-h-12 cursor-pointer items-center rounded-sm border-2 border-current px-5 font-bold">
+          <span className="group-open:hidden">Show today’s {today.flat().length} stops</span>
+          <span className="hidden group-open:inline">Hide today’s stops</span>
+        </summary>
+        <div className="mt-8 grid gap-x-10 lg:grid-cols-3">
+          {today.map((stops) => (
+            <ol key={stops[0]} className="brt-line pb-2" data-mixed>
+              {stops.map((name) => (
+                <li key={name} className="font-bold">
+                  {name}
+                </li>
+              ))}
+            </ol>
+          ))}
+        </div>
+        <p className="mt-4 max-w-3xl text-small">Not every bus stops at all of them, and some turn off the highway. From the bus route table on the same Wikipedia page.</p>
+      </details>
     </div>
   );
 }

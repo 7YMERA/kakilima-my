@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { bake, lin, load, MODELS, PEOPLE } from '../journey/world.js';
 import { made } from '../drive/town.js';
+import { mountSoundButton, sound } from '../sound.js';
 
 /*
  * Inside a BRT stop. The station is blender/scripts/brt_station.py, and the numbers here match its layout.
@@ -52,7 +53,7 @@ let step = 0, tour = null, roofUp = false;
 
 /* ── the scene ── */
 const stage = $('stage'), cv = $('cv'); let R;
-try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (_) { $('text').textContent = 'This needs 3D graphics, and this browser has them turned off. The story behind it is on the “Trains lose money” page.'; throw _; }
+try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch (_) { $('text').textContent = 'This needs 3D graphics, and this browser has them turned off. The story behind it is on the “Bring back the BRT” page.'; throw _; }
 R.outputEncoding = THREE.sRGBEncoding; R.shadowMap.enabled = !touch; R.shadowMap.type = THREE.PCFSoftShadowMap; R.clippingPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), -X0 + .02), new THREE.Plane(new THREE.Vector3(-1, 0, 0), X1 + .02)];
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .5, 700); scene.background = new THREE.Color('#a9d4ee');
 const sun = new THREE.DirectionalLight('#fff2dc', 1.0); sun.position.set(-70, 110, 80); scene.add(sun, sun.target, new THREE.HemisphereLight('#eaf3fb', '#b9ab93', .72));
@@ -141,8 +142,9 @@ function endWalk(to = step) { tour = null; ctl.enabled = true; cam.fov = 34; cam
 function walkOn(dt) {
   const w = tour, q = w.path[w.n]; if (!q) { w.wait += dt; if (w.wait > 3.5) endWalk(5); return; }
   const f = wrap(clock, C), at = w.path[w.n - 1][3], ridingNow = q[3] === 'ride', dx = q[0] - w.pos.x, dy = q[1] - w.pos.y, dz = q[2] - w.pos.z, d = ridingNow ? Math.abs(dy) : Math.hypot(dx, dz);
-  const s = q[3] === 'end' ? 5 : w.n >= w.path.length - 2 ? 4 : w.pos.x < 20 && w.pos.z < 5 ? 3 : w.pos.x > 28 || w.n > 1 ? 2 : 1; if (s !== w.step) { w.step = s; show(s, true); }
+  const s = q[3] === 'end' ? 5 : w.n >= w.path.length - 2 ? 4 : w.pos.x < 20 && w.pos.z < 5 ? 3 : w.pos.x > 28 || w.n > 1 ? 2 : 1; if (s !== w.step) { w.step = s; show(s, true); if (s === 4) sound.cue('tap'); if (s === 5) sound.cue('bell'); }
   let hold = (at === 'wait' && !(f > 1 && f < 7)) || (at === 'board' && !(f > IN + 1.8 && f < OUT - 3.6));
+  if (!hold && q[3] === 'end' && !w.boarded) { w.boarded = true; sound.cue('door'); }
   if (!hold) { const go = Math.min(d, (ridingNow ? 1.9 : SPEED) * dt); if (d <= go + .001) { w.pos.set(q[0], q[1], q[2]); w.n++; } else w.pos.add(V.set(dx, dy, dz).multiplyScalar(go / d)); }
   // look a little ahead, or at what you're waiting for
   let a = q; if (!hold && (d < 2.4 || ridingNow)) a = w.path[w.n + 1] && w.path[w.n + 1][3] !== 'ride' ? w.path[w.n + 1] : w.path[w.n + 2] ?? q;
@@ -153,7 +155,10 @@ function walkOn(dt) {
 
 /* ── words ── */
 const pins = STEPS.map((s, i) => { if (!s.pin) return null; const b = document.createElement('button'); b.type = 'button'; b.className = 'pin'; b.innerHTML = `<b>${i}</b>`; b.setAttribute('aria-label', s.title ?? 'Cross over'); b.onclick = () => show(i); $('pins').append(b); return b; });
+// loud road outside, calmer once you're in, and quiet underground
+const mood = () => sound.mood(step < 2 ? { band: .3, jam: .6, day: .2, night: 0 } : step === 2 ? { band: .6, jam: way === 'under' ? .1 : .4, day: .3, night: 0 } : { band: 1, jam: .1, day: .7, night: 0 });
 function ui() {
+  mood();
   const s = STEPS[step], w = WAYS[way]; document.body.dataset.step = step; $('title').textContent = s.cross ? w.title : s.title; $('text').textContent = s.cross ? w.text : s.text;
   $('catch').hidden = $('facts').hidden = !s.cross; $('catch').textContent = s.cross ? w.catch : ''; if (s.cross) $('facts').innerHTML = `<div><dt>kerb to gate</dt><dd>${w.far} m</dd></div><div><dt>${w.climb}</dt><dd>${w.high < 1 ? '0' : w.high.toFixed(1)} m</dd></div>`;
   const src = s.cross ? w.src : s.src; $('src').hidden = !src; if (src) { $('src-link').firstChild.data = src[0]; $('src-link').href = /^http/.test(src[1]) ? src[1] : GUIDE + src[1]; }
@@ -189,6 +194,7 @@ function draw(dt, paint = true) {
 }
 function frame(now) { if (!shown) return; const dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now; draw(dt); requestAnimationFrame(frame); }
 
+mountSoundButton($('sound'));
 const cabins = [];
 async function build() {
   const g = (await load('brt/station')).scene; g.updateMatrixWorld(true);
