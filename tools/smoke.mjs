@@ -196,6 +196,7 @@ async function suiteDialogs() {
     const end = await r.evaluate(() => { window.BRT.startWalk(); let n = 0; const seen = new Set(); while (window.BRT.tour && n++ < 2400) { seen.add(window.BRT.tour.step); window.BRT.draw(.05, false); } return { secs: n / 20, seen: [...seen].join() }; });
     ok(`the ${v} walk gets on the bus`, end.secs < 60 && end.seen.endsWith('3,4,5'), JSON.stringify(end));
   }
+  ok('every step that makes a claim has a source', await r.evaluate(() => [0, 2, 3, 4, 5, 6].every((i) => { window.BRT.show(i); return !document.getElementById('src').hidden && /^https/.test(document.getElementById('src-link').href); })));
   await r.evaluate(() => window.BRT.startWalk()); await r.keyboard.press('Escape');
   ok('Escape stops the walk', await r.evaluate(() => !window.BRT.tour));
   await r.close2();
