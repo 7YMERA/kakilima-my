@@ -1,7 +1,7 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
 ## 2026-12-28 Klang Valley and the street builder, redone
-- On the branch, not merged yet. The owner said both pages were bad on phones, couldn't close the builder's tutorial (every tap went through it), and never knew the pages existed.
+- Merged and live: [PR 19](https://github.com/7YMERA/kakilima-my/pull/19). The owner said both pages were bad on phones, couldn't close the builder's tutorial (every tap went through it), and never knew the pages existed.
 - Both now share one layout in `src/panel.css`: the 3D has its own box, and the controls sit under it on phones and beside it on laptops, never on top. Smoke test `dialogs` checks that, with real taps, at three sizes.
 - `/3d/klang-valley` is `src/v2/valley.js`: two years, five places, nine fixes, ride the bus. `/3d/play` is `src/builder/page.js` with its sums in `src/builder/street-model.js`. No tutorial.
 - Removed with the old screens (still in git before this change): the Network tab, commuter pass, race, people, pins, split view, missions, saved streets, festive streets, street gallery, cost, score and postcard.
