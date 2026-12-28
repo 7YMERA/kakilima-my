@@ -33,11 +33,11 @@ export const menu: { title: string; pages: Page[] }[] = [
     pages: [
       { href: "/explore", text: "Explore in 3D", note: "All of them, with pictures" },
       { href: "/3d/drive", text: "Drive my bus", note: "Pick people up on the way to KL", plain: true },
+      { href: "/3d/play", text: "Build your street", note: "You have 36 metres", plain: true },
+      { href: "/3d/klang-valley", text: "Klang Valley map", note: "Fly over it, 2026 or 2036", plain: true },
       { href: "/3d/brt", text: "Inside a BRT stop", note: "Flyover, crossing or underground?", plain: true },
       { href: "/3d/map", text: "Home to KL", note: "Six stops, two years", plain: true },
-      { href: "/3d/play", text: "Street builder", note: "You have 36 metres", plain: true },
       { href: "/3d/buses", text: "Run the bus stop", note: "How often should it come?", plain: true },
-      { href: "/3d/klang-valley", text: "Klang Valley", note: "The big, detailed one", plain: true },
     ],
   },
   {

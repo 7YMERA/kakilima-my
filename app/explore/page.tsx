@@ -18,6 +18,24 @@ const places = [
     alt: "Behind a bus in its own blue lane, on a winding road past trees, shops and a mall",
   },
   {
+    href: "/3d/play",
+    title: "Build your street",
+    body: "You have 36 metres. Add lanes, trees, stops and crossings, and see how many people your street moves, how long my bus takes and how loud it gets.",
+    action: "Build a street",
+    size: "Works on phones.",
+    img: "/img/play.webp",
+    alt: "A street of shops with separate bus, motorbike and bike lanes",
+  },
+  {
+    href: "/3d/klang-valley",
+    title: "Klang Valley",
+    body: "Fly from Shah Alam to the KL skyline. Visit five places, switch between 2026 and 2036, and turn my fixes on and off.",
+    action: "Open Klang Valley",
+    size: "Works on phones.",
+    img: "/img/klang.webp",
+    alt: "A 3D model of the Klang Valley with a blue mosque, rail lines and tree-lined streets",
+  },
+  {
     href: "/3d/brt",
     title: "Inside a BRT stop",
     body: "A bus stop in the middle of a highway. Try the flyover, the crossing and the underground way in, zoom in anywhere, then walk from the kerb onto the bus.",
@@ -25,15 +43,6 @@ const places = [
     size: "Works on phones.",
     img: "/img/brt.webp",
     alt: "A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars.",
-  },
-  {
-    href: "/3d/play",
-    title: "Street builder",
-    body: "You have 36 metres. Add lanes, trees, stops and crossings, and see how many people your street moves, how loud it is and who it leaves out.",
-    action: "Build a street",
-    size: "Works on phones.",
-    img: "/img/lanes-2036.webp",
-    alt: "A street of shops with separate bus, motorbike and bike lanes",
   },
   {
     href: "/3d/map",
@@ -52,15 +61,6 @@ const places = [
     size: "Works on phones.",
     img: "/img/buses.webp",
     alt: "A bus in its own blue lane, passing a row of shophouses",
-  },
-  {
-    href: "/3d/klang-valley",
-    title: "Klang Valley",
-    body: "The big one. Five real districts, the rail lines and the fixes, all on one model you can spin.",
-    action: "Open Klang Valley",
-    size: "Heavy. Best on a laptop.",
-    img: "/img/klang.webp",
-    alt: "A 3D model of the Klang Valley with a blue mosque, rail lines and tree-lined streets",
   },
 ];
 

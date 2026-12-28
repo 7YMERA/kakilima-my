@@ -187,6 +187,14 @@ export default function PlanPage() {
                 </div>
               ))}
             </dl>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="/3d/klang-valley?year=2036" className={buttonVariants({ variant: "primary" })}>
+                Turn the fixes on and off in 3D
+              </a>
+              <a href="/3d/play" className={buttonVariants()}>
+                Build your own street
+              </a>
+            </div>
           </section>
 
           <section id="decade" aria-labelledby="decade-title">

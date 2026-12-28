@@ -1,57 +1,66 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Build Your Malaysian Street · KakiLima 3D Studio</title>
-  <meta name="description" content="Design a real 36-metre Klang Valley street in live 3D: balance car lanes, dedicated RapidKL bus & motorbike lanes, bike tracks, rain trees and noise walls, then test it in a 4:30 p.m. downpour.">
-  <link rel="canonical" href="https://kakilima-my.vercel.app/3d/play">
-  <meta property="og:title" content="Build Your Malaysian Street · KakiLima 3D Studio">
-  <meta property="og:description" content="Reallocate a real 36-metre Klang Valley right-of-way in live 3D and watch people moved per hour, morning bus time, street noise and rain comfort change live. Lintas dengan selamat dan tak harapkan nasib.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_MY">
+  <title>Build your street · KakiLima</title>
+  <meta name="description" content="You have 36 metres. Add bus lanes, bike lanes, trees and crossings in 3D, and see how many people your street can move.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Build your street">
+  <meta property="og:description" content="You have 36 metres. Add bus lanes, bike lanes, trees and crossings in 3D, and see how many people your street can move.">
+  <meta property="og:image" content="https://kakilima-my.vercel.app/img/builder.webp">
   <meta property="og:url" content="https://kakilima-my.vercel.app/3d/play">
-  <meta property="og:image" content="https://kakilima-my.vercel.app/3d/assets/share/og-street-studio.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KakiLima · Lintas dengan selamat dan tak harapkan nasib. Interactive 3D Malaysian Street Studio.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Build Your Malaysian Street · KakiLima 3D Studio">
-  <meta name="twitter:description" content="Design a 36-metre Klang Valley street in live 3D and test it in a 4:30 p.m. downpour.">
-  <meta name="twitter:image" content="https://kakilima-my.vercel.app/3d/assets/share/og-street-studio.jpg">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1e24" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://kakilima-my.vercel.app/3d/play">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./assets/pwa/manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/pwa/apple-touch-icon.png">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-2388x1668.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-2732x2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-  <link rel="apple-touch-startup-image" href="./assets/pwa/splash/splash-2360x1640.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="KakiLima">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" type="image/svg+xml" href="/icon.svg">
-  <link rel="stylesheet" href="./src/v2/mobile.css">
   <link rel="stylesheet" href="./src/theme.css">
+  <link rel="stylesheet" href="./src/panel.css">
 </head>
-<body class="studio-page" data-mobile-tab="build">
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="/" aria-label="Back to KakiLima"><img class="jk-mark" src="/img/logo.svg" alt="" width="32" height="32"><span class="brand-text"><span class="brand-name">KakiLima</span></span></a><nav class="topbar-nav" aria-label="Navigation"><a class="top-link" href="/jalan-kita"><span>The plan</span></a><a class="top-link" href="./map"><span>3D map</span></a></nav></div></header>
-
-  <main id="builder-mount" aria-label="Street builder"></main>
-
-  <script type="module" src="/src/play-page.js"></script>
+<body class="builder">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Back to KakiLima"><img src="/img/logo.svg" alt="" width="32" height="32"><span class="brand-name">KakiLima</span></a>
+    <div id="sound"></div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="cv" class="builder-canvas" tabindex="0" role="img" aria-label="Your street in 3D, between two rows of shops. It changes as you add lanes, trees and crossings. Drag to turn it, scroll or pinch to zoom."></canvas>
+    <p class="lost" id="lost" hidden>The 3D view didn’t start on this device. The controls and numbers still work.</p>
+    <div class="tools">
+      <button type="button" id="view"><span>View: <span id="view-name">Above</span></span></button>
+      <button type="button" id="rain" aria-pressed="false">Rain</button>
+      <button type="button" id="night" aria-pressed="false">Night</button>
+      <button type="button" id="in" class="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+  </div>
+  <dl class="numbers">
+    <div><dt>people an hour</dt><dd id="n-people"></dd></div>
+    <div><dt>min on my bus</dt><dd id="n-bus"></dd></div>
+    <div><dt>dB of noise</dt><dd id="n-noise"></dd></div>
+  </dl>
+  <main class="panel">
+    <h1>Build your street</h1>
+    <fieldset class="pick">
+      <legend class="sr">Start from</legend>
+      <label><input type="radio" name="start" value="federal"><span>Today</span></label>
+      <label><input type="radio" name="start" value="widen"><span>One more car lane</span></label>
+      <label><input type="radio" name="start" value="charter"><span>My 2036 street</span></label>
+    </fieldset>
+    <div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <p class="fit" id="fit"><span id="say" aria-live="polite"></span><b id="room"></b></p>
+    </div>
+    <div class="tiles" id="tiles" role="group" aria-label="Add to your street"></div>
+    <div class="stack">
+      <h2 class="sr">Lanes</h2>
+        <div class="count"><span id="cars-label">Car lanes each way</span><button type="button" class="step-btn" data-add="cars" data-by="-1" aria-label="Fewer: car lanes each way"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="cars" aria-labelledby="cars-label"></output><button type="button" class="step-btn" data-add="cars" data-by="1" aria-label="More: car lanes each way"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="count"><span id="walk-label">Sidewalk and trees</span><button type="button" class="step-btn" data-add="walk" data-by="-1" aria-label="Fewer: sidewalk and trees"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><output id="walk" aria-labelledby="walk-label"></output><button type="button" class="step-btn" data-add="walk" data-by="1" aria-label="More: sidewalk and trees"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    </div>
+    <div class="does"><button type="button" class="go" id="share">Share my street</button></div>
+    <p class="note">Rough numbers from my own model, for comparing one street with another. The bus time is my own 18 km trip, and 40 minutes is my projection.</p>
+  </main>
+  <noscript>This page needs JavaScript. The plan behind it is at /jalan-kita.</noscript>
+  <script type="module" src="./src/builder/page.js"></script>
   <script type="module" src="./src/site-menu.js"></script>
 </body>
 </html>

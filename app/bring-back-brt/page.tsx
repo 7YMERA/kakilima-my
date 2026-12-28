@@ -182,6 +182,11 @@ export default function BringBackBrtPage() {
       </section>
       <div className="bg-asphalt text-paint">
         <p className="shell py-6 text-small">My idea in 3D, not an official plan. Some stretches are tighter than this, so it would need a proper survey first.</p>
+        <p className="shell pb-8">
+          <a href="/3d/play" className={buttonVariants({ className: "border-lane-moto! bg-lane-moto! text-[#14191f]! hover:underline" })}>
+            Fit a bus lane on a street yourself
+          </a>
+        </p>
       </div>
 
       <section aria-labelledby="brt" className="bg-lane-moto text-[#14191f]">

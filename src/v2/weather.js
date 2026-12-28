@@ -24,8 +24,8 @@ const TOD_PALETTES = {
     nightK: 0.0,
   },
   midday: {
-    bg: 0xe6e1d7,         // crisp warm editorial ivory-mist framing the sunlit Floating Diamond!
-    fog: 0xe6e1d7,
+    bg: 0xb9def2,
+    fog: 0xb9def2,
     sunCol: 0xffe9c7,
     sunInt: 1.72,
     sunPos: [76, 118, 66],
@@ -201,7 +201,7 @@ export function createWeatherSystem(scene, world, { hemiLight, sunLight, roadMat
     targetBg.setHex(pal.bg).lerp(DUST_2026, dustK).lerp(RAIN_BG, rainNow * 0.65);
     scene.background.lerp(targetBg, rate);
     scene.fog.color.copy(scene.background);
-    scene.fog.density = 0.0014 + rainNow * 0.0012 + dustK * 0.0008;
+    scene.fog.density = 0.0007 + rainNow * 0.0012 + dustK * 0.0008;
 
     targetSun.setHex(pal.sunCol).lerp(RAIN_SUN, rainNow * 0.7);
     sunLight.color.lerp(targetSun, rate);

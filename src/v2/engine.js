@@ -41,19 +41,22 @@ export function createKlangValleyEngine(canvas) {
   const onReducedChange = (e) => { reducedMotion = e.matches; };
   if (reducedQuery.addEventListener) reducedQuery.addEventListener('change', onReducedChange);
 
+  // The canvas fills its box on the page, not the whole window.
+  const box = canvas.parentElement;
+  const W = () => Math.max(1, box.clientWidth), H = () => Math.max(1, box.clientHeight);
   const isPhone = window.innerWidth <= 820;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.0 : 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setSize(W(), H(), false);
   renderer.shadowMap.enabled = !isPhone;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xe6e1d7);
-  scene.fog = new THREE.FogExp2(0xe6e1d7, 0.0014);
+  scene.background = new THREE.Color(0xb9def2);
+  scene.fog = new THREE.FogExp2(0xb9def2, 0.0007);
 
-  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 1.0, 1200);
+  const camera = new THREE.PerspectiveCamera(38, W() / H(), 1.0, 1200);
 
   const hemiLight = new THREE.HemisphereLight(0xdceeff, 0x9b8262, 0.96);
   scene.add(hemiLight);
@@ -226,6 +229,14 @@ export function createKlangValleyEngine(canvas) {
     return { x: Number(hitPt.x.toFixed(1)), z: Number(hitPt.z.toFixed(1)) };
   }
 
+  /** Where a spot on the map is on the canvas, in CSS pixels, or null when it is out of sight. */
+  function project(x, y, z) {
+    hitPt.set(x, y, z).project(camera);
+    if (hitPt.z > 1 || Math.abs(hitPt.x) > 0.96 || Math.abs(hitPt.y) > 0.92) return null;
+    return { x: ((hitPt.x + 1) / 2) * W(), y: ((1 - hitPt.y) / 2) * H() };
+  }
+
+  let onFrame = null;
   function getPerf() {
     return {
       calls: renderer.info.render.calls,
@@ -295,8 +306,8 @@ export function createKlangValleyEngine(canvas) {
 
     // Dual-Pass Live 3D Split-Screen Wipe (2026 left | 2036 right, reusing cached shadow map -> <160 calls!)
     if (splitWipeRatio !== null) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = W();
+      const h = H();
       const splitPx = Math.max(1, Math.min(w - 1, Math.round(w * splitWipeRatio)));
       const prevShadowAuto = renderer.shadowMap.autoUpdate;
 
@@ -350,6 +361,7 @@ export function createKlangValleyEngine(canvas) {
     const dt = Math.max(0, Math.min((now - lastNow) / 1000, 0.05));
     lastNow = now;
     renderFrame(dt);
+    onFrame?.();
     rafId = requestAnimationFrame(tick);
   }
 
@@ -366,11 +378,10 @@ export function createKlangValleyEngine(canvas) {
   }
 
   const onResize = () => {
-    const phoneNow = window.innerWidth <= 820;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, phoneNow ? 1.0 : 1.5));
-    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.aspect = W() / H();
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(W(), H(), false);
+    if (paused) renderFrame(0);
   };
   const onVisibility = () => { tabHidden = document.hidden; syncLoop(); };
   const onContextLost = (e) => { e.preventDefault(); contextLost = true; syncLoop(); };
@@ -412,6 +423,10 @@ export function createKlangValleyEngine(canvas) {
     setPersona,
     setPins,
     pickGround,
+    project,
+    onFrame(f) { onFrame = f; },
+    /** One frame by hand, for filming and tests. */
+    draw: renderFrame,
     captureFrame,
     getPerf,
     setPaused,

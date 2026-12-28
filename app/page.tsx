@@ -17,6 +17,11 @@ const tickets = [
   { when: "After a week", sold: 120000, source: "Malay Mail", href: "https://www.malaymail.com/news/malaysia/2026/12/12/ecrl-sells-120000-tickets-in-first-seven-days-more-bookings-expected-ahead-of-festive-seasons/246957" },
 ];
 
+const tryIt = [
+  { href: "/3d/play", title: "Build your street", body: "You have 36 metres. Add a bus lane, trees or crossings, and see how many more people get through.", action: "Build a street", video: "/video/builder.mp4", poster: "/img/play.webp", name: "street builder" },
+  { href: "/3d/klang-valley", title: "Fly over the Klang Valley", body: "Shah Alam to the KL skyline. Switch from 2026 to 2036, then turn my fixes on and off.", action: "Open the map", video: "/video/klang-valley.mp4", poster: "/img/klang.webp", name: "Klang Valley" },
+];
+
 export default function Home() {
   return (
     <>
@@ -24,6 +29,29 @@ export default function Home() {
 
       <div id="after-ride" />
       <DriveTeaser />
+
+      <section aria-labelledby="play" className="bg-lane-moto text-[#14191f]">
+        <div className="shell py-16 sm:py-24">
+          <h2 id="play" className="text-h1">
+            Now try it yourself
+          </h2>
+          <div className="mt-8 grid gap-x-8 gap-y-12 lg:grid-cols-2">
+            {tryIt.map((p) => (
+              <article key={p.href} className="flex flex-col items-start">
+                <div className="w-full overflow-hidden rounded-md">
+                  <Clip video={p.video} poster={p.poster} name={p.name} />
+                </div>
+                <h3 className="mt-5 text-h2">{p.title}</h3>
+                <p className="mt-2 mb-5 text-lead">{p.body}</p>
+                <a href={p.href} className={buttonVariants({ variant: "primary", className: "mt-auto gap-2" })}>
+                  {p.action} <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="habits" aria-labelledby="habits-title" className="bg-asphalt text-paint">
         <div className="shell py-20 sm:py-28">
           <h2 id="habits-title" className="text-hero leading-[0.92] font-black tracking-[-0.035em]">

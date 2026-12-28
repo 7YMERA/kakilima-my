@@ -1,5 +1,13 @@
 # Jalan Kita (jalankita-my, formerly ruangkita-my / alif-manifesto) handoff & agent log
 
+## 2026-12-28 Klang Valley and the street builder, redone
+- On the branch, not merged yet. The owner said both pages were bad on phones, couldn't close the builder's tutorial (every tap went through it), and never knew the pages existed.
+- Both now share one layout in `src/panel.css`: the 3D has its own box, and the controls sit under it on phones and beside it on laptops, never on top. Smoke test `dialogs` checks that, with real taps, at three sizes.
+- `/3d/klang-valley` is `src/v2/valley.js`: two years, five places, nine fixes, ride the bus. `/3d/play` is `src/builder/page.js` with its sums in `src/builder/street-model.js`. No tutorial.
+- Removed with the old screens (still in git before this change): the Network tab, commuter pass, race, people, pins, split view, missions, saved streets, festive streets, street gallery, cost, score and postcard.
+- Fixed an old bug: packed models were unpacked wrongly, so shop signs, birds and small people were black shards. `src/builder/unpack.js` has the reason.
+- Both are on the home page right under the bus game (clips filmed by `tools/teaser.cjs`), first in the 3D menu after the game, and linked from `/jalan-kita#fixes` and `/bring-back-brt`.
+
 ## 2026-12-28 Topics in the top bar, and a page for the BRT
 - Merged and live: [PR 18](https://github.com/7YMERA/kakilima-my/pull/18).
 - The bar's links are now five topic dropdowns from `menu` in `lib/site.ts`; on phones the Menu button opens the same topics as folds (`components/Header.tsx`, and `src/site-menu.js` for the 3D pages).

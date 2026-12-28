@@ -97,7 +97,6 @@ async function suiteKeyboard() {
   for (const url of PAGES) {
     console.log(`keyboard  ${url || '/'}`);
     const p = await open(url, { wait: 4000 });
-    if (url === '3d/play') await p.keyboard.press('Escape');
     const seen = new Set(); let invisible = 0, stuck = 0, last = '';
     for (let i = 0; i < 45; i++) {
       await p.keyboard.press('Tab');
@@ -132,31 +131,22 @@ async function suiteDialogs() {
   ok('Escape closes and stops the trailer', await h.evaluate(() => { const v = document.querySelector('.trailer-box video'); return !v.closest('dialog').open && v.paused; }));
   ok('focus returns to the trailer button', await h.evaluate(() => document.activeElement.classList.contains('ride-trailer')));
   await h.close2();
-  const p = await open('3d/klang-valley', { wait: 4000 });
-  console.log('dialogs  landing');
-  for (const [btn, pop, label] of [['#v2-music-menu-btn', '#v2-music-popover', 'music popover'], ['#v2-dock-share', '#v2-share-popover', 'share popover']]) {
-    if (!(await p.$(btn))) { ok(`${label} trigger exists`, false, btn); continue; }
-    await p.focus(btn); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
-    ok(`${label} opens`, await p.evaluate((s) => !document.querySelector(s).hidden, pop));
-    ok(`${label} aria-expanded true`, (await p.getAttribute(btn, 'aria-expanded')) === 'true');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    ok(`${label} closes on Escape`, await p.evaluate((s) => document.querySelector(s).hidden, pop));
-    ok(`${label} returns focus to its button`, await p.evaluate((s) => document.activeElement === document.querySelector(s), btn));
+  // Real taps on a phone: whatever is under the finger has to be the button itself, with nothing lying on top of the 3D.
+  const tapped = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s), r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return e === t || e.contains(t); }, sel);
+  const clear = (p) => p.evaluate(() => { const c = document.getElementById('stage').getBoundingClientRect(); return [...document.querySelectorAll('.panel, .numbers')].every((e) => { const r = e.getBoundingClientRect(); return r.top >= c.bottom - 1 || r.left >= c.right - 1 || r.right <= c.left + 1; }); });
+  for (const [w, h] of [[1280, 800], [390, 740], [360, 600]]) {
+    console.log(`dialogs  Klang Valley @${w}`);
+    const p = await open('3d/klang-valley', { w, h, wait: 500, reduce: true }); await p.waitForSelector('body[data-ready]');
+    ok('nothing covers the map', await clear(p));
+    for (const b of ['#ride', '#next', '[data-mode=under]', '#in']) ok(`${b} can be tapped`, await tapped(p, b));
+    await p.click('label:has([name=year][value="1"])'); ok('2036 changes the words and the link', p.url().includes('year=2036') && (await p.textContent('#text')).startsWith('Same valley'));
+    await p.click('#next'); ok('next goes to Section 13', (await p.textContent('#title')).startsWith('Section 13'));
+    if (w < 860) { await p.click('#fixes-btn'); ok('the fixes open', await p.isVisible('#tiles')); }
+    await p.click('.tile'); ok('a fix switches off', (await p.getAttribute('.tile', 'aria-pressed')) === 'false' && await p.evaluate(() => !window.VALLEY.engine.getLayers().busLane));
+    if (w < 860) await p.click('#fixes-btn');
+    await p.click('#ride'); ok('the bus ride starts', (await p.textContent('#ride')) === 'Get off the bus'); await p.click('#ride'); ok('and stops', (await p.textContent('#ride')) === 'Ride the bus');
+    await p.close2();
   }
-  // Sources and math drawer (evidence.js): dialog with a focus trap
-  await p.focus('#v2-sources-btn'); await p.keyboard.press('Enter'); await p.waitForTimeout(600);
-  const dlg = await p.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog]')].find((x) => x.getClientRects().length); return d ? { modal: d.getAttribute('aria-modal'), label: d.getAttribute('aria-label') || d.getAttribute('aria-labelledby') } : null; });
-  ok('sources drawer opens as role=dialog', !!dlg);
-  if (dlg) {
-    ok('sources drawer has aria-modal and a name', dlg.modal === 'true' && !!dlg.label, JSON.stringify(dlg));
-    let outside = 0;
-    for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); if (!(await p.evaluate(() => !!document.activeElement.closest('[role=dialog]')))) outside++; }
-    ok('Tab stays inside the open dialog', outside === 0, `${outside} escapes`);
-    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
-    ok('dialog closes on Escape', await p.evaluate(() => ![...document.querySelectorAll('[role=dialog]')].some((x) => x.getClientRects().length)));
-    ok('focus returns to Sources button', await p.evaluate(() => document.activeElement && document.activeElement.id === 'v2-sources-btn'));
-  }
-  await p.close2();
 
   console.log('dialogs  home to KL map');
   const m = await open('3d/map', { wait: 3000, reduce: true });
@@ -201,18 +191,18 @@ async function suiteDialogs() {
   ok('Escape stops the walk', await r.evaluate(() => !window.BRT.tour));
   await r.close2();
 
-  console.log('dialogs  builder coach');
-  const b = await open('3d/play', { wait: 4000, reduce: true });
-  const coach = await b.evaluate(() => { const c = document.getElementById('coach'); return c && !c.hidden ? { role: c.getAttribute('role'), label: c.getAttribute('aria-label') || c.getAttribute('aria-labelledby'), focus: document.activeElement && c.contains(document.activeElement) } : null; });
-  ok('first-run coach shows', !!coach);
-  if (coach) {
-    ok('coach has role=dialog and a name', coach.role === 'dialog' && !!coach.label, JSON.stringify(coach));
-    ok('focus moves into the coach', coach.focus);
-    await b.keyboard.press('Escape'); await b.waitForTimeout(300);
-    ok('coach closes on Escape', await b.evaluate(() => document.getElementById('coach').hidden));
-    ok('focus leaves <body> after the coach closes', await b.evaluate(() => document.activeElement && document.activeElement !== document.body), 'focus was dropped');
+  for (const [w, h] of [[1280, 800], [390, 740], [360, 600]]) {
+    console.log(`dialogs  street builder @${w}`);
+    const b = await open('3d/play', { w, h, wait: 500, reduce: true }); await b.waitForSelector('body[data-ready]');
+    ok('nothing covers the street', await clear(b)); ok('no window in the way at the start', await tapped(b, '.tile'));
+    const people = () => b.evaluate(() => +document.getElementById('n-people').textContent.replace(/,/g, '')), was = await people();
+    await b.click('.tile >> nth=1'); ok('bus stops bring their bus lane', await b.evaluate(() => window.BUILDER.state.bus && window.BUILDER.state.stops === 2) && (await people()) > was);
+    await b.click('label:has([value=charter])'); ok('my 2036 street fits in 36 metres', (await b.textContent('#room')) === 'All 36 m used', await b.textContent('#room'));
+    await b.click('[data-add=cars][data-by="1"]'); ok('one lane too many says so', (await b.textContent('#room')).includes('too wide'));
+    await b.click('#view'); ok('the view changes', (await b.textContent('#view-name')) === 'Street');
+    const link = b.url(); await b.goto(link); await b.waitForSelector('body[data-ready]'); ok('the link keeps the street', (await b.textContent('#cars')) === '3' && await b.evaluate(() => window.BUILDER.state.bus));
+    await b.close2();
   }
-  await b.close2();
 }
 
 // Text over 3D or imagery: sample the real pixels behind each label.
