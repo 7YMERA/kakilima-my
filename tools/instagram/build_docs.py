@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Generate agent- & human-readable Markdown review docs for all KakiLima Instagram posts.
+"""Generate agent- & human-readable Markdown review docs for all 14 KakiLima Instagram posts.
 
 Outputs:
-  - docs/INSTAGRAM-POSTS.md               (master index & agent review checklist)
-  - docs/instagram/<slug>.md              (per-topic review doc with full slide transcripts,
+  - docs/INSTAGRAM-POSTS.md               (master index, guidelines links & agent review checklist)
+  - docs/instagram/<slug>.md              (per-topic review doc with embedded preview GIFs,
+                                           downloadable MP4 links, full slide transcripts,
                                            3D assets used, alt text, caption, & cited sources)
 
-Run anytime after editing tools/instagram/slides.html or tools/instagram/posts/*.py:
+Run anytime after editing tools/instagram/slides.html or tools/instagram/posts/group_*.py:
   python3 tools/instagram/build_docs.py
 """
 
@@ -23,86 +24,19 @@ INDEX_MD = REPO_ROOT / "docs" / "INSTAGRAM-POSTS.md"
 STORIES_DIR = REPO_ROOT / "instagram-post-stories"
 
 sys.path.insert(0, str(SCRIPT_DIR))
-from posts.batch_a import POSTS_A
-from posts.batch_b import POSTS_B
-from posts.batch_c import POSTS_C
+from posts.group_1 import POSTS_1
+from posts.group_2 import POSTS_2
+from posts.group_3 import POSTS_3
+from posts.group_4 import POSTS_4
 
-ALL_TOPIC_POSTS = POSTS_A + POSTS_B + POSTS_C
-
-# Exact repo source files an agent should cross-check each post against
-CHECK_AGAINST = {
-    "00-full-manifesto-20-slides": [
-        "app/page.tsx",
-        "app/about/page.tsx",
-        "content/plan.ts",
-        "content/ways.ts",
-        "content/access.ts",
-        "content/ideas.ts",
-        "content/crash-course.ts",
-        "data/advocates.ts",
-        "src/evidence.js",
-    ],
-    "01-roads-and-one-more-lane": [
-        "app/why-trains/page.tsx",
-        "src/evidence.js",
-    ],
-    "02-bus-lanes-and-brt": [
-        "app/bring-back-brt/page.tsx",
-        "components/BusRoute.tsx",
-        "content/plan.ts",
-        "content/ideas.ts",
-        "src/evidence.js",
-    ],
-    "03-sidewalk-curbs-and-oku-safety": [
-        "app/oku-safety/page.tsx",
-        "content/access.ts",
-        "content/ways.ts",
-        "src/evidence.js",
-        "data/advocates.ts",
-    ],
-    "04-carparks-into-hangouts": [
-        "app/page.tsx",
-        "content/plan.ts",
-        "app/worth-it/page.tsx",
-    ],
-    "05-home-designs-courtyard-flats": [
-        "app/courtyard-flats/page.tsx",
-        "content/plan.ts",
-    ],
-    "06-land-use-shade-and-station-cities": [
-        "content/plan.ts",
-        "content/ideas.ts",
-    ],
-    "07-nuclear-and-clean-energy": [
-        "app/clean-energy/page.tsx",
-        "app/nuclear-101/page.tsx",
-        "content/ideas.ts",
-        "content/crash-course.ts",
-    ],
-    "08-tolls-mlff-and-governance": [
-        "app/tolls/page.tsx",
-        "app/who-decides/page.tsx",
-    ],
-    "09-intercity-local-trains-and-cost": [
-        "app/page.tsx",
-        "app/worth-it/page.tsx",
-        "components/CarCost.tsx",
-        "content/ideas.ts",
-        "data/advocates.ts",
-    ],
-}
+ALL_TOPIC_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4
 
 GENERATOR_FILE = {
     "00-full-manifesto-20-slides": "tools/instagram/slides.html",
-    "01-roads-and-one-more-lane": "tools/instagram/posts/batch_a.py",
-    "02-bus-lanes-and-brt": "tools/instagram/posts/batch_a.py",
-    "03-sidewalk-curbs-and-oku-safety": "tools/instagram/posts/batch_a.py",
-    "04-carparks-into-hangouts": "tools/instagram/posts/batch_b.py",
-    "05-home-designs-courtyard-flats": "tools/instagram/posts/batch_b.py",
-    "06-land-use-shade-and-station-cities": "tools/instagram/posts/batch_b.py",
-    "07-nuclear-and-clean-energy": "tools/instagram/posts/batch_c.py",
-    "08-tolls-mlff-and-governance": "tools/instagram/posts/batch_c.py",
-    "09-intercity-local-trains-and-cost": "tools/instagram/posts/batch_c.py",
+    **{p["slug"]: "tools/instagram/posts/group_1.py" for p in POSTS_1},
+    **{p["slug"]: "tools/instagram/posts/group_2.py" for p in POSTS_2},
+    **{p["slug"]: "tools/instagram/posts/group_3.py" for p in POSTS_3},
+    **{p["slug"]: "tools/instagram/posts/group_4.py" for p in POSTS_4},
 }
 
 
@@ -143,7 +77,7 @@ class SlideTextExtractor(HTMLParser):
             return
         if tag == "img":
             src = attr_map.get("src", "")
-            if src and not src.endswith("logo.svg"):
+            if src and not src.endswith("logo.svg") and "/tools/instagram/emoji/" not in src:
                 self.images.append(src.lstrip("/"))
         if tag == "br":
             self._buf.append(" ")
@@ -178,7 +112,6 @@ class SlideTextExtractor(HTMLParser):
 
     def finalize(self):
         self._flush()
-        # Deduplicate exact consecutive duplicates and ignore bare decorative bullets
         out = []
         for line in self.lines:
             if line in {"·", "—", "|"}:
@@ -194,16 +127,20 @@ def extract_slide_content(snippet: str) -> tuple[list[str], list[str]]:
     return parser.finalize()
 
 
+def _format_source(src) -> str:
+    if isinstance(src, (tuple, list)) and len(src) == 2:
+        return f"**{src[0]}** — {src[1]}"
+    return str(src)
+
+
 def parse_manifesto_20() -> dict:
     """Parse Post 00 from tools/instagram/slides.html and its CAPTION.md."""
     raw_html = (SCRIPT_DIR / "slides.html").read_text(encoding="utf-8")
     caption_md = (STORIES_DIR / "00-full-manifesto-20-slides" / "CAPTION.md").read_text(encoding="utf-8")
 
-    # Extract caption block
     cap_match = re.search(r"```text\n(.*?)\n```", caption_md, re.S)
     caption = cap_match.group(1).strip() if cap_match else ""
 
-    # Extract alt text map from CAPTION.md
     alt_map = {}
     for m in re.finditer(r"^\d+\.\s+\*\*([^*]+)\.png\*\*:\s*(.+)$", caption_md, re.M):
         alt_map[m.group(1).strip()] = m.group(2).strip()
@@ -215,31 +152,48 @@ def parse_manifesto_20() -> dict:
     )
     for m in pattern.finditer(raw_html):
         theme, num, name, inner = m.group(1), m.group(2), m.group(3), m.group(4)
-        # Split off top-bar for lockup & pill, parse body for transcript
         lockup_m = re.search(r'<div class="brand-lockup">.*?<span>(.*?)</span>', inner, re.S)
         pill_m = re.search(r'<div class="section-pill">(.*?)</div>', inner, re.S)
         body_m = re.search(r'<div class="body"[^>]*>(.*?)<div class="rail-footer"', inner, re.S)
         lockup = html.unescape(lockup_m.group(1).strip()) if lockup_m else "KakiLima"
         pill = html.unescape(pill_m.group(1).strip()) if pill_m else ""
         body_html = body_m.group(1) if body_m else inner
-        slides.append({
+        sdict = {
             "name": name,
             "theme": theme,
             "lockup": lockup,
             "pill": pill,
             "alt": alt_map.get(name, ""),
             "html": body_html,
-        })
+        }
+        if name == "01-cover":
+            sdict["video"] = {"mode": "clip", "src": "docs/clips/ride.mp4", "speed": 1.4, "duration": 11.5}
+        slides.append(sdict)
 
     return {
         "slug": "00-full-manifesto-20-slides",
         "title": "Full KakiLima Manifesto (20-Slide Overview)",
         "topic_badge": "Full Manifesto",
         "url_path": "/",
+        "page_name": "KakiLima",
         "summary": "Complete 20-slide deep dive covering every section of KakiLima — Goals 1–3, wasted shade, PPRs & courtyard flats, street habits, OKU safety, KL–Klang BRT, road vs train receipts, one more lane, tolls, nuclear 101, governance, cost of inaction, and 3D explorer.",
+        "check_files": [
+            "app/page.tsx",
+            "app/about/page.tsx",
+            "content/plan.ts",
+            "content/ways.ts",
+            "content/access.ts",
+            "content/ideas.ts",
+            "content/crash-course.ts",
+            "data/advocates.ts",
+            "src/evidence.js",
+        ],
         "caption": caption,
         "sources": [
-            "Every figure across the 20-slide overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and individual topic review docs 01–09.",
+            (
+                "All Site Sources",
+                "Every figure across the 20-slide overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and topic docs 01–13.",
+            ),
         ],
         "slides": slides,
     }
@@ -249,11 +203,12 @@ def render_topic_doc(num: int, post: dict) -> str:
     slug = post["slug"]
     total = len(post["slides"])
     gen_file = GENERATOR_FILE[slug]
-    check_files = CHECK_AGAINST[slug]
+    check_files = post.get("check_files", ["content/plan.ts"])
+    n_vids = sum(1 for s in post["slides"] if s.get("video"))
     rerender_cmd = (
         "python3 tools/instagram/render.py && python3 tools/instagram/build_docs.py"
         if slug == "00-full-manifesto-20-slides"
-        else "python3 tools/instagram/build_series.py && python3 tools/instagram/build_docs.py"
+        else f"python3 tools/instagram/build_series.py --only {slug[:2]} && python3 tools/instagram/build_docs.py"
     )
 
     slide_blocks = []
@@ -262,23 +217,37 @@ def render_topic_doc(num: int, post: dict) -> str:
         transcript_md = "\n".join(f"> {line}" for line in lines)
         assets_md = ", ".join(f"`{p}`" for p in imgs) if imgs else "_Typography / vector SVG only_"
         png_rel = f"../../instagram-post-stories/{slug}/slides/{s['name']}.png"
-        slide_blocks.append(f"""### Slide {idx:02d}/{total:02d} — `{s['name']}.png`
+
+        motion_block = ""
+        if s.get("video"):
+            v = s["video"]
+            mode = v["mode"]
+            dur = v.get("duration", 9.0)
+            mp4_rel = f"../../instagram-post-stories/{slug}/videos/{s['name']}.mp4"
+            gif_rel = f"../../instagram-post-stories/{slug}/gifs/{s['name']}.gif"
+            motion_block = (
+                f"- **Motion video (`{mode}`, ~{dur:.1f}s):** "
+                f"[Download `1080×1350` MP4]({mp4_rel}) · [GIF file]({gif_rel})\n\n"
+                f"![Animated preview of {s['name']}]({gif_rel})\n\n"
+            )
+
+        slide_blocks.append(f"""### Slide {idx:02d}/{total:02d} — `{s['name']}`
 
 - **Header:** `{s['lockup']}` · Pill: `{s['pill']}` · Theme: `{s['theme']}`
-- **Rendered PNG:** [{s['name']}.png]({png_rel})
-- **3D / visual assets:** {assets_md}
+- **Static PNG:** [{s['name']}.png]({png_rel})
+{motion_block}- **3D / visual assets:** {assets_md}
 - **Alt text:** {s['alt']}
 
 **On-slide text:**
 {transcript_md}
 """)
 
-    sources_md = "\n".join(f"- {src}" for src in post["sources"])
+    sources_md = "\n".join(f"- {_format_source(src)}" for src in post["sources"])
     check_md = "\n".join(f"- [`{f}`](../../{f})" for f in check_files)
 
     return f"""# {num:02d} · {post['title']}
 
-> **Back to index:** [`docs/INSTAGRAM-POSTS.md`](../INSTAGRAM-POSTS.md) · **Slide assets:** [`instagram-post-stories/{slug}/`](../../instagram-post-stories/{slug}/) · **Live site page:** https://kakilima-my.vercel.app{post['url_path']}
+> **Back to index:** [`docs/INSTAGRAM-POSTS.md`](../INSTAGRAM-POSTS.md) · **Owner prompts:** [`OWNER-PROMPTS-VERBATIM.md`](OWNER-PROMPTS-VERBATIM.md) · **Guidelines:** [`GUIDELINES.md`](GUIDELINES.md) · **Slide assets:** [`instagram-post-stories/{slug}/`](../../instagram-post-stories/{slug}/) · **Live site page:** https://kakilima-my.vercel.app{post['url_path']}
 
 ![Contact sheet for {post['title']}](../../instagram-post-stories/{slug}/contact-sheet.jpg)
 
@@ -287,8 +256,9 @@ def render_topic_doc(num: int, post: dict) -> str:
 | Field | Value |
 |---|---|
 | **Post ID** | `{slug}` |
-| **Slides** | {total} (`1080 × 1350 px`, 4:5 portrait PNG) |
+| **Slides** | {total} (`1080 × 1350 px` PNG · {n_vids} animated MP4 + preview GIF) |
 | **Topic** | {post['topic_badge']} |
+| **Closing Visit Page** | `{post.get('page_name', 'KakiLima')}` (`https://kakilima-my.vercel.app{post['url_path']}`) |
 | **Generator source** | [`{gen_file}`](../../{gen_file}) |
 | **Caption & alt-text file** | [`instagram-post-stories/{slug}/CAPTION.md`](../../instagram-post-stories/{slug}/CAPTION.md) |
 | **Re-render after edits** | `{rerender_cmd}` |
@@ -296,11 +266,13 @@ def render_topic_doc(num: int, post: dict) -> str:
 ### Agent Review Prompt (Copy/Paste to Any Reviewer Agent)
 
 ```text
-Review docs/instagram/{slug}.md against the site source files listed below and AGENTS.md.
-Check: (1) zero "Section 13" / "Seksyen 13" or other privacy leaks (must only use "Shah Alam" / "Shah Alam to KL"),
-(2) every statistic, date, and source matches the site files accurately,
-(3) projections/estimates are clearly labelled as such, and
-(4) tone stays plain, honest, and faithful to KakiLima.
+Read docs/instagram/OWNER-PROMPTS-VERBATIM.md, docs/instagram/GUIDELINES.md, AGENTS.md, and docs/instagram/{slug}.md.
+Cross-check every slide against the site source files listed below:
+(1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
+(2) Every statistic, date, and source matches the site files accurately,
+(3) Projections & examples are clearly labelled as such,
+(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update {gen_file} and re-run `{rerender_cmd}`.
 ```
 
@@ -310,7 +282,7 @@ If edits are needed, update {gen_file} and re-run `{rerender_cmd}`.
 
 ---
 
-## Slide-by-Slide Copy Transcript
+## Slide-by-Slide Copy Transcript & Animated Previews
 
 {chr(10).join(slide_blocks)}
 ---
@@ -331,18 +303,26 @@ If edits are needed, update {gen_file} and re-run `{rerender_cmd}`.
 
 def render_master_index(all_posts: list[dict]) -> str:
     total_slides = sum(len(p["slides"]) for p in all_posts)
+    total_videos = sum(sum(1 for s in p["slides"] if s.get("video")) for p in all_posts)
     rows = []
     for i, post in enumerate(all_posts):
         slug = post["slug"]
         n = len(post["slides"])
+        v = sum(1 for s in post["slides"] if s.get("video"))
         rows.append(
-            f"| {i:02d} | **[{post['title']}](instagram/{slug}.md)** | {n} slides | {post['topic_badge']} | "
-            f"[PNGs & Caption](../instagram-post-stories/{slug}/) · [`{GENERATOR_FILE[slug]}`](../{GENERATOR_FILE[slug]}) |"
+            f"| {i:02d} | **[{post['title']}](instagram/{slug}.md)** | {n} slides ({v} MP4/GIF) | {post['topic_badge']} | "
+            f"[MP4s, GIFs & PNGs](../instagram-post-stories/{slug}/) · [`{GENERATOR_FILE[slug]}`](../{GENERATOR_FILE[slug]}) |"
         )
 
     return f"""# KakiLima — Instagram Posts Documentation & Agent Review Hub
 
-All **{len(all_posts)} Instagram carousel posts ({total_slides} slides total)** documented in plain Markdown by topic so both humans and other AI agents can read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits without opening image files.
+All **{len(all_posts)} Instagram video-bundle & carousel posts ({total_slides} slides total, {total_videos} animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
+
+> [!IMPORTANT]
+> **Mandatory Reading Before Creating or Editing Any Post:**
+> 1. **[Owner’s Verbatim Prompts (`OWNER-PROMPTS-VERBATIM.md`)](instagram/OWNER-PROMPTS-VERBATIM.md)** — Every single user instruction preserved word-for-word so no agent ever loses context.
+> 2. **[Post Production Guidelines (`GUIDELINES.md`)](instagram/GUIDELINES.md)** — Motion specs, Apple emoji rule, mandatory Reference (`N-1`) & Visit (`N`) slides, and rendering pipeline.
+> 3. **[Repo Privacy Guardrails (`AGENTS.md`)](../AGENTS.md)** — Non-negotiable privacy checklist.
 
 > [!CAUTION]
 > **Privacy Check Before Approving Any Post (see [`AGENTS.md`](../AGENTS.md))**
@@ -355,24 +335,24 @@ All **{len(all_posts)} Instagram carousel posts ({total_slides} slides total)** 
 
 ## Posts by Topic
 
-| # | Review Doc (Full Slide Text + Sources + Caption) | Slides | Topic | Assets & Generator |
+| # | Review Doc (GIF Previews + Full Slide Text + Sources + Caption) | Format | Topic | Assets & Generator |
 |---|---|---|---|---|
 {chr(10).join(rows)}
 
 ---
 
-## How to Ask Another Agent to Review These Posts
+## How to Ask Another Agent to Review or Edit These Posts
 
-You can point any agent (Claude, Codex, Opus, etc.) at a single topic doc or the whole folder:
+Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic doc (or the entire folder):
 
-- **Single-topic fact check:** *"Read `docs/instagram/07-nuclear-and-clean-energy.md` and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
-- **Full-series copy & privacy audit:** *"Read all files in `docs/instagram/` and check tone, privacy rules in `AGENTS.md`, honest trade-offs, and factual accuracy against `app/` and `content/`."*
-- **Requesting edits & re-rendering:**
-  1. Edit the post copy in `tools/instagram/posts/batch_a.py` (Posts 01–03), `batch_b.py` (Posts 04–06), `batch_c.py` (Posts 07–09), or `tools/instagram/slides.html` (Post 00).
-  2. Re-render PNGs (`1080 × 1350`, automatic `0px` overflow check) and regenerate these Markdown docs:
+- **Single-topic fact check:** *"Read `docs/instagram/GUIDELINES.md` and `docs/instagram/11-nuclear-and-clean-energy.md`, and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
+- **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, Reference/Visit slides, and factual accuracy against `app/` and `content/`."*
+- **Editing & re-rendering:**
+  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), or `tools/instagram/slides.html` (Post 00).
+  2. Re-render PNGs (`0px` overflow verified), `1080 × 1350` MP4 videos, `400 × 500` preview GIFs, and Markdown docs:
      ```bash
-     python3 tools/instagram/render.py        # Rebuilds Post 00 (20-slide overview)
-     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–09 (topic deep dives)
+     python3 tools/instagram/render.py        # Rebuilds Post 00 (20-slide overview + hero MP4/GIF)
+     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–13 (PNGs + MP4s + GIFs)
      python3 tools/instagram/build_docs.py    # Syncs docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
      ```
 
@@ -380,10 +360,11 @@ You can point any agent (Claude, Codex, Opus, etc.) at a single topic doc or the
 
 When reviewing any doc in [`docs/instagram/`](instagram/):
 - [ ] **Privacy:** Zero mentions of Section 13 / Seksyen 13, author age, employers, or hypermarket brand.
-- [ ] **Numbers & Sources:** Every stat matches the linked website source files; projections/estimates are explicitly labelled as projections or examples.
-- [ ] **Honest Trade-Offs:** Downsides and caveats stay intact (no hype, no hidden costs).
-- [ ] **Style & Accessibility:** Matches KakiLima's plain Malaysian English voice, `Overpass` + `Atkinson Hyperlegible Next` road-sign aesthetic, no purple/magenta, and complete alt text for every slide.
-- [ ] **Render Check:** All edited slides re-rendered cleanly with `overflow=0px` and visually checked via `contact-sheet.jpg`.
+- [ ] **Mandatory Final 2 Pages:** Slide `N-1` is the **References & Sources** page; Slide `N` is the site-styled **`Visit [Page Name] · [URL] for more`** page.
+- [ ] **Motion & Media:** Every motion slide has both `videos/<name>.mp4` (for Instagram) and `gifs/<name>.gif` (embedded in docs), paced smoothly ("not too fast, not too slow").
+- [ ] **Apple Emoji Only:** Any emoji graphic rendered on slides comes from local Apple PNGs (`tools/instagram/emoji/`), never Linux Noto.
+- [ ] **Numbers & Sources:** Every stat matches the linked website source files; projections/estimates are clearly labelled.
+- [ ] **Render Check:** All edited slides pass `overflow=0px` and are visually checked via `contact-sheet.jpg`.
 """
 
 
@@ -393,9 +374,7 @@ def main():
 
     for idx, post in enumerate(all_posts):
         content = render_topic_doc(idx, post)
-        # Guardrail: fail loudly if Section 13 / Seksyen 13 sneaks into generated copy
-        # (ignoring the explicit prohibition line inside the Agent Review Prompt)
-        body_check = re.sub(r'zero "Section 13" / "Seksyen 13"', "", content, flags=re.I)
+        body_check = re.sub(r'Zero "Section 13" / "Seksyen 13"', "", content, flags=re.I)
         if re.search(r"section\s*13|seksyen\s*13", body_check, re.I):
             raise ValueError(f"Privacy violation detected in {post['slug']}!")
         out_path = DOCS_DIR / f"{post['slug']}.md"

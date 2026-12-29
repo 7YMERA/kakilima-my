@@ -1,6 +1,12 @@
 # KakiLima — Instagram Posts Documentation & Agent Review Hub
 
-All **10 Instagram carousel posts (88 slides total)** documented in plain Markdown by topic so both humans and other AI agents can read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits without opening image files.
+All **14 Instagram video-bundle & carousel posts (113 slides total, 30 animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
+
+> [!IMPORTANT]
+> **Mandatory Reading Before Creating or Editing Any Post:**
+> 1. **[Owner’s Verbatim Prompts (`OWNER-PROMPTS-VERBATIM.md`)](instagram/OWNER-PROMPTS-VERBATIM.md)** — Every single user instruction preserved word-for-word so no agent ever loses context.
+> 2. **[Post Production Guidelines (`GUIDELINES.md`)](instagram/GUIDELINES.md)** — Motion specs, Apple emoji rule, mandatory Reference (`N-1`) & Visit (`N`) slides, and rendering pipeline.
+> 3. **[Repo Privacy Guardrails (`AGENTS.md`)](../AGENTS.md)** — Non-negotiable privacy checklist.
 
 > [!CAUTION]
 > **Privacy Check Before Approving Any Post (see [`AGENTS.md`](../AGENTS.md))**
@@ -13,33 +19,37 @@ All **10 Instagram carousel posts (88 slides total)** documented in plain Markdo
 
 ## Posts by Topic
 
-| # | Review Doc (Full Slide Text + Sources + Caption) | Slides | Topic | Assets & Generator |
+| # | Review Doc (GIF Previews + Full Slide Text + Sources + Caption) | Format | Topic | Assets & Generator |
 |---|---|---|---|---|
-| 00 | **[Full KakiLima Manifesto (20-Slide Overview)](instagram/00-full-manifesto-20-slides.md)** | 20 slides | Full Manifesto | [PNGs & Caption](../instagram-post-stories/00-full-manifesto-20-slides/) · [`tools/instagram/slides.html`](../tools/instagram/slides.html) |
-| 01 | **[“Trains Lose Money.” So Do Roads. (+ Why One More Lane Fails)](instagram/01-roads-and-one-more-lane.md)** | 8 slides | Roads & Transit Maths | [PNGs & Caption](../instagram-post-stories/01-roads-and-one-more-lane/) · [`tools/instagram/posts/batch_a.py`](../tools/instagram/posts/batch_a.py) |
-| 02 | **[Give the Bus Its Own Lane + Bring Back the KL–Klang BRT](instagram/02-bus-lanes-and-brt.md)** | 8 slides | Bus Lanes & BRT | [PNGs & Caption](../instagram-post-stories/02-bus-lanes-and-brt/) · [`tools/instagram/posts/batch_a.py`](../tools/instagram/posts/batch_a.py) |
-| 03 | **[Sidewalk Curbs, 30 km/h Streets & Zero-Step OKU Safety](instagram/03-sidewalk-curbs-and-oku-safety.md)** | 8 slides | Sidewalk Curbs & OKU | [PNGs & Caption](../instagram-post-stories/03-sidewalk-curbs-and-oku-safety/) · [`tools/instagram/posts/batch_a.py`](../tools/instagram/posts/batch_a.py) |
-| 04 | **[From Musty Car Parks & Shop Lots to Places People Actually Hang Out](instagram/04-carparks-into-hangouts.md)** | 7 slides | Car Parks & Shop Lots | [PNGs & Caption](../instagram-post-stories/04-carparks-into-hangouts/) · [`tools/instagram/posts/batch_b.py`](../tools/instagram/posts/batch_b.py) |
-| 05 | **[Home Designs: Courtyard Flats & Giving PPR Grounds Back to Kids](instagram/05-home-designs-courtyard-flats.md)** | 7 slides | Home Designs & PPRs | [PNGs & Caption](../instagram-post-stories/05-home-designs-courtyard-flats/) · [`tools/instagram/posts/batch_b.py`](../tools/instagram/posts/batch_b.py) |
-| 06 | **[Land Use: Station Cities & Using the Shade We Already Built](instagram/06-land-use-shade-and-station-cities.md)** | 7 slides | Land Use & Shade | [PNGs & Caption](../instagram-post-stories/06-land-use-shade-and-station-cities/) · [`tools/instagram/posts/batch_b.py`](../tools/instagram/posts/batch_b.py) |
-| 07 | **[The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear](instagram/07-nuclear-and-clean-energy.md)** | 8 slides | Clean Energy & Nuclear | [PNGs & Caption](../instagram-post-stories/07-nuclear-and-clean-energy/) · [`tools/instagram/posts/batch_c.py`](../tools/instagram/posts/batch_c.py) |
-| 08 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](instagram/08-tolls-mlff-and-governance.md)** | 7 slides | Tolls & Governance | [PNGs & Caption](../instagram-post-stories/08-tolls-mlff-and-governance/) · [`tools/instagram/posts/batch_c.py`](../tools/instagram/posts/batch_c.py) |
-| 09 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](instagram/09-intercity-local-trains-and-cost.md)** | 8 slides | Economy & Big Ideas | [PNGs & Caption](../instagram-post-stories/09-intercity-local-trains-and-cost/) · [`tools/instagram/posts/batch_c.py`](../tools/instagram/posts/batch_c.py) |
+| 00 | **[Full KakiLima Manifesto (20-Slide Overview)](instagram/00-full-manifesto-20-slides.md)** | 20 slides (1 MP4/GIF) | Full Manifesto | [MP4s, GIFs & PNGs](../instagram-post-stories/00-full-manifesto-20-slides/) · [`tools/instagram/slides.html`](../tools/instagram/slides.html) |
+| 01 | **[“Trains Lose Money.” So Do Roads.](instagram/01-trains-lose-money-so-do-roads.md)** | 7 slides (2 MP4/GIF) | Roads vs Trains | [MP4s, GIFs & PNGs](../instagram-post-stories/01-trains-lose-money-so-do-roads/) · [`tools/instagram/posts/group_1.py`](../tools/instagram/posts/group_1.py) |
+| 02 | **[Induced Demand: Why “One More Lane” Never Fixes the Jam](instagram/02-induced-demand-one-more-lane.md)** | 7 slides (2 MP4/GIF) | Induced Demand | [MP4s, GIFs & PNGs](../instagram-post-stories/02-induced-demand-one-more-lane/) · [`tools/instagram/posts/group_1.py`](../tools/instagram/posts/group_1.py) |
+| 03 | **[Goal 1: Own Lanes for Buses & Motorbikes](instagram/03-own-lanes-for-buses-and-motorbikes.md)** | 7 slides (3 MP4/GIF) | Own Lanes · Goal 1 | [MP4s, GIFs & PNGs](../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/) · [`tools/instagram/posts/group_1.py`](../tools/instagram/posts/group_1.py) |
+| 04 | **[Bring Back the KL–Klang BRT](instagram/04-bring-back-the-kl-klang-brt.md)** | 7 slides (2 MP4/GIF) | KL–Klang BRT | [MP4s, GIFs & PNGs](../instagram-post-stories/04-bring-back-the-kl-klang-brt/) · [`tools/instagram/posts/group_1.py`](../tools/instagram/posts/group_1.py) |
+| 05 | **[Three Street Habits That Work Anywhere](instagram/05-three-street-habits.md)** | 7 slides (3 MP4/GIF) | Three Street Habits | [MP4s, GIFs & PNGs](../instagram-post-stories/05-three-street-habits/) · [`tools/instagram/posts/group_2.py`](../tools/instagram/posts/group_2.py) |
+| 06 | **[OKU Accessibility: Front Door to Train Seat, Zero Steps](instagram/06-oku-accessibility.md)** | 7 slides (2 MP4/GIF) | OKU Safety | [MP4s, GIFs & PNGs](../instagram-post-stories/06-oku-accessibility/) · [`tools/instagram/posts/group_2.py`](../tools/instagram/posts/group_2.py) |
+| 07 | **[Car Parks Into Places for People (Timelapse)](instagram/07-carparks-into-hangouts.md)** | 6 slides (1 MP4/GIF) | Goal 3 · Car Parks | [MP4s, GIFs & PNGs](../instagram-post-stories/07-carparks-into-hangouts/) · [`tools/instagram/posts/group_2.py`](../tools/instagram/posts/group_2.py) |
+| 08 | **[Stack the Cars: Giving PPR & Shop Lot Ground Back to People](instagram/08-stack-the-cars-ppr-and-shoplots.md)** | 7 slides (3 MP4/GIF) | Stack the Cars | [MP4s, GIFs & PNGs](../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/) · [`tools/instagram/posts/group_3.py`](../tools/instagram/posts/group_3.py) |
+| 09 | **[Courtyard Flats: Every Kitchen Should Look Onto a Garden](instagram/09-courtyard-flats.md)** | 7 slides (2 MP4/GIF) | Courtyard Flats | [MP4s, GIFs & PNGs](../instagram-post-stories/09-courtyard-flats/) · [`tools/instagram/posts/group_3.py`](../tools/instagram/posts/group_3.py) |
+| 10 | **[Use the Shade We Already Built: Station Cities, Under-LRT & Highways](instagram/10-land-use-shade-and-station-cities.md)** | 7 slides (4 MP4/GIF) | Land Use & Shade | [MP4s, GIFs & PNGs](../instagram-post-stories/10-land-use-shade-and-station-cities/) · [`tools/instagram/posts/group_3.py`](../tools/instagram/posts/group_3.py) |
+| 11 | **[The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear](instagram/11-nuclear-and-clean-energy.md)** | 8 slides (1 MP4/GIF) | Clean Energy & Nuclear | [MP4s, GIFs & PNGs](../instagram-post-stories/11-nuclear-and-clean-energy/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
+| 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](instagram/12-tolls-mlff-and-governance.md)** | 8 slides (1 MP4/GIF) | Tolls & Governance | [MP4s, GIFs & PNGs](../instagram-post-stories/12-tolls-mlff-and-governance/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
+| 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](instagram/13-ecrl-local-trains-recycling-and-cost.md)** | 8 slides (3 MP4/GIF) | Economy & Big Ideas | [MP4s, GIFs & PNGs](../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
 
 ---
 
-## How to Ask Another Agent to Review These Posts
+## How to Ask Another Agent to Review or Edit These Posts
 
-You can point any agent (Claude, Codex, Opus, etc.) at a single topic doc or the whole folder:
+Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic doc (or the entire folder):
 
-- **Single-topic fact check:** *"Read `docs/instagram/07-nuclear-and-clean-energy.md` and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
-- **Full-series copy & privacy audit:** *"Read all files in `docs/instagram/` and check tone, privacy rules in `AGENTS.md`, honest trade-offs, and factual accuracy against `app/` and `content/`."*
-- **Requesting edits & re-rendering:**
-  1. Edit the post copy in `tools/instagram/posts/batch_a.py` (Posts 01–03), `batch_b.py` (Posts 04–06), `batch_c.py` (Posts 07–09), or `tools/instagram/slides.html` (Post 00).
-  2. Re-render PNGs (`1080 × 1350`, automatic `0px` overflow check) and regenerate these Markdown docs:
+- **Single-topic fact check:** *"Read `docs/instagram/GUIDELINES.md` and `docs/instagram/11-nuclear-and-clean-energy.md`, and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
+- **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, Reference/Visit slides, and factual accuracy against `app/` and `content/`."*
+- **Editing & re-rendering:**
+  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), or `tools/instagram/slides.html` (Post 00).
+  2. Re-render PNGs (`0px` overflow verified), `1080 × 1350` MP4 videos, `400 × 500` preview GIFs, and Markdown docs:
      ```bash
-     python3 tools/instagram/render.py        # Rebuilds Post 00 (20-slide overview)
-     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–09 (topic deep dives)
+     python3 tools/instagram/render.py        # Rebuilds Post 00 (20-slide overview + hero MP4/GIF)
+     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–13 (PNGs + MP4s + GIFs)
      python3 tools/instagram/build_docs.py    # Syncs docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
      ```
 
@@ -47,7 +57,8 @@ You can point any agent (Claude, Codex, Opus, etc.) at a single topic doc or the
 
 When reviewing any doc in [`docs/instagram/`](instagram/):
 - [ ] **Privacy:** Zero mentions of Section 13 / Seksyen 13, author age, employers, or hypermarket brand.
-- [ ] **Numbers & Sources:** Every stat matches the linked website source files; projections/estimates are explicitly labelled as projections or examples.
-- [ ] **Honest Trade-Offs:** Downsides and caveats stay intact (no hype, no hidden costs).
-- [ ] **Style & Accessibility:** Matches KakiLima's plain Malaysian English voice, `Overpass` + `Atkinson Hyperlegible Next` road-sign aesthetic, no purple/magenta, and complete alt text for every slide.
-- [ ] **Render Check:** All edited slides re-rendered cleanly with `overflow=0px` and visually checked via `contact-sheet.jpg`.
+- [ ] **Mandatory Final 2 Pages:** Slide `N-1` is the **References & Sources** page; Slide `N` is the site-styled **`Visit [Page Name] · [URL] for more`** page.
+- [ ] **Motion & Media:** Every motion slide has both `videos/<name>.mp4` (for Instagram) and `gifs/<name>.gif` (embedded in docs), paced smoothly ("not too fast, not too slow").
+- [ ] **Apple Emoji Only:** Any emoji graphic rendered on slides comes from local Apple PNGs (`tools/instagram/emoji/`), never Linux Noto.
+- [ ] **Numbers & Sources:** Every stat matches the linked website source files; projections/estimates are clearly labelled.
+- [ ] **Render Check:** All edited slides pass `overflow=0px` and are visually checked via `contact-sheet.jpg`.

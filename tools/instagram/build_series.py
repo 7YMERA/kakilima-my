@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Build & render all 9 KakiLima topic deep-dive Instagram carousel posts (1080x1350 PNGs)."""
+"""Build & render all 13 KakiLima topic Instagram carousel posts:
+  - 1080x1350 PNG slides (with 0px overflow & 0 broken image checks)
+  - 1080x1350 30fps H.264 MP4 video slides (for Instagram upload)
+  - 400x500 10fps palette-optimized GIF previews (for GitHub Markdown docs)
+  - Contact sheets, CAPTION.md kits, and instagram-post-stories/README.md
+"""
 
+import argparse
 import functools
 import http.server
 import math
@@ -17,11 +23,13 @@ OUT_ROOT = REPO_ROOT / "instagram-post-stories"
 GEN_HTML_DIR = SCRIPT_DIR / "generated"
 
 sys.path.insert(0, str(SCRIPT_DIR))
-from posts.batch_a import POSTS_A
-from posts.batch_b import POSTS_B
-from posts.batch_c import POSTS_C
+from posts.group_1 import POSTS_1
+from posts.group_2 import POSTS_2
+from posts.group_3 import POSTS_3
+from posts.group_4 import POSTS_4
+from video_engine import render_slide_video
 
-ALL_POSTS = POSTS_A + POSTS_B + POSTS_C
+ALL_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -113,22 +121,44 @@ def build_contact_sheet(paths: list[Path], out_path: Path):
     sheet.save(out_path, quality=90)
 
 
+def _format_source(src) -> str:
+    if isinstance(src, (tuple, list)) and len(src) == 2:
+        return f"**{src[0]}** — {src[1]}"
+    return str(src)
+
+
 def write_caption_md(post: dict, post_dir: Path):
-    alt_lines = "\n".join(
-        f"{i}. **{s['name']}.png**: {s['alt']}"
-        for i, s in enumerate(post["slides"], start=1)
+    alt_lines = []
+    video_lines = []
+    for i, s in enumerate(post["slides"], start=1):
+        suffix = " _(animated MP4 + GIF)_" if s.get("video") else ""
+        alt_lines.append(f"{i}. **{s['name']}.png**{suffix}: {s['alt']}")
+        if s.get("video"):
+            mode = s["video"]["mode"]
+            dur = s["video"].get("duration", 9.0)
+            video_lines.append(
+                f"- Slide {i:02d} (`{s['name']}` · `{mode}`, ~{dur:.1f}s): "
+                f"[`videos/{s['name']}.mp4`](videos/{s['name']}.mp4) · "
+                f"[`gifs/{s['name']}.gif`](gifs/{s['name']}.gif)"
+            )
+
+    src_lines = "\n".join(f"- {_format_source(src)}" for src in post["sources"])
+    vid_section = (
+        "## Motion Videos (MP4 for Instagram) & Preview GIFs\n\n" + "\n".join(video_lines) + "\n\n---\n\n"
+        if video_lines
+        else ""
     )
-    src_lines = "\n".join(f"- {src}" for src in post["sources"])
     md = f"""# {post['title']}
 
-**Format:** {len(post['slides'])} slides · `1080 × 1350 px` (4:5 Instagram portrait)  
-**Website page:** https://kakilima-my.vercel.app{post['url_path']}
+**Format:** {len(post['slides'])} slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Website page:** https://kakilima-my.vercel.app{post['url_path']}  
+**Agent Review Doc:** [`docs/instagram/{post['slug']}.md`](../../docs/instagram/{post['slug']}.md)
 
 ![Contact sheet](contact-sheet.jpg)
 
 ---
 
-## Ready-to-Paste Instagram Caption
+{vid_section}## Ready-to-Paste Instagram Caption
 
 ```text
 {post['caption']}
@@ -144,39 +174,48 @@ def write_caption_md(post: dict, post_dir: Path):
 
 ## Slide-by-Slide Accessibility Alt Text
 
-{alt_lines}
+{chr(10).join(alt_lines)}
 """
     (post_dir / "CAPTION.md").write_text(md, encoding="utf-8")
 
 
 def write_catalog_readme():
     rows = [
-        "| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 20 slides | Complete 2026→2036 tour covering every section of the website | [Caption & Alt Text](00-full-manifesto-20-slides/CAPTION.md) |"
+        "| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 20 slides (1 video) | Complete 2026→2036 tour covering every section of the site | [Caption](00-full-manifesto-20-slides/CAPTION.md) · [Review Doc](../docs/instagram/00-full-manifesto-20-slides.md) |"
     ]
     previews = [
-        "### 00 · Full KakiLima Manifesto (20 Slides)\n\n[![Full Manifesto Contact Sheet](00-full-manifesto-20-slides/contact-sheet.jpg)](00-full-manifesto-20-slides/CAPTION.md)"
+        "### 00 · Full KakiLima Manifesto (20 Slides + Hero Cover Video)\n\n[![Full Manifesto Contact Sheet](00-full-manifesto-20-slides/contact-sheet.jpg)](00-full-manifesto-20-slides/CAPTION.md)"
     ]
+    total_videos = 1
     for i, post in enumerate(ALL_POSTS, start=1):
         num = f"{i:02d}"
         slug = post["slug"]
         n_slides = len(post["slides"])
+        n_vids = sum(1 for s in post["slides"] if s.get("video"))
+        total_videos += n_vids
+        vid_tag = f" ({n_vids} MP4/GIF)" if n_vids else ""
         rows.append(
-            f"| {num} | **[{post['title']}]({slug}/)** | {n_slides} slides | {post['summary']} | [Caption & Sources]({slug}/CAPTION.md) |"
+            f"| {num} | **[{post['title']}]({slug}/)** | {n_slides} slides{vid_tag} | {post['summary']} | "
+            f"[Caption]({slug}/CAPTION.md) · [Review Doc](../docs/instagram/{slug}.md) |"
         )
         previews.append(
-            f"### {num} · {post['title']} ({n_slides} Slides)\n\n[![{post['title']} Contact Sheet]({slug}/contact-sheet.jpg)]({slug}/CAPTION.md)"
+            f"### {num} · {post['title']} ({n_slides} Slides{vid_tag})\n\n[![{post['title']} Contact Sheet]({slug}/contact-sheet.jpg)]({slug}/CAPTION.md)"
         )
 
     total_slides = 20 + sum(len(p["slides"]) for p in ALL_POSTS)
-    readme = f"""# KakiLima — Instagram Post Stories Series
+    readme = f"""# KakiLima — Instagram Post Stories Series (Motion Video Bundle + Carousels)
 
-A complete library of **{len(ALL_POSTS) + 1} Instagram carousel posts ({total_slides} slides total)**, all exported at **`1080 × 1350 px` (4:5 portrait)** using KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, and Blender 3D renders from [`public/img/`](../public/img/)).
+A complete library of **{len(ALL_POSTS) + 1} Instagram carousel posts ({total_slides} slides total, including {total_videos} animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
 
-Each topic post deep-dives into one core subject from [kakilima-my.vercel.app](https://kakilima-my.vercel.app), citing the **real peer-reviewed studies, government data, and Malaysian news articles** referenced on the website — along with a ready-to-paste `CAPTION.md`, full source list, and slide-by-slide accessibility alt text.
+- **Agent & human review docs (with embedded animated GIFs):** [`docs/INSTAGRAM-POSTS.md`](../docs/INSTAGRAM-POSTS.md)
+- **Owner’s verbatim prompts (word-for-word):** [`docs/instagram/OWNER-PROMPTS-VERBATIM.md`](../docs/instagram/OWNER-PROMPTS-VERBATIM.md)
+- **Production guidelines & rules:** [`docs/instagram/GUIDELINES.md`](../docs/instagram/GUIDELINES.md)
+
+Every topic post finishes with two mandatory pages: a **References & Sources** slide (`N-1 / N`) and a site-styled **Visit `[Page Name]` for more** closing slide (`N / N`).
 
 ## Posts Index
 
-| # | Post | Length | What It Covers | Kit |
+| # | Post | Format | What It Covers | Kit & Docs |
 |---|---|---|---|---|
 {chr(10).join(rows)}
 
@@ -188,21 +227,34 @@ Each topic post deep-dives into one core subject from [kakilima-my.vercel.app](h
 
 ---
 
-## Regenerating Slides
+## Regenerating Slides, Videos, GIFs & Docs
 
-Edit any post definition in [`tools/instagram/posts/`](../tools/instagram/posts/) (or the 20-slide overview in [`tools/instagram/slides.html`](../tools/instagram/slides.html)) and run:
+Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_4.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
 
 ```bash
-python3 tools/instagram/build_series.py   # Rebuild topic posts 01–09
-python3 tools/instagram/render.py         # Rebuild 20-slide overview (00)
+python3 tools/instagram/render.py        # Rebuild Post 00 (20-slide overview + hero video/GIF)
+python3 tools/instagram/build_series.py  # Rebuild Posts 01–13 (PNGs + MP4s + GIFs)
+python3 tools/instagram/build_docs.py    # Sync docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
 ```
 """
     (OUT_ROOT / "README.md").write_text(readme, encoding="utf-8")
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Render KakiLima Instagram carousel PNGs, MP4s, and GIFs.")
+    parser.add_argument("--only", nargs="*", help="Only render posts whose slug starts with one of these prefixes (e.g. 01 07).")
+    parser.add_argument("--skip-video", action="store_true", help="Only render static PNGs/contact sheets/captions (skip MP4/GIF).")
+    args = parser.parse_args()
+
+    selected = ALL_POSTS
+    if args.only:
+        selected = [p for p in ALL_POSTS if any(p["slug"].startswith(pre) for pre in args.only)]
+        if not selected:
+            print(f"No posts matched --only {args.only}")
+            sys.exit(1)
+
     GEN_HTML_DIR.mkdir(parents=True, exist_ok=True)
-    for post in ALL_POSTS:
+    for post in selected:
         (GEN_HTML_DIR / f"{post['slug']}.html").write_text(build_html(post), encoding="utf-8")
 
     httpd, port = start_server(REPO_ROOT)
@@ -214,11 +266,19 @@ def main():
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1200, "height": 1500}, device_scale_factor=1)
 
-            for post in ALL_POSTS:
+            for post in selected:
                 slug = post["slug"]
                 post_dir = OUT_ROOT / slug
                 slides_dir = post_dir / "slides"
+                videos_dir = post_dir / "videos"
+                gifs_dir = post_dir / "gifs"
                 slides_dir.mkdir(parents=True, exist_ok=True)
+
+                # Clean stale slides in this directory so renames don't leave ghosts
+                valid_names = {f"{s['name']}.png" for s in post["slides"]}
+                for old in slides_dir.glob("*.png"):
+                    if old.name not in valid_names:
+                        old.unlink()
 
                 url = f"http://127.0.0.1:{port}/tools/instagram/generated/{slug}.html"
                 page.goto(url, wait_until="networkidle")
@@ -240,6 +300,7 @@ def main():
                 print(f"\n=== {slug} ({count} slides) ===")
                 for i in range(count):
                     el = slides_loc.nth(i)
+                    sdef = post["slides"][i]
                     name = el.get_attribute("data-name") or f"slide-{i+1:02d}"
                     metrics = el.evaluate("""(node) => {
                         const body = node.querySelector('.body');
@@ -258,6 +319,16 @@ def main():
                         overflows.append((slug, name, metrics["overflow"]))
                     print(f"  [{i+1:02d}/{count}] {out_file.name} ({metrics['w']}x{metrics['h']}) overflow={metrics['overflow']}px{flag}")
 
+                    if sdef.get("video") and not args.skip_video:
+                        out_mp4 = videos_dir / f"{name}.mp4"
+                        out_gif = gifs_dir / f"{name}.gif"
+                        vspec = sdef["video"]
+                        print(f"         -> Rendering {vspec['mode']} video ({vspec.get('duration', 9.0)}s)...")
+                        render_slide_video(REPO_ROOT, el, out_file, vspec, out_mp4, out_gif)
+                        mp4_mb = out_mp4.stat().st_size / (1024 * 1024)
+                        gif_mb = out_gif.stat().st_size / (1024 * 1024)
+                        print(f"            OK: {out_mp4.name} ({mp4_mb:.2f} MB) + {out_gif.name} ({gif_mb:.2f} MB)")
+
                 build_contact_sheet(exported, post_dir / "contact-sheet.jpg")
                 write_caption_md(post, post_dir)
 
@@ -265,8 +336,9 @@ def main():
     finally:
         httpd.shutdown()
 
-    write_catalog_readme()
-    print(f"\nDONE! Built {len(ALL_POSTS)} topic posts + catalog README.")
+    if not args.only:
+        write_catalog_readme()
+    print(f"\nDONE! Built {len(selected)} topic posts.")
     if overflows:
         print(f"OVERFLOWS DETECTED ({len(overflows)}): {overflows}")
         sys.exit(1)

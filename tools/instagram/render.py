@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Render all 20 KakiLima Instagram carousel slides (1080x1350 PNG) using Playwright."""
+"""Render all 20 KakiLima overview carousel slides (1080x1350 PNG) + hero cover MP4 & preview GIF."""
 
 import functools
 import http.server
-import os
 import socketserver
+import sys
 import threading
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = REPO_ROOT / "instagram-post-stories" / "00-full-manifesto-20-slides" / "slides"
-CONTACT_SHEET = REPO_ROOT / "instagram-post-stories" / "00-full-manifesto-20-slides" / "contact-sheet.jpg"
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parents[1]
+POST_DIR = REPO_ROOT / "instagram-post-stories" / "00-full-manifesto-20-slides"
+OUT_DIR = POST_DIR / "slides"
+VIDEOS_DIR = POST_DIR / "videos"
+GIFS_DIR = POST_DIR / "gifs"
+CONTACT_SHEET = POST_DIR / "contact-sheet.jpg"
+
+sys.path.insert(0, str(SCRIPT_DIR))
+from video_engine import render_slide_video
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -46,6 +53,7 @@ def main():
     httpd, port = start_server(REPO_ROOT)
     url = f"http://127.0.0.1:{port}/tools/instagram/slides.html"
     exported: list[Path] = []
+    overflows = []
 
     try:
         with sync_playwright() as p:
@@ -55,7 +63,6 @@ def main():
             page.evaluate("() => document.fonts.ready")
             page.wait_for_timeout(400)
 
-            # Verify all images loaded
             broken = page.evaluate("""() => {
                 return Array.from(document.querySelectorAll('img'))
                     .filter(img => !img.complete || img.naturalWidth === 0)
@@ -63,8 +70,8 @@ def main():
             }""")
             if broken:
                 print(f"WARNING: broken images: {broken}")
+                sys.exit(1)
 
-            # Verify fonts loaded
             fonts = page.evaluate("""() => {
                 return Array.from(document.fonts)
                     .filter(f => f.status === 'loaded')
@@ -79,26 +86,40 @@ def main():
             for i in range(count):
                 el = slides.nth(i)
                 name = el.get_attribute("data-name") or f"slide-{i+1:02d}"
-                # Check for body overflow
                 metrics = el.evaluate("""(node) => {
                     const body = node.querySelector('.body');
                     const rect = node.getBoundingClientRect();
-                    const footer = node.querySelector('.rail-footer').getBoundingClientRect();
-                    const bodyRect = body.getBoundingClientRect();
                     return {
                         slideW: Math.round(rect.width),
                         slideH: Math.round(rect.height),
-                        bodyScrollH: Math.round(body.scrollHeight),
-                        bodyClientH: Math.round(body.clientHeight),
                         overflow: Math.round(body.scrollHeight - body.clientHeight),
-                        footerGap: Math.round(footer.top - bodyRect.bottom)
                     };
                 }""")
                 out_file = OUT_DIR / f"{name}.png"
                 el.screenshot(path=str(out_file), type="png")
                 exported.append(out_file)
-                flag = "  <-- OVERFLOW!" if metrics["overflow"] > 2 else ""
+                flag = ""
+                if metrics["overflow"] > 2:
+                    flag = "  <-- OVERFLOW!"
+                    overflows.append((name, metrics["overflow"]))
                 print(f"  [{i+1:02d}/{count}] {out_file.name} ({metrics['slideW']}x{metrics['slideH']}) overflow={metrics['overflow']}px{flag}")
+
+                if name == "01-cover":
+                    print("         -> Rendering hero cover MP4 + GIF from docs/clips/ride.mp4...")
+                    out_mp4 = VIDEOS_DIR / "01-cover.mp4"
+                    out_gif = GIFS_DIR / "01-cover.gif"
+                    render_slide_video(
+                        REPO_ROOT,
+                        el,
+                        out_file,
+                        {"mode": "clip", "src": "docs/clips/ride.mp4", "speed": 1.4, "duration": 11.5, "slot": ".vslot"},
+                        out_mp4,
+                        out_gif,
+                    )
+                    print(
+                        f"            OK: {out_mp4.name} ({out_mp4.stat().st_size / 1048576:.2f} MB) + "
+                        f"{out_gif.name} ({out_gif.stat().st_size / 1048576:.2f} MB)"
+                    )
 
             browser.close()
     finally:
@@ -106,6 +127,9 @@ def main():
 
     build_contact_sheet(exported, CONTACT_SHEET)
     print(f"Saved contact sheet: {CONTACT_SHEET}")
+    if overflows:
+        print(f"OVERFLOWS DETECTED: {overflows}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

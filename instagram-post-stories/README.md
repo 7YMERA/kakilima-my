@@ -1,76 +1,101 @@
-# KakiLima — Instagram Post Stories Series
+# KakiLima — Instagram Post Stories Series (Motion Video Bundle + Carousels)
 
-A complete library of **10 Instagram carousel posts (88 slides total)**, all exported at **`1080 × 1350 px` (4:5 portrait)** using KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, and Blender 3D renders from [`public/img/`](../public/img/)).
+A complete library of **14 Instagram carousel posts (113 slides total, including 30 animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
 
-Each topic post deep-dives into one core subject from [kakilima-my.vercel.app](https://kakilima-my.vercel.app), citing the **real peer-reviewed studies, government data, and Malaysian news articles** referenced on the website — along with a ready-to-paste `CAPTION.md`, full source list, and slide-by-slide accessibility alt text.
+- **Agent & human review docs (with embedded animated GIFs):** [`docs/INSTAGRAM-POSTS.md`](../docs/INSTAGRAM-POSTS.md)
+- **Owner’s verbatim prompts (word-for-word):** [`docs/instagram/OWNER-PROMPTS-VERBATIM.md`](../docs/instagram/OWNER-PROMPTS-VERBATIM.md)
+- **Production guidelines & rules:** [`docs/instagram/GUIDELINES.md`](../docs/instagram/GUIDELINES.md)
+
+Every topic post finishes with two mandatory pages: a **References & Sources** slide (`N-1 / N`) and a site-styled **Visit `[Page Name]` for more** closing slide (`N / N`).
 
 ## Posts Index
 
-| # | Post | Length | What It Covers | Kit |
+| # | Post | Format | What It Covers | Kit & Docs |
 |---|---|---|---|---|
-| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 20 slides | Complete 2026→2036 tour covering every section of the website | [Caption & Alt Text](00-full-manifesto-20-slides/CAPTION.md) |
-| 01 | **[“Trains Lose Money.” So Do Roads. (+ Why One More Lane Fails)](01-roads-and-one-more-lane/)** | 8 slides | Budget 2027 road upkeep receipts (RM8.2B) vs Rapid Rail (RM603M), 1 MRT = 800 cars, Duranton & Turner's Fundamental Law of Road Congestion, Houston's 23-lane Katy Freeway, and NPE 2. | [Caption & Sources](01-roads-and-one-more-lane/CAPTION.md) |
-| 02 | **[Give the Bus Its Own Lane + Bring Back the KL–Klang BRT](02-bus-lanes-and-brt/)** | 8 slides | 60–90 min commute maths (270 hours back/year), RM16 Grab surge vs My50, KL's bus fleet shortage, motorbike lane safety (>60% of road deaths), the cancelled RM2B KL–Klang BRT, and 40 years of unenforced bus lanes. | [Caption & Sources](02-bus-lanes-and-brt/CAPTION.md) |
-| 03 | **[Sidewalk Curbs, 30 km/h Streets & Zero-Step OKU Safety](03-sidewalk-curbs-and-oku-safety/)** | 8 slides | MIROS zebra crossing study (74% don't yield), UWE/Sustrans continuous sidewalk curb study (91.7% yield), WHO 30 km/h survival science, FHWA/WHO road noise hierarchy, the 5-link OKU chain, and Singapore LTA benchmarks. | [Caption & Sources](03-sidewalk-curbs-and-oku-safety/CAPTION.md) |
-| 04 | **[From Musty Car Parks & Shop Lots to Places People Actually Hang Out](04-carparks-into-hangouts/)** | 7 slides | Hypermarket car parks turned into cafés, futsal & pasar malam, the Malaysian 2-bays-per-1,000-sq-ft parking rule (70% as big as the shop!), Yoshimura et al. (Cities 2022) Spain sales study, and Transport for London +40% local spend study. | [Caption & Sources](04-carparks-into-hangouts/CAPTION.md) |
-| 05 | **[Home Designs: Courtyard Flats & Giving PPR Grounds Back to Kids](05-home-designs-courtyard-flats/)** | 7 slides | Why DBKL's RM30M PPR stacked car parks sit half-empty (RM60/mo vs RM124 rent — The Star May 2026 & KPKT), Singapore HDB roof gardens (Eco-Business), Malaysian courtyard blocks, Taylor's Univ. KL PPR play study, Archnet-IJAR tropical thermal simulation, and Sarawak Building By-Laws Sec. 182. | [Caption & Sources](05-home-designs-courtyard-flats/CAPTION.md) |
-| 06 | **[Land Use: Station Cities & Using the Shade We Already Built](06-land-use-shade-and-station-cities/)** | 7 slides | Goal 2 Station Cities (800 m / 10-min shaded walk), hanging walkways & bike lanes under LRT beams (Xiamen 7.6 km, KLCC–Bukit Bintang 1.17 km, Miami The Underline, Penang Jelutong), parks under DASH (Toronto The Bentway), and the Highway Transit Rule (Perth Mandurah Line). | [Caption & Sources](06-land-use-shade-and-station-cities/CAPTION.md) |
-| 07 | **[The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear](07-nuclear-and-clean-energy/)** | 8 slides | Peninsula Malaysia's 58.6% coal + 33.1% gas grid, electricity as 30–35% of Rapid KL costs, Our World in Data deaths per TWh (Coal 24.62 vs Nuclear 0.03), giant-kettle cutaway, 7 myth-busting facts (including Bangi's 1982 reactor), Lazard 2026 costs, and honest worries. | [Caption & Sources](07-nuclear-and-clean-energy/CAPTION.md) |
-| 08 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](08-tolls-mlff-and-governance/)** | 7 slides | Why Batu Tiga & Sg Rasau booths came down in <6 weeks yet MLFF took 20 years, Florida's −76% crash drop (Abuzwidah & Abdel-Aty 2015), Taiwan's 319 gantries, PLUS ANPR live in 2026, Malaysia's fragmented transport org chart, the LRT3 cost rollercoaster, and one independent Transport Commission. | [Caption & Sources](08-tolls-mlff-and-governance/CAPTION.md) |
-| 09 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](09-intercity-local-trains-and-cost/)** | 8 slides | ECRL launch demand (40k in 3 hrs, 120k in week 1), building train parts locally with Proton/Perodua/SMH Rail, mall & LRT Kitar Semula drop-off walls, the bill for doing nothing (RM30B crashes, RM20B jams, RM612/mo household), second-car math (RM15,600/yr saved), and Malaysian advocates. | [Caption & Sources](09-intercity-local-trains-and-cost/CAPTION.md) |
+| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 20 slides (1 video) | Complete 2026→2036 tour covering every section of the site | [Caption](00-full-manifesto-20-slides/CAPTION.md) · [Review Doc](../docs/instagram/00-full-manifesto-20-slides.md) |
+| 01 | **[“Trains Lose Money.” So Do Roads.](01-trains-lose-money-so-do-roads/)** | 7 slides (2 MP4/GIF) | Budget 2027 national road upkeep receipt (RM8.2B, RM0 tickets) vs Rapid Rail 2025 (RM603M), RM592M toll freeze, RM5–6B federal road shortfall, animated 1 MRT = ~800 cars visual, and honest Q&A. | [Caption](01-trains-lose-money-so-do-roads/CAPTION.md) · [Review Doc](../docs/instagram/01-trains-lose-money-so-do-roads.md) |
+| 02 | **[Induced Demand: Why “One More Lane” Never Fixes the Jam](02-induced-demand-one-more-lane/)** | 7 slides (2 MP4/GIF) | Video animations showing one more lane filling back up, Duranton & Turner (American Economic Review 2011), Houston's 23-lane Katy Freeway (47→70 min), UKM warning, Malaysia's RM1.7B NPE 2, and a dedicated train meme page with Apple emoji. | [Caption](02-induced-demand-one-more-lane/CAPTION.md) · [Review Doc](../docs/instagram/02-induced-demand-one-more-lane.md) |
+| 03 | **[Goal 1: Own Lanes for Buses & Motorbikes](03-own-lanes-for-buses-and-motorbikes/)** | 7 slides (3 MP4/GIF) | Moving bus & multi-lane traffic videos, Shah Alam to KL commute maths (60–90 min → ~40 min = 270 hours back/yr), PDRM/MIROS >60% motorbike fatality stats, RM16 surge vs My50, and honest trade-offs. | [Caption](03-own-lanes-for-buses-and-motorbikes/CAPTION.md) · [Review Doc](../docs/instagram/03-own-lanes-for-buses-and-motorbikes.md) |
+| 04 | **[Bring Back the KL–Klang BRT](04-bring-back-the-kl-klang-brt/)** | 7 slides (2 MP4/GIF) | Moving Federal Highway BRT transformation video, 1/7th the cost of LRT3 (~RM59M/km vs ~RM440M/km), 60% of Klang Valley homes 1–3 km from rail, exact route map showing only 4 shared stops with LRT3, and 40 years of bus-lane enforcement history. | [Caption](04-bring-back-the-kl-klang-brt/CAPTION.md) · [Review Doc](../docs/instagram/04-bring-back-the-kl-klang-brt.md) |
+| 05 | **[Three Street Habits That Work Anywhere](05-three-street-habits/)** | 7 slides (3 MP4/GIF) | Separate post with a 3-in-1 overview slide plus animated deep dives into MIROS zebra study (74% don't yield), UWE/Sustrans continuous sidewalk curb study (91.7% yield), WHO 30 km/h speed science, and FHWA/WHO noise hierarchy. | [Caption](05-three-street-habits/CAPTION.md) · [Review Doc](../docs/instagram/05-three-street-habits.md) |
+| 06 | **[OKU Accessibility: Front Door to Train Seat, Zero Steps](06-oku-accessibility/)** | 7 slides (2 MP4/GIF) | Animated crossing transformation video, multi-angle showcase of the 5 zero-step links from front door to train floor, 3 Singapore LTA/MOT benchmarks, Selangor progress, and spotlighting BEAT & OKU Rights Matter. | [Caption](06-oku-accessibility/CAPTION.md) · [Review Doc](../docs/instagram/06-oku-accessibility.md) |
+| 07 | **[Car Parks Into Places for People (Timelapse)](07-carparks-into-hangouts/)** | 6 slides (1 MP4/GIF) | Smooth medium-paced timelapse video (NOT static side-by-side) transforming an empty Shah Alam hypermarket car park into cafés, a garden, futsal, pasar malam & cinema — plus EdgeProp 70% parking rule & Spain/London retail studies. | [Caption](07-carparks-into-hangouts/CAPTION.md) · [Review Doc](../docs/instagram/07-carparks-into-hangouts.md) |
+| 08 | **[Stack the Cars: Giving PPR & Shop Lot Ground Back to People](08-stack-the-cars-ppr-and-shoplots/)** | 7 slides (3 MP4/GIF) | Multi-angle drone showcase panning across PPRs & Malaysian shop lots (2026 vs 2036), why DBKL's RM30M garages sit half-empty (RM60/mo vs RM124 rent — The Star May 2026 & KPKT), Singapore HDB roof gardens (Eco-Business), 6 Fair Rules, and a 4-step weekend shop-lot trial. | [Caption](08-stack-the-cars-ppr-and-shoplots/CAPTION.md) · [Review Doc](../docs/instagram/08-stack-the-cars-ppr-and-shoplots.md) |
+| 09 | **[Courtyard Flats: Every Kitchen Should Look Onto a Garden](09-courtyard-flats/)** | 7 slides (2 MP4/GIF) | Smooth showcase video preview of a 5-storey Malaysian courtyard block rising around a playground, Taylor's Univ. (2022) KL PPR play study, Archnet-IJAR tropical thermal study, Sarawak Building By-Laws Sec. 182 (12 m), 4 Honest Catches, and credit to @mossfieldnotes & Alicia Pederson. | [Caption](09-courtyard-flats/CAPTION.md) · [Review Doc](../docs/instagram/09-courtyard-flats.md) |
+| 10 | **[Use the Shade We Already Built: Station Cities, Under-LRT & Highways](10-land-use-shade-and-station-cities/)** | 7 slides (4 MP4/GIF) | Side-by-side MOVING showcase of 'Use the shade we already built' (under-LRT walkway + under-DASH river park), Goal 2 Station Cities (800 m shaded walk), 4 real cities (Xiamen 7.6 km, KLCC–BB 1.17 km, Miami The Underline, Penang Jelutong), Toronto The Bentway, and the Highway Transit Rule (Perth Mandurah Line + Ng Sze Han). | [Caption](10-land-use-shade-and-station-cities/CAPTION.md) · [Review Doc](../docs/instagram/10-land-use-shade-and-station-cities.md) |
+| 11 | **[The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear](11-nuclear-and-clean-energy/)** | 8 slides (1 MP4/GIF) | Animated reactor cutaway, Peninsular Malaysia's 58.6% coal + 33.1% gas grid, 30–35% Rapid KL power cost, Our World in Data deaths/TWh (Coal 24.62 vs Nuclear 0.03), giant-kettle diagram, myth-busting (incl. Bangi's 1982 reactor), Lazard 2026 costs, and honest worries. | [Caption](11-nuclear-and-clean-energy/CAPTION.md) · [Review Doc](../docs/instagram/11-nuclear-and-clean-energy.md) |
+| 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](12-tolls-mlff-and-governance/)** | 8 slides (1 MP4/GIF) | Moving barrier-free toll gantry video, <6 weeks Batu Tiga demolition vs 20 years debating MLFF + PLUS ANPR Aug 2026, Florida −76% crash drop & Taiwan 319 gantries, Malaysia's fragmented transport org chart (door-to-train: NOBODY), LRT3 cost rollercoaster, and 6 guardrails for one independent Transport Commission. | [Caption](12-tolls-mlff-and-governance/CAPTION.md) · [Review Doc](../docs/instagram/12-tolls-mlff-and-governance.md) |
+| 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](13-ecrl-local-trains-recycling-and-cost/)** | 8 slides (3 MP4/GIF) | Moving Klang Valley 3D flyover cover, ECRL launch demand (40k in 3 hrs, 120k in week 1), building train parts locally with Proton/Perodua/SMH Rail/Hulu Selangor, Kitar Semula mall & LRT drop-off walls, the bill for doing nothing (RM30B crashes, RM20B jams, RM612/mo), and 2nd car vs My50 (RM15,600/yr saved). | [Caption](13-ecrl-local-trains-recycling-and-cost/CAPTION.md) · [Review Doc](../docs/instagram/13-ecrl-local-trains-recycling-and-cost.md) |
 
 ---
 
 ## Visual Previews
 
 
-### 00 · Full KakiLima Manifesto (20 Slides)
+### 00 · Full KakiLima Manifesto (20 Slides + Hero Cover Video)
 
 [![Full Manifesto Contact Sheet](00-full-manifesto-20-slides/contact-sheet.jpg)](00-full-manifesto-20-slides/CAPTION.md)
 
-### 01 · “Trains Lose Money.” So Do Roads. (+ Why One More Lane Fails) (8 Slides)
+### 01 · “Trains Lose Money.” So Do Roads. (7 Slides (2 MP4/GIF))
 
-[![“Trains Lose Money.” So Do Roads. (+ Why One More Lane Fails) Contact Sheet](01-roads-and-one-more-lane/contact-sheet.jpg)](01-roads-and-one-more-lane/CAPTION.md)
+[![“Trains Lose Money.” So Do Roads. Contact Sheet](01-trains-lose-money-so-do-roads/contact-sheet.jpg)](01-trains-lose-money-so-do-roads/CAPTION.md)
 
-### 02 · Give the Bus Its Own Lane + Bring Back the KL–Klang BRT (8 Slides)
+### 02 · Induced Demand: Why “One More Lane” Never Fixes the Jam (7 Slides (2 MP4/GIF))
 
-[![Give the Bus Its Own Lane + Bring Back the KL–Klang BRT Contact Sheet](02-bus-lanes-and-brt/contact-sheet.jpg)](02-bus-lanes-and-brt/CAPTION.md)
+[![Induced Demand: Why “One More Lane” Never Fixes the Jam Contact Sheet](02-induced-demand-one-more-lane/contact-sheet.jpg)](02-induced-demand-one-more-lane/CAPTION.md)
 
-### 03 · Sidewalk Curbs, 30 km/h Streets & Zero-Step OKU Safety (8 Slides)
+### 03 · Goal 1: Own Lanes for Buses & Motorbikes (7 Slides (3 MP4/GIF))
 
-[![Sidewalk Curbs, 30 km/h Streets & Zero-Step OKU Safety Contact Sheet](03-sidewalk-curbs-and-oku-safety/contact-sheet.jpg)](03-sidewalk-curbs-and-oku-safety/CAPTION.md)
+[![Goal 1: Own Lanes for Buses & Motorbikes Contact Sheet](03-own-lanes-for-buses-and-motorbikes/contact-sheet.jpg)](03-own-lanes-for-buses-and-motorbikes/CAPTION.md)
 
-### 04 · From Musty Car Parks & Shop Lots to Places People Actually Hang Out (7 Slides)
+### 04 · Bring Back the KL–Klang BRT (7 Slides (2 MP4/GIF))
 
-[![From Musty Car Parks & Shop Lots to Places People Actually Hang Out Contact Sheet](04-carparks-into-hangouts/contact-sheet.jpg)](04-carparks-into-hangouts/CAPTION.md)
+[![Bring Back the KL–Klang BRT Contact Sheet](04-bring-back-the-kl-klang-brt/contact-sheet.jpg)](04-bring-back-the-kl-klang-brt/CAPTION.md)
 
-### 05 · Home Designs: Courtyard Flats & Giving PPR Grounds Back to Kids (7 Slides)
+### 05 · Three Street Habits That Work Anywhere (7 Slides (3 MP4/GIF))
 
-[![Home Designs: Courtyard Flats & Giving PPR Grounds Back to Kids Contact Sheet](05-home-designs-courtyard-flats/contact-sheet.jpg)](05-home-designs-courtyard-flats/CAPTION.md)
+[![Three Street Habits That Work Anywhere Contact Sheet](05-three-street-habits/contact-sheet.jpg)](05-three-street-habits/CAPTION.md)
 
-### 06 · Land Use: Station Cities & Using the Shade We Already Built (7 Slides)
+### 06 · OKU Accessibility: Front Door to Train Seat, Zero Steps (7 Slides (2 MP4/GIF))
 
-[![Land Use: Station Cities & Using the Shade We Already Built Contact Sheet](06-land-use-shade-and-station-cities/contact-sheet.jpg)](06-land-use-shade-and-station-cities/CAPTION.md)
+[![OKU Accessibility: Front Door to Train Seat, Zero Steps Contact Sheet](06-oku-accessibility/contact-sheet.jpg)](06-oku-accessibility/CAPTION.md)
 
-### 07 · The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear (8 Slides)
+### 07 · Car Parks Into Places for People (Timelapse) (6 Slides (1 MP4/GIF))
 
-[![The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear Contact Sheet](07-nuclear-and-clean-energy/contact-sheet.jpg)](07-nuclear-and-clean-energy/CAPTION.md)
+[![Car Parks Into Places for People (Timelapse) Contact Sheet](07-carparks-into-hangouts/contact-sheet.jpg)](07-carparks-into-hangouts/CAPTION.md)
 
-### 08 · Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge (7 Slides)
+### 08 · Stack the Cars: Giving PPR & Shop Lot Ground Back to People (7 Slides (3 MP4/GIF))
 
-[![Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge Contact Sheet](08-tolls-mlff-and-governance/contact-sheet.jpg)](08-tolls-mlff-and-governance/CAPTION.md)
+[![Stack the Cars: Giving PPR & Shop Lot Ground Back to People Contact Sheet](08-stack-the-cars-ppr-and-shoplots/contact-sheet.jpg)](08-stack-the-cars-ppr-and-shoplots/CAPTION.md)
 
-### 09 · 40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs (8 Slides)
+### 09 · Courtyard Flats: Every Kitchen Should Look Onto a Garden (7 Slides (2 MP4/GIF))
 
-[![40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs Contact Sheet](09-intercity-local-trains-and-cost/contact-sheet.jpg)](09-intercity-local-trains-and-cost/CAPTION.md)
+[![Courtyard Flats: Every Kitchen Should Look Onto a Garden Contact Sheet](09-courtyard-flats/contact-sheet.jpg)](09-courtyard-flats/CAPTION.md)
+
+### 10 · Use the Shade We Already Built: Station Cities, Under-LRT & Highways (7 Slides (4 MP4/GIF))
+
+[![Use the Shade We Already Built: Station Cities, Under-LRT & Highways Contact Sheet](10-land-use-shade-and-station-cities/contact-sheet.jpg)](10-land-use-shade-and-station-cities/CAPTION.md)
+
+### 11 · The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear (8 Slides (1 MP4/GIF))
+
+[![The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear Contact Sheet](11-nuclear-and-clean-energy/contact-sheet.jpg)](11-nuclear-and-clean-energy/CAPTION.md)
+
+### 12 · Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge (8 Slides (1 MP4/GIF))
+
+[![Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge Contact Sheet](12-tolls-mlff-and-governance/contact-sheet.jpg)](12-tolls-mlff-and-governance/CAPTION.md)
+
+### 13 · 40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs (8 Slides (3 MP4/GIF))
+
+[![40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs Contact Sheet](13-ecrl-local-trains-recycling-and-cost/contact-sheet.jpg)](13-ecrl-local-trains-recycling-and-cost/CAPTION.md)
 
 ---
 
-## Regenerating Slides
+## Regenerating Slides, Videos, GIFs & Docs
 
-Edit any post definition in [`tools/instagram/posts/`](../tools/instagram/posts/) (or the 20-slide overview in [`tools/instagram/slides.html`](../tools/instagram/slides.html)) and run:
+Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_4.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
 
 ```bash
-python3 tools/instagram/build_series.py   # Rebuild topic posts 01–09
-python3 tools/instagram/render.py         # Rebuild 20-slide overview (00)
+python3 tools/instagram/render.py        # Rebuild Post 00 (20-slide overview + hero video/GIF)
+python3 tools/instagram/build_series.py  # Rebuild Posts 01–13 (PNGs + MP4s + GIFs)
+python3 tools/instagram/build_docs.py    # Sync docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
 ```
