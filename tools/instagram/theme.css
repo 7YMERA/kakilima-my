@@ -1,0 +1,556 @@
+/* KakiLima Instagram Carousel Design System — matches app/globals.css tokens */
+:root {
+  --bg: #ffffff;
+  --sunk: #eef1f4;
+  --text: #14191f;
+  --muted: #4c5763;
+  --border: #ccd3da;
+  --brand: #0047ab;
+  --asphalt: #2b3138;
+  --asphalt-deep: #20252b;
+  --night: #10263f;
+  --paint: #f7f8f8;
+  --lane-bus: #0b55c4;
+  --lane-moto: #ffc02e;
+  --lane-moto-deep: #f5b518;
+  --lane-bike: #11875f;
+  --lane-walk: #d6cbb8;
+  --lane-verge: #7c8b6d;
+  --signal: #d92332;
+  --sky: #a9d4ee;
+  --sky-pale: #cfe6f5;
+  --font-display: "Overpass", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #111418;
+  font-family: var(--font-sans);
+  color: var(--text);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Themes */
+.t-blue { background: var(--lane-bus); color: var(--paint); }
+.t-asphalt { background: var(--asphalt-deep); color: var(--paint); }
+.t-asphalt-mid { background: var(--asphalt); color: var(--paint); }
+.t-yellow { background: var(--lane-moto); color: var(--text); }
+.t-sky { background: var(--sky); color: var(--text); }
+.t-sky-pale { background: var(--sky-pale); color: var(--text); }
+.t-green { background: var(--lane-bike); color: var(--paint); }
+.t-night { background: var(--night); color: var(--paint); }
+.t-white { background: #ffffff; color: var(--text); }
+.t-walk { background: var(--lane-walk); color: var(--text); }
+
+/* Lane ribbon top stripe */
+.lane-ribbon {
+  display: grid;
+  grid-template-columns: 3.5fr 3.3fr 2fr 2fr;
+  height: 14px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.lane-ribbon span:nth-child(1) { background: var(--lane-bus); }
+.lane-ribbon span:nth-child(2) { background: var(--lane-moto); }
+.lane-ribbon span:nth-child(3) { background: var(--lane-bike); }
+.lane-ribbon span:nth-child(4) { background: var(--lane-walk); }
+
+/* Top Chrome */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 34px 56px 0;
+  z-index: 5;
+  flex-shrink: 0;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 25px;
+  letter-spacing: -0.02em;
+}
+.brand-lockup img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: block;
+}
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #14191f;
+  color: #ffffff;
+}
+.t-blue .section-pill,
+.t-asphalt .section-pill,
+.t-asphalt-mid .section-pill,
+.t-green .section-pill,
+.t-night .section-pill {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.t-yellow .section-pill {
+  background: #14191f;
+  color: var(--lane-moto);
+}
+
+/* Main Content Area */
+.body {
+  flex: 1;
+  padding: 24px 56px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  z-index: 4;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+}
+.h-hero { font-size: 74px; line-height: 0.96; }
+.h-xl { font-size: 62px; line-height: 1.0; }
+.h-lg { font-size: 52px; line-height: 1.04; }
+.h-md { font-size: 36px; line-height: 1.1; }
+.lead { font-size: 26px; line-height: 1.38; font-weight: 500; }
+.copy { font-size: 22px; line-height: 1.4; font-weight: 500; }
+.muted { color: var(--muted); }
+.light-sub { color: #d5dde5; }
+.accent-yellow { color: var(--lane-moto); }
+.accent-blue { color: var(--lane-bus); }
+.accent-green { color: var(--lane-bike); }
+.accent-red { color: var(--signal); }
+
+/* Road Sign Plates */
+.road-sign {
+  background: var(--lane-bus);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 32px 36px;
+  box-shadow: inset 0 0 0 6px var(--lane-bus), inset 0 0 0 11px #ffffff;
+}
+.road-sign-yellow {
+  background: var(--lane-moto);
+  color: #14191f;
+  border-radius: 22px;
+  padding: 28px 34px;
+  box-shadow: inset 0 0 0 6px var(--lane-moto), inset 0 0 0 11px #14191f;
+}
+.road-sign-dark {
+  background: #14191f;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 28px 34px;
+  box-shadow: inset 0 0 0 6px #14191f, inset 0 0 0 10px var(--lane-moto);
+}
+
+/* Route Shield */
+.shield-row { display: flex; align-items: center; gap: 20px; }
+.shield { width: 76px; height: 82px; flex-shrink: 0; }
+
+/* Study Citation Chip */
+.study-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #14191f;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.study-chip b { color: var(--lane-moto); }
+.t-asphalt .study-chip, .t-asphalt-mid .study-chip, .t-night .study-chip {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.source-box {
+  background: rgba(20, 25, 31, 0.08);
+  border-left: 6px solid var(--lane-bus);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 18px;
+  line-height: 1.38;
+  font-weight: 600;
+}
+.t-asphalt .source-box, .t-asphalt-mid .source-box, .t-night .source-box, .t-blue .source-box, .t-green .source-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-left-color: var(--lane-moto);
+  color: #eef4fa;
+}
+
+/* Images & Before/After */
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ba-card, .img-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #14191f;
+  border: 3px solid rgba(20, 25, 31, 0.22);
+}
+.t-asphalt .ba-card, .t-asphalt-mid .ba-card, .t-blue .ba-card, .t-night .ba-card,
+.t-asphalt .img-frame, .t-asphalt-mid .img-frame, .t-blue .img-frame, .t-night .img-frame {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.ba-card img, .img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.img-contain {
+  background: #ffffff;
+  border: 3px solid #14191f;
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.img-contain img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.year-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  background: #ffffff;
+  color: #14191f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.year-pill.y36 { background: var(--lane-moto); color: #14191f; }
+.year-pill.y-dark { background: #14191f; color: #ffffff; }
+.year-pill.y-blue { background: var(--lane-bus); color: #ffffff; }
+
+.img-caption-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  background: rgba(20, 25, 31, 0.92);
+  color: #ffffff;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 20px;
+  line-height: 1.34;
+  font-weight: 700;
+}
+
+/* Cards & Grids */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.card-dark { background: #14191f; color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+.card-white { background: #ffffff; color: #14191f; border-radius: 16px; padding: 22px 24px; }
+.card-sunk { background: var(--sunk); color: #14191f; border-radius: 16px; padding: 22px 24px; }
+.card-yellow { background: var(--lane-moto); color: #14191f; border-radius: 16px; padding: 22px 24px; }
+.card-blue { background: var(--lane-bus); color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+.card-green { background: var(--lane-bike); color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+.card-red { background: var(--signal); color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+.card-glass { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-radius: 16px; padding: 22px 24px; border: 1.5px solid rgba(255, 255, 255, 0.18); }
+
+/* Lists */
+.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 22px;
+  line-height: 1.36;
+  font-weight: 600;
+}
+.dot { width: 14px; height: 14px; border-radius: 4px; margin-top: 8px; flex-shrink: 0; }
+.dot-bus { background: var(--lane-bus); }
+.dot-moto { background: var(--lane-moto); }
+.dot-bike { background: var(--lane-bike); }
+.dot-red { background: var(--signal); }
+.dot-dark { background: #14191f; }
+.dot-white { background: #ffffff; }
+
+/* Quotes & Trade-offs */
+.quote-strip {
+  border-left: 7px solid var(--lane-bus);
+  padding: 6px 0 6px 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.28;
+}
+.quote-strip small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+.tradeoff-box {
+  padding: 18px 24px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 600;
+  background: #14191f;
+  color: #ffffff;
+}
+.tradeoff-label {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 7px 14px;
+  border-radius: 7px;
+  background: var(--lane-moto);
+  color: #14191f;
+  flex-shrink: 0;
+}
+
+/* Receipts */
+.receipt {
+  background: #ffffff;
+  color: #14191f;
+  padding: 24px 26px 32px;
+  border-radius: 12px 12px 0 0;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+}
+.receipt-title { font-family: var(--font-display); font-size: 30px; font-weight: 900; line-height: 1.05; }
+.receipt-sub { font-size: 18px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.receipt-rows { margin-top: 14px; }
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 2px dashed #9aa4ad;
+  font-size: 20px;
+}
+.receipt-row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 5px solid #14191f;
+  font-family: var(--font-display);
+  font-size: 31px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bars */
+.bar-track {
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(20, 25, 31, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.bar-fill { height: 100%; border-radius: 8px; min-width: 8px; }
+
+/* Timeline rows */
+.tl-row {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 2px solid rgba(20, 25, 31, 0.14);
+  align-items: baseline;
+}
+.t-asphalt .tl-row, .t-asphalt-mid .tl-row, .t-night .tl-row, .t-blue .tl-row {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+.tl-row:first-child { border-top: none; padding-top: 4px; }
+.tl-when {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--lane-bus);
+}
+.t-asphalt .tl-when, .t-asphalt-mid .tl-when, .t-night .tl-when, .t-blue .tl-when {
+  color: var(--lane-moto);
+}
+
+/* Split-flap board */
+.flaps { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; }
+.flaps > span {
+  display: grid;
+  place-items: center;
+  height: 70px;
+  border-radius: 6px;
+  background: linear-gradient(#0b0e11 0 48.5%, #000 48.5% 51.5%, #171c22 51.5%);
+  color: #ffc93c;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 36px;
+  padding-top: 4px;
+}
+
+/* BRT Route Stop Nodes */
+.brt-stops { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.brt-stops li {
+  position: relative;
+  padding: 0 0 12px 30px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.brt-stops li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: -6px;
+  width: 6px;
+  background: var(--lane-bus);
+}
+.brt-stops.mixed li::before {
+  background: repeating-linear-gradient(var(--lane-bus) 0 8px, transparent 8px 14px);
+}
+.brt-stops li:last-child::before { display: none; }
+.brt-stops li::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 4px solid var(--lane-bus);
+  background: #ffffff;
+}
+.brt-stops li.shared::after { background: var(--lane-moto); }
+.shared-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--lane-moto);
+  color: #14191f;
+  font-size: 14px;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+/* Bottom Transit Line Footer */
+.rail-footer {
+  height: 86px;
+  background: #14191f;
+  color: #ffffff;
+  padding: 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-shrink: 0;
+  z-index: 6;
+}
+.rail-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.rail-fill { height: 100%; background: var(--lane-moto); border-radius: 99px; position: relative; }
+.rail-train {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 18px;
+  border-radius: 5px 10px 10px 5px;
+  background: var(--signal);
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+.rail-stops {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.rail-stop {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #14191f;
+  border: 2.5px solid rgba(255, 255, 255, 0.45);
+}
+.rail-stop.passed { background: #ffffff; border-color: #14191f; }
+.rail-count {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lane-moto);
+  white-space: nowrap;
+}
+.rail-cta {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}

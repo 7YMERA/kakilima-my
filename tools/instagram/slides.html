@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en-MY">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KakiLima — 20-Slide Instagram Deep Dive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&family=Overpass:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --sunk: #eef1f4;
+      --text: #14191f;
+      --muted: #4c5763;
+      --border: #ccd3da;
+      --brand: #0047ab;
+      --asphalt: #2b3138;
+      --asphalt-deep: #20252b;
+      --night: #10263f;
+      --paint: #f7f8f8;
+      --lane-bus: #0b55c4;
+      --lane-moto: #ffc02e;
+      --lane-moto-deep: #f5b518;
+      --lane-bike: #11875f;
+      --lane-walk: #d6cbb8;
+      --lane-verge: #7c8b6d;
+      --signal: #d92332;
+      --sky: #a9d4ee;
+      --sky-pale: #cfe6f5;
+      --font-display: "Overpass", system-ui, sans-serif;
+      --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111418;
+      font-family: var(--font-sans);
+      color: var(--text);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Themes */
+    .t-blue { background: var(--lane-bus); color: var(--paint); }
+    .t-asphalt { background: var(--asphalt-deep); color: var(--paint); }
+    .t-asphalt-mid { background: var(--asphalt); color: var(--paint); }
+    .t-yellow { background: var(--lane-moto); color: var(--text); }
+    .t-sky { background: var(--sky); color: var(--text); }
+    .t-sky-pale { background: var(--sky-pale); color: var(--text); }
+    .t-green { background: var(--lane-bike); color: var(--paint); }
+    .t-night { background: var(--night); color: var(--paint); }
+    .t-white { background: #ffffff; color: var(--text); }
+    .t-walk { background: var(--lane-walk); color: var(--text); }
+
+    /* Top Chrome */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 56px 0;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .brand-lockup img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: block;
+    }
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(20, 25, 31, 0.12);
+    }
+    .t-blue .section-pill,
+    .t-asphalt .section-pill,
+    .t-asphalt-mid .section-pill,
+    .t-green .section-pill,
+    .t-night .section-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .t-yellow .section-pill {
+      background: #14191f;
+      color: var(--lane-moto);
+    }
+    .t-sky .section-pill,
+    .t-sky-pale .section-pill,
+    .t-white .section-pill {
+      background: #14191f;
+      color: #fff;
+    }
+
+    /* Main Content Area */
+    .body {
+      flex: 1;
+      padding: 26px 56px 26px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 4;
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+    .h-hero { font-size: 74px; line-height: 0.96; }
+    .h-xl { font-size: 62px; line-height: 1.0; }
+    .h-lg { font-size: 54px; line-height: 1.03; }
+    .h-md { font-size: 36px; line-height: 1.1; }
+    .lead {
+      font-size: 27px;
+      line-height: 1.38;
+      font-weight: 500;
+    }
+    .copy {
+      font-size: 23px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .src-line {
+      font-size: 17px;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    /* Malaysian Blue Road Sign Plate */
+    .road-sign {
+      background: var(--lane-bus);
+      color: #fff;
+      border-radius: 22px;
+      padding: 34px 38px;
+      box-shadow: inset 0 0 0 6px var(--lane-bus), inset 0 0 0 11px #ffffff;
+    }
+
+    /* Route Shield SVG */
+    .shield-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .shield {
+      width: 78px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    /* Before/After Image Frames */
+    .ba-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ba-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #14191f;
+      border: 3px solid rgba(20, 25, 31, 0.2);
+    }
+    .t-asphalt .ba-card, .t-asphalt-mid .ba-card, .t-blue .ba-card, .t-night .ba-card {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .ba-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .year-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      background: #ffffff;
+      color: #14191f;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .year-pill.y36 {
+      background: var(--lane-moto);
+      color: #14191f;
+    }
+    .year-pill.y-tag {
+      background: #14191f;
+      color: #ffffff;
+    }
+
+    /* Image frame */
+    .img-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background: var(--sky);
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Info Boxes & Lists */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+    .dot-bus { background: var(--lane-bus); }
+    .dot-moto { background: var(--lane-moto); }
+    .dot-bike { background: var(--lane-bike); }
+    .dot-red { background: var(--signal); }
+    .dot-dark { background: #14191f; }
+    .dot-white { background: #ffffff; }
+
+    .quote-strip {
+      border-left: 7px solid var(--lane-bus);
+      padding: 6px 0 6px 22px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 25px;
+      line-height: 1.28;
+      color: #14191f;
+    }
+    .quote-strip small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tradeoff-box {
+      padding: 20px 26px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 22px;
+      line-height: 1.34;
+      font-weight: 600;
+    }
+    .tradeoff-dark {
+      background: #14191f;
+      color: #ffffff;
+    }
+    .tradeoff-label {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 7px 14px;
+      border-radius: 7px;
+      background: var(--lane-moto);
+      color: #14191f;
+      flex-shrink: 0;
+    }
+
+    /* Receipt style from /why-trains */
+    .receipt {
+      background: #ffffff;
+      color: #14191f;
+      padding: 24px 26px 32px;
+      border-radius: 12px 12px 0 0;
+      position: relative;
+      mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%;
+    }
+    .receipt-title {
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .receipt-sub {
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .receipt-rows { margin-top: 14px; }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 2px dashed #9aa4ad;
+      font-size: 20px;
+    }
+    .receipt-row b {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 5px solid #14191f;
+      font-family: var(--font-display);
+      font-size: 31px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Split-flap board */
+    .flaps {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 5px;
+    }
+    .flaps > span {
+      display: grid;
+      place-items: center;
+      height: 76px;
+      border-radius: 6px;
+      background: linear-gradient(#0b0e11 0 48.5%, #000 48.5% 51.5%, #171c22 51.5%);
+      color: #ffc93c;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 40px;
+      padding-top: 4px;
+    }
+
+    /* Bottom Transit Line Footer */
+    .rail-footer {
+      height: 88px;
+      background: #14191f;
+      color: #ffffff;
+      padding: 0 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-shrink: 0;
+      z-index: 6;
+    }
+    .rail-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .rail-fill {
+      height: 100%;
+      background: var(--lane-moto);
+      border-radius: 99px;
+      position: relative;
+    }
+    .rail-train {
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 18px;
+      border-radius: 5px 10px 10px 5px;
+      background: var(--signal);
+      box-shadow: inset 0 0 0 2.5px #ffffff;
+    }
+    .rail-stops {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .rail-stop {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #14191f;
+      border: 2.5px solid rgba(255, 255, 255, 0.45);
+    }
+    .rail-stop.passed {
+      background: #ffffff;
+      border-color: #14191f;
+    }
+    .rail-count {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 24px;
+      font-variant-numeric: tabular-nums;
+      color: var(--lane-moto);
+      white-space: nowrap;
+    }
+    .rail-cta {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    /* Lane ribbon divider */
+    .lane-ribbon {
+      display: grid;
+      grid-template-columns: 3.5fr 3.3fr 2fr 2fr;
+      height: 14px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .lane-ribbon span:nth-child(1) { background: var(--lane-bus); }
+    .lane-ribbon span:nth-child(2) { background: var(--lane-moto); }
+    .lane-ribbon span:nth-child(3) { background: var(--lane-bike); }
+    .lane-ribbon span:nth-child(4) { background: var(--lane-walk); }
+
+    /* Stat card grids */
+    .stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .stat-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .stat-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card-dark { background: #14191f; color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+    .card-white { background: #ffffff; color: #14191f; border-radius: 16px; padding: 22px 24px; }
+    .card-sunk { background: var(--sunk); color: #14191f; border-radius: 16px; padding: 22px 24px; }
+    .card-yellow { background: var(--lane-moto); color: #14191f; border-radius: 16px; padding: 22px 24px; }
+    .card-blue { background: var(--lane-bus); color: #ffffff; border-radius: 16px; padding: 22px 24px; }
+
+    /* Bar chart */
+    .bar-track {
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(20, 25, 31, 0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
+      min-width: 8px;
+    }
+
+    /* Advocate pills */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .adv-tag {
+      background: #ffffff;
+      color: #0b3f94;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+    }
+    .adv-tag small {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 16px;
+      color: #4c5763;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 01: COVER / HOOK                                                -->
+<!-- ===================================================================== -->
+<section class="slide t-sky" data-slide="01" data-name="01-cover">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="KakiLima logo" />
+      <span>KakiLima</span>
+    </div>
+    <div class="section-pill">2026 → 2036 Manifesto</div>
+  </div>
+
+  <div class="body" style="gap: 22px;">
+    <div class="road-sign">
+      <div style="font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--lane-moto); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">
+        Jalan Kita · A 10-Year Plan for Malaysia
+      </div>
+      <h1 class="h-hero" style="color: #fff;">
+        What if I had 10 years to fix Malaysian streets?
+      </h1>
+      <p style="margin-top: 18px; font-size: 26px; line-height: 1.38; font-weight: 600; color: #e9f2ff;">
+        Own lanes for buses &amp; motorbikes. Homes around stations. Car parks turned into hangouts. Step-free OKU access. Clean power for the trains. <strong style="color: var(--lane-moto);">Nothing gets torn down.</strong>
+      </p>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 4px solid #14191f;">
+      <img src="/public/img/ride-wide.webp" alt="KakiLima 3D street scene" style="object-position: center 78%;" />
+      <div style="position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <div style="background: rgba(20, 25, 31, 0.92); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 21px; font-weight: 700;">
+          <span style="color: var(--lane-moto);">Lintas dengan selamat</span> dan tak harapkan nasib.
+        </div>
+        <div style="background: var(--lane-moto); color: #14191f; padding: 12px 20px; border-radius: 12px; font-family: var(--font-display); font-weight: 900; font-size: 22px; white-space: nowrap;">
+          20-SLIDE DEEP DIVE →
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 700;">
+      <span>Cross safely, and don’t count on luck.</span>
+      <span style="font-family: var(--font-display); font-weight: 900; background: #14191f; color: #fff; padding: 7px 16px; border-radius: 8px;">kakilima-my.vercel.app</span>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="1"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 02: THE PROBLEM / WHY THIS EXISTS                               -->
+<!-- ===================================================================== -->
+<section class="slide t-asphalt" data-slide="02" data-name="02-the-commute">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>KakiLima</span>
+    </div>
+    <div class="section-pill">01 · Why This Started</div>
+  </div>
+
+  <div class="body" style="gap: 22px;">
+    <div>
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 98px; line-height: 0.92; color: var(--lane-moto); letter-spacing: -0.04em;">
+        18 km. 60–90 min.
+      </div>
+      <h2 class="h-lg" style="margin-top: 10px; color: #fff;">
+        Every single day. By bus.
+      </h2>
+      <p class="lead" style="margin-top: 12px; color: #d5dde5;">
+        From Section 13, Shah Alam to work. The bus isn’t slow — <strong style="color: #fff;">it sits in the exact same jam as every car around it.</strong>
+      </p>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 3px solid rgba(255,255,255,0.22);">
+      <img src="/public/img/lanes-2026.webp" alt="2026 jammed street with bus stuck in traffic" />
+      <span class="year-pill">2026 · TODAY</span>
+      <div style="position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(20, 25, 31, 0.92); color: #fff; padding: 14px 20px; border-radius: 12px; font-size: 22px; font-weight: 700;">
+        “You can add a bus every second, but if it still shares congestion with cars, what’s the point?”
+      </div>
+    </div>
+
+    <div class="stat-grid-2">
+      <div class="card-blue" style="padding: 24px 26px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px; color: var(--lane-moto);">WHAT IS A KAKI LIMA?</div>
+        <p style="margin-top: 8px; font-size: 22px; line-height: 1.38;">
+          Malaysia’s five-foot walkway in front of shophouses — covered, shared, built for people on foot. Too often it’s broken, blocked, or missing.
+        </p>
+      </div>
+      <div class="card-yellow" style="padding: 24px 26px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px;">THE CORE RULE</div>
+        <p style="margin-top: 8px; font-size: 22px; line-height: 1.38; font-weight: 600;">
+          Every highway we’ve built stays open. What changes is <strong>who gets the space</strong> on the street, around the station, and in the car park.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="2"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 03: GOAL 1 — OWN LANES FOR BUSES & MOTORBIKES                   -->
+<!-- ===================================================================== -->
+<section class="slide t-white" data-slide="03" data-name="03-goal-1-own-lanes">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Jalan Kita · Goal 1 of 3</span>
+    </div>
+    <div class="section-pill">Streets &amp; Safety</div>
+  </div>
+
+  <div class="body" style="gap: 20px;">
+    <div class="shield-row">
+      <svg class="shield" viewBox="0 0 48 52"><path d="M24 2 45 13v26L24 50 3 39V13z" fill="#ffc20e" stroke="#14191f" stroke-width="3" stroke-linejoin="round"/><text x="24" y="36" text-anchor="middle" font-size="28" font-weight="900" fill="#14191f" font-family="Overpass, sans-serif">1</text></svg>
+      <h2 class="h-lg">Own lanes for buses<br />and motorbikes</h2>
+    </div>
+
+    <p class="lead" style="color: var(--muted);">
+      A bus stuck behind cars is just a bigger car. Motorcyclists are <strong style="color: var(--signal);">over 60% of people killed on Malaysian roads</strong> — separate them behind a kerb.
+    </p>
+
+    <div class="ba-pair" style="flex: 1;">
+      <div class="ba-card">
+        <img src="/public/img/lanes-2026.webp" alt="2026 street" />
+        <span class="year-pill">2026</span>
+      </div>
+      <div class="ba-card">
+        <img src="/public/img/lanes-2036.webp" alt="2036 street with blue bus lane, yellow moto lane, green bike lane" />
+        <span class="year-pill y36">2036</span>
+      </div>
+    </div>
+
+    <div class="card-sunk" style="padding: 24px 28px;">
+      <ul class="bullet-list">
+        <li><span class="dot dot-bus"></span><span><strong>3.5 m dedicated bus lane</strong> behind a low green noise wall, with junction priority.</span></li>
+        <li><span class="dot dot-moto"></span><span><strong>3.3 m motorbike lane</strong> capped at 50 km/h — wide, lit, dry tunnels under junctions.</span></li>
+        <li><span class="dot dot-bike"></span><span><strong>Protected green bike track</strong> beside the footpath — never mixed with motorbikes.</span></li>
+      </ul>
+    </div>
+
+    <div class="quote-strip">
+      “The Federal Highway already gives motorbikes a lane on the left. Keep that idea, make it wide, lit and dry, and separate it all the way.”
+      <small>Inspired by daily bus rides along Shah Alam → KL</small>
+    </div>
+
+    <div class="tradeoff-box tradeoff-dark">
+      <span class="tradeoff-label">Honest Trade-Off</span>
+      <span>Cars give up one outer lane each way. No existing highway comes down.</span>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="3"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 04: GOAL 2 — A CITY AROUND EVERY STATION                        -->
+<!-- ===================================================================== -->
+<section class="slide t-sky-pale" data-slide="04" data-name="04-goal-2-station-city">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Jalan Kita · Goal 2 of 3</span>
+    </div>
+    <div class="section-pill">Transit-Oriented City</div>
+  </div>
+
+  <div class="body" style="gap: 20px;">
+    <div class="shield-row">
+      <svg class="shield" viewBox="0 0 48 52"><path d="M24 2 45 13v26L24 50 3 39V13z" fill="#ffc20e" stroke="#14191f" stroke-width="3" stroke-linejoin="round"/><text x="24" y="36" text-anchor="middle" font-size="28" font-weight="900" fill="#14191f" font-family="Overpass, sans-serif">2</text></svg>
+      <h2 class="h-lg">A city around<br />every station</h2>
+    </div>
+
+    <p class="lead">
+      Too many stations open onto a car park and a highway. If the last <strong>800 metres</strong> is bare tarmac in full sun, people will drive.
+    </p>
+
+    <div class="ba-pair" style="flex: 1;">
+      <div class="ba-card">
+        <img src="/public/img/station-2026.webp" alt="2026 station surrounded by car park" />
+        <span class="year-pill">2026</span>
+      </div>
+      <div class="ba-card">
+        <img src="/public/img/station-2036.webp" alt="2036 station with homes, plaza, trees, and bus lane" />
+        <span class="year-pill y36">2036</span>
+      </div>
+    </div>
+
+    <div class="card-white" style="padding: 24px 28px; border: 2px solid rgba(20,25,31,0.12);">
+      <ul class="bullet-list">
+        <li><span class="dot dot-bus"></span><span><strong>Homes, clinics &amp; shops within 800 m</strong> — a comfortable 10-minute shaded walk.</span></li>
+        <li><span class="dot dot-moto"></span><span><strong>Grand tropical stations</strong> — wide shade roofs, heritage arches, plaza &amp; stalls out front.</span></li>
+        <li><span class="dot dot-bike"></span><span><strong>Step-free platforms</strong> with feeder buses and secure bike parking right at the front door.</span></li>
+      </ul>
+    </div>
+
+    <div class="quote-strip" style="border-left-color: #14191f;">
+      “Below the station there’s a Hong Kong-esque walk path — plus bike lanes and easy access to bus stops.”
+      <small style="color: #14191f; opacity: 0.78;">Under LRT Hang Tuah</small>
+    </div>
+
+    <div class="tradeoff-box tradeoff-dark">
+      <span class="tradeoff-label">Honest Trade-Off</span>
+      <span>Station car parks shrink — some commuters take a feeder bus or bike instead of parking beside the platform.</span>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="4"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 05: GOAL 3 — CAR PARKS INTO PLACES FOR PEOPLE                   -->
+<!-- ===================================================================== -->
+<section class="slide t-sky" data-slide="05" data-name="05-goal-3-car-parks">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Jalan Kita · Goal 3 of 3</span>
+    </div>
+    <div class="section-pill">Reclaim The Tarmac</div>
+  </div>
+
+  <div class="body" style="gap: 20px;">
+    <div class="shield-row">
+      <svg class="shield" viewBox="0 0 48 52"><path d="M24 2 45 13v26L24 50 3 39V13z" fill="#ffc20e" stroke="#14191f" stroke-width="3" stroke-linejoin="round"/><text x="24" y="36" text-anchor="middle" font-size="28" font-weight="900" fill="#14191f" font-family="Overpass, sans-serif">3</text></svg>
+      <h2 class="h-lg">Car parks into<br />places for people</h2>
+    </div>
+
+    <p class="lead">
+      Section 13 has a hypermarket with a car park the size of a neighbourhood. <strong>Leave the shop open. Change the front yard.</strong>
+    </p>
+
+    <div class="ba-pair" style="flex: 1;">
+      <div class="ba-card">
+        <img src="/public/img/carpark-2026.webp" alt="2026 empty tarmac hypermarket car park" />
+        <span class="year-pill">2026</span>
+      </div>
+      <div class="ba-card">
+        <img src="/public/img/carpark-2036.webp" alt="2036 cafés, garden, futsal, pasar malam, outdoor cinema" />
+        <span class="year-pill y36">2036</span>
+      </div>
+    </div>
+
+    <div class="card-white" style="padding: 24px 28px;">
+      <ul class="bullet-list">
+        <li><span class="dot dot-bus"></span><span><strong>Tax breaks for landowners</strong> who stack surface cars into one compact building (with shops &amp; bus stop on the ground floor).</span></li>
+        <li><span class="dot dot-moto"></span><span><strong>A curved row of cafés around a garden &amp; fountain</strong> — Bukit Tunku energy, given to people instead of bumpers.</span></li>
+        <li><span class="dot dot-bike"></span><span><strong>Futsal, playground, pasar malam &amp; outdoor cinema</strong> where hot tarmac used to sit.</span></li>
+      </ul>
+    </div>
+
+    <div class="quote-strip" style="border-left-color: #14191f;">
+      “Most of it sits empty, and nobody goes there unless they’re shopping. Same hypermarket — now you’d want to stay.”
+      <small style="color: #14191f; opacity: 0.78;">Section 13, Shah Alam</small>
+    </div>
+
+    <div class="tradeoff-box tradeoff-dark">
+      <span class="tradeoff-label">Honest Trade-Off</span>
+      <span>You park in a shaded building a 2-minute walk away, instead of right outside the shutter.</span>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="5"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 06: USE THE SHADE WE ALREADY BUILT (UNDER LRT & HIGHWAY)        -->
+<!-- ===================================================================== -->
+<section class="slide t-asphalt" data-slide="06" data-name="06-use-existing-shade">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Jalan Kita · Wasted Shade</span>
+    </div>
+    <div class="section-pill">Zero New Land Needed</div>
+  </div>
+
+  <div class="body" style="gap: 20px;">
+    <div>
+      <h2 class="h-xl" style="color: #fff;">Use the shade we <span style="color: var(--lane-moto);">already built</span></h2>
+      <p class="lead" style="margin-top: 8px; color: #cfd8e3;">
+        Elevated LRT beams &amp; highways already block the sun and rain. Right now we waste what’s underneath on bare concrete and gravel parking.
+      </p>
+    </div>
+
+    <!-- Top Block: Under the LRT -->
+    <div class="card-white" style="padding: 20px; display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px; align-items: stretch; flex: 1;">
+      <div class="ba-card" style="border: none;">
+        <img src="/public/img/beams-2036.webp" alt="Covered walkway and bike lane hung under LRT beam" />
+        <span class="year-pill y36">UNDER THE LRT</span>
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+        <h3 style="font-size: 33px; color: var(--lane-bus);">Hang a walkway &amp; bike lane</h3>
+        <p style="font-size: 21px; line-height: 1.38;">
+          Link stations, malls &amp; offices out of the sun, rain, and red lights — with spiral bike ramps and wheelchair lifts.
+        </p>
+        <div style="background: var(--sunk); padding: 14px 16px; border-radius: 12px; font-size: 19px; font-weight: 700; line-height: 1.35;">
+          Proof: Xiamen built a 7.6 km sky bikeway under its elevated bus line; KL already has the 1.17 km KLCC–Bukit Bintang walk.
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Block: Under the Highway -->
+    <div class="card-white" style="padding: 20px; display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px; align-items: stretch; flex: 1;">
+      <div class="ba-card" style="border: none;">
+        <img src="/public/img/under-2036.webp" alt="Futsal courts, playground and river path under elevated highway" />
+        <span class="year-pill y36">UNDER THE HIGHWAY</span>
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center; gap: 12px;">
+        <h3 style="font-size: 33px; color: var(--lane-bike);">Parks &amp; river paths under DASH</h3>
+        <p style="font-size: 21px; line-height: 1.38;">
+          Keep the highway standing with a bus lane on top. Below: futsal courts, seats, bike trail, and stepped Klang River banks for flood room.
+        </p>
+        <div style="background: var(--sunk); padding: 14px 16px; border-radius: 12px; font-size: 19px; font-weight: 700; line-height: 1.35;">
+          Proof: Toronto turned dead parking under its Gardiner Expressway into a thriving public trail — The Bentway.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="6"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 07: RECLAIM PPR FLATS & SHOP LOTS FROM DOUBLE-PARKING           -->
+<!-- ===================================================================== -->
+<section class="slide t-white" data-slide="07" data-name="07-flats-and-shoplots">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Jalan Kita · Everyday Land</span>
+    </div>
+    <div class="section-pill">PPRs &amp; Shop Lots</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-lg">Stack the cars. Give the ground back.</h2>
+      <p class="copy" style="margin-top: 6px; color: var(--muted);">
+        Same homes, same shops, same cars — just moved off the ground where kids play and people eat.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1;">
+      <!-- PPR & Condos Column -->
+      <div style="display: flex; flex-direction: column; gap: 14px; background: var(--sunk); border-radius: 18px; padding: 20px;">
+        <div class="ba-card" style="height: 345px;">
+          <img src="/public/img/flats-2036.webp" alt="PPR flats with stacked parking and rooftop garden plus playground" />
+          <span class="year-pill y36">PPRs &amp; CONDOS</span>
+        </div>
+        <h3 style="font-size: 32px;">One building + roof garden</h3>
+        <p style="font-size: 21px; line-height: 1.38;">
+          DBKL built stacked car parks (~RM30M each), yet cars still double-park outside. <strong>Why?</strong> Paying RM60/mo for a bay feels like half your RM124 PPR rent.
+        </p>
+        <div style="background: #14191f; color: #fff; padding: 18px 20px; border-radius: 14px; font-size: 20px; line-height: 1.38; margin-top: auto;">
+          <strong style="color: var(--lane-moto);">Fix the rule first:</strong> Include 1 bay in rent (plate-linked barrier, no forms), then close the ground with trees, bollards, courts &amp; emergency lanes.
+        </div>
+      </div>
+
+      <!-- Shop Lots Column -->
+      <div style="display: flex; flex-direction: column; gap: 14px; background: var(--sunk); border-radius: 18px; padding: 20px;">
+        <div class="ba-card" style="height: 345px;">
+          <img src="/public/img/shops-2036.webp" alt="Malaysian shop lots turned into walkable plaza with edge parking" />
+          <span class="year-pill y36">SHOP LOTS</span>
+        </div>
+        <h3 style="font-size: 32px;">People, not just bumpers</h3>
+        <p style="font-size: 21px; line-height: 1.38;">
+          Current rules force <strong>2 bays per 1,000 sq ft</strong> — making parking nearly <strong>70% as big</strong> as the shop inside. From above, it’s just roofs and tar.
+        </p>
+        <div style="background: var(--lane-bus); color: #fff; padding: 18px 20px; border-radius: 14px; font-size: 20px; line-height: 1.38; margin-top: auto;">
+          <strong style="color: var(--lane-moto);">Keep every shop:</strong> Stack cars at the edge with solar roofs. Trial weekend car-free streets first — a Spain card study showed walkable streets lift café sales.
+        </div>
+      </div>
+    </div>
+
+    <div class="src-line">Sources: The Star (May 2026), KPKT, Eco-Business (Singapore HDB roof gardens since 2009), EdgeProp, Yoshimura et al. (Cities, 2022)</div>
+  </div>
+  <div class="rail-footer" data-step="7"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 08: COURTYARD FLATS                                             -->
+<!-- ===================================================================== -->
+<section class="slide t-sky" data-slide="08" data-name="08-courtyard-flats">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Courtyard Flats</span>
+    </div>
+    <div class="section-pill">Future Housing</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl">Every kitchen should<br />look onto a garden</h2>
+      <p class="lead" style="margin-top: 8px;">
+        Nobody’s home gets knocked down — this is for the new PPRs and affordable flats we haven’t built yet near transit stations.
+      </p>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 4px solid #14191f;">
+      <img src="/public/img/courtyard.webp" alt="Five low blocks wrapped around a shared garden with shops and bus stop in front" />
+      <span class="year-pill y36">MALAYSIAN COURTYARD BLOCK</span>
+    </div>
+
+    <div class="stat-grid-3">
+      <div class="card-white" style="padding: 20px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 24px; color: var(--lane-bus);">EYES ON PLAY</div>
+        <p style="margin-top: 6px; font-size: 20px; line-height: 1.35;">
+          A Taylor’s Univ. study at a KL PPR found kids stay more active in shared spaces where adults can see them.
+        </p>
+      </div>
+      <div class="card-white" style="padding: 20px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 24px; color: var(--lane-bike);">BUILT FOR HEAT</div>
+        <p style="margin-top: 6px; font-size: 20px; line-height: 1.35;">
+          Partly enclosed, shaded courtyards aid airflow. Kaki lima shops, raised crossing &amp; bus stop sit right out front.
+        </p>
+      </div>
+      <div class="card-white" style="padding: 20px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 24px; color: #14191f;">5 STOREYS + LIFTS</div>
+        <p style="margin-top: 6px; font-size: 20px; line-height: 1.35;">
+          Sarawak by-laws allow single-staircase blocks up to 12 m (~5 floors). Stacked parking beside keeps cars off the grass.
+        </p>
+      </div>
+    </div>
+
+    <div class="tradeoff-box tradeoff-dark">
+      <span class="tradeoff-label">Honest Catch</span>
+      <span>5 storeys hold fewer homes than an 18-storey tower, and lifts at every entry cost more — build beside towers, not instead of them.</span>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="8"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 09: THREE STREET HABITS THAT WORK ANYWHERE                      -->
+<!-- ===================================================================== -->
+<section class="slide t-asphalt-mid" data-slide="09" data-name="09-three-habits">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Everyday Design</span>
+    </div>
+    <div class="section-pill">Cheap Fixes First</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <h2 class="h-xl" style="color: #fff;">Three street habits that <span style="color: var(--lane-moto);">work anywhere</span></h2>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; flex: 1;">
+      <div style="background: var(--lane-bus); color: #fff; border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 340px 1fr; flex: 1;">
+        <img src="/public/img/still-teach.webp" alt="Cars stopped at raised zebra crossing" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+          <h3 style="font-size: 32px;">1. Teach it until it’s normal</h3>
+          <p style="font-size: 21px; line-height: 1.35;">Let people pass, then move. Built into every driving lesson, road test, and licence renewal.</p>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 23px; color: var(--lane-moto);">
+            74% of Malaysian drivers don’t give way at zebra crossings (MIROS).
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--lane-walk); color: #14191f; border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 340px 1fr; flex: 1;">
+        <img src="/public/img/still-sidewalk.webp" alt="Continuous level sidewalk across office driveway" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+          <h3 style="font-size: 32px;">2. Make cars climb the sidewalk</h3>
+          <p style="font-size: 21px; line-height: 1.35;">Keep the pavement flat across driveways &amp; office gates. Cars ramp up and over — so drivers feel like guests crossing your path.</p>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 23px; color: var(--brand);">
+            Drivers yielded 91.7% of the time on continuous sidewalks (UK study).
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--lane-bike); color: #fff; border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 340px 1fr; flex: 1;">
+        <img src="/public/img/still-slow.webp" alt="30 km/h street with planters bending lane" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 8px;">
+          <h3 style="font-size: 32px;">3. Build 30 km/h into the road</h3>
+          <p style="font-size: 21px; line-height: 1.35;">A speed sign on a wide straight road is a suggestion. Bend the lane with planters, narrow it with trees, and raise crossings.</p>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 23px; color: var(--lane-moto);">
+            Already trialled outside Malaysian schools at RM200k–RM300k each.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="9"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 10: OKU SAFETY — FRONT DOOR TO TRAIN SEAT                       -->
+<!-- ===================================================================== -->
+<section class="slide t-white" data-slide="10" data-name="10-oku-safety">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>OKU Safety</span>
+    </div>
+    <div class="section-pill">Zero-Step Chain</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-lg">Front door to train seat,<br /><span style="color: var(--brand);">without a single step</span></h2>
+      <p class="copy" style="margin-top: 8px; color: var(--muted);">
+        A lift at the station means nothing if the pavement outside your house has a hole in it. OKU, parents with strollers, nenek after knee surgery — it only works if <strong>every link</strong> works.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; flex: 1;">
+      <div class="ba-card">
+        <img src="/public/img/link-crossing.webp" alt="Wheelchair user and stroller on raised crossing to station" />
+        <span class="year-pill y36">RAISED CROSSING → ONE FRONT DOOR</span>
+      </div>
+      <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 12px;">
+        <div class="ba-card">
+          <img src="/public/img/link-bus.webp" alt="Covered bus bays with live screens" />
+          <span class="year-pill y-tag" style="font-size: 16px; padding: 4px 10px;">LEVEL BUS BAYS</span>
+        </div>
+        <div class="ba-card">
+          <img src="/public/img/link-platform.webp" alt="Level boarding onto train platform" />
+          <span class="year-pill y-tag" style="font-size: 16px; padding: 4px 10px;">ROLL-ON BOARDING</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Step Chain -->
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; text-align: center;">
+      <div style="background: var(--sunk); padding: 14px 8px; border-radius: 12px; font-weight: 800; font-size: 18px;"><span style="color: var(--brand); display: block; font-family: var(--font-display); font-size: 26px;">1</span>Flat sidewalk</div>
+      <div style="background: var(--sunk); padding: 14px 8px; border-radius: 12px; font-weight: 800; font-size: 18px;"><span style="color: var(--brand); display: block; font-family: var(--font-display); font-size: 26px;">2</span>Raised zebra</div>
+      <div style="background: var(--sunk); padding: 14px 8px; border-radius: 12px; font-weight: 800; font-size: 18px;"><span style="color: var(--brand); display: block; font-family: var(--font-display); font-size: 26px;">3</span>One ramp entry</div>
+      <div style="background: var(--sunk); padding: 14px 8px; border-radius: 12px; font-weight: 800; font-size: 18px;"><span style="color: var(--brand); display: block; font-family: var(--font-display); font-size: 26px;">4</span>Level bus bay</div>
+      <div style="background: var(--sunk); padding: 14px 8px; border-radius: 12px; font-weight: 800; font-size: 18px;"><span style="color: var(--brand); display: block; font-family: var(--font-display); font-size: 26px;">5</span>Level train floor</div>
+    </div>
+
+    <!-- Copy Singapore -->
+    <div class="card-dark" style="padding: 24px 28px;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 25px; color: var(--lane-moto); margin-bottom: 12px;">
+        3 THINGS TO COPY FROM SINGAPORE (SAME HEAT, SAME RAIN)
+      </div>
+      <div class="stat-grid-3" style="font-size: 20px; line-height: 1.35;">
+        <div><strong>400 m shaded roofs</strong><br /><span style="opacity: 0.85;">200 km of sheltered walks added around every MRT.</span></div>
+        <div><strong>Green Man+ tap card</strong><br /><span style="opacity: 0.85;">1,008 crossings give seniors &amp; OKU extra time.</span></div>
+        <div><strong>Lifts on old bridges</strong><br /><span style="opacity: 0.85;">77 footbridges retrofitted. Zero new jejantas without lifts.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="10"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 11: BRING BACK THE KL-KLANG BRT                                 -->
+<!-- ===================================================================== -->
+<section class="slide t-blue" data-slide="11" data-name="11-bring-back-brt">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Buses &amp; Trains</span>
+    </div>
+    <div class="section-pill">Federal Highway</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl" style="color: #fff;">Bring back the <span style="color: var(--lane-moto);">KL–Klang BRT</span></h2>
+      <p class="lead" style="margin-top: 8px; color: #e8f1ff;">
+        60% of Klang Valley homes sit 1–3 km from rail. Federal Highway tolls ended in 2018 — the road is ours. Give buses their own lane all the way to Klang.
+      </p>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 4px solid #fff;">
+      <img src="/public/img/brt.webp" alt="BRT median bus station with covered flyover on highway" />
+      <span class="year-pill y36">PASAR SENI → KLANG</span>
+    </div>
+
+    <!-- 4 Route Stats -->
+    <div class="stat-grid-4" style="text-align: center;">
+      <div style="background: rgba(20,25,31,0.35); border-radius: 12px; padding: 14px 10px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 36px; color: var(--lane-moto); line-height: 1;">34 km</div>
+        <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Pasar Seni–Klang</div>
+      </div>
+      <div style="background: rgba(20,25,31,0.35); border-radius: 12px; padding: 14px 10px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 36px; color: var(--lane-moto); line-height: 1;">25</div>
+        <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Rail-linked stops</div>
+      </div>
+      <div style="background: rgba(20,25,31,0.35); border-radius: 12px; padding: 14px 10px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 36px; color: var(--lane-moto); line-height: 1;">40 min</div>
+        <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Down from 70</div>
+      </div>
+      <div style="background: rgba(20,25,31,0.35); border-radius: 12px; padding: 14px 10px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 36px; color: var(--lane-moto); line-height: 1;">400k</div>
+        <div style="font-size: 17px; font-weight: 700; margin-top: 4px;">Trips/day forecast</div>
+      </div>
+    </div>
+
+    <!-- Cost Comparison Bar -->
+    <div class="card-white" style="padding: 20px 24px;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 25px; margin-bottom: 12px;">
+        Same trip west — about <span style="color: var(--lane-bus);">1/7th the cost per km</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin-bottom: 4px;">
+            <span>KL–Klang BRT (2017 RM2B est. for 34 km)</span>
+            <span style="color: var(--lane-bus); font-family: var(--font-display); font-weight: 900;">~RM59M / km</span>
+          </div>
+          <div class="bar-track" style="height: 24px;"><div class="bar-fill" style="width: 13.4%; background: var(--lane-bus);"></div></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; margin-bottom: 4px;">
+            <span>Shah Alam Line / LRT3 (RM16.63B for 37.8 km)</span>
+            <span style="color: var(--signal); font-family: var(--font-display); font-weight: 900;">~RM440M / km</span>
+          </div>
+          <div class="bar-track" style="height: 24px;"><div class="bar-fill" style="width: 100%; background: var(--signal);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Dual Callouts -->
+    <div class="stat-grid-2">
+      <div class="card-yellow" style="padding: 18px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1;">RM50 / mo</div>
+        <p style="margin-top: 6px; font-size: 19px; font-weight: 700; line-height: 1.32;">
+          My50 unlimited pass for trains, buses &amp; Sunway BRT. Include KL–Klang BRT too!
+        </p>
+      </div>
+      <div class="card-dark" style="padding: 18px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 23px; color: var(--lane-moto);">GUARD THE LANE</div>
+        <p style="margin-top: 6px; font-size: 19px; line-height: 1.32;">
+          2025 camera test caught <strong>1,300+</strong> encroachers — yet DBKL fined only <strong>23</strong> all year. Put auto-fine cameras on buses.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="11"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 12: "TRAINS LOSE MONEY." SO DO ROADS.                           -->
+<!-- ===================================================================== -->
+<section class="slide t-asphalt" data-slide="12" data-name="12-trains-vs-roads-bill">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>The Real Bill</span>
+    </div>
+    <div class="section-pill">Receipts</div>
+  </div>
+
+  <div class="body" style="gap: 16px;">
+    <div>
+      <h2 class="h-xl" style="color: #fff;">“Trains lose money.”<br /><span style="color: var(--lane-moto);">So do roads.</span></h2>
+      <p class="copy" style="margin-top: 6px; color: #cfd8e3;">
+        We pay billions every year for both — yet only public transport gets called a “loss”. Neither was built to make a profit.
+      </p>
+    </div>
+
+    <!-- Two Torn Receipts -->
+    <div class="stat-grid-2" style="align-items: start;">
+      <div class="receipt">
+        <div class="receipt-title">Looking after roads</div>
+        <div class="receipt-sub">Whole country · Budget 2027</div>
+        <div class="receipt-rows">
+          <div class="receipt-row"><span>Federal roads</span><b>RM2.5B</b></div>
+          <div class="receipt-row"><span>State roads</span><b>RM5.7B</b></div>
+          <div class="receipt-row"><span>Tickets sold by your street</span><b>RM0</b></div>
+        </div>
+        <div class="receipt-total">
+          <span>We pay</span>
+          <span style="color: var(--signal);">RM8.2B</span>
+        </div>
+      </div>
+
+      <div class="receipt">
+        <div class="receipt-title">Running KL’s trains</div>
+        <div class="receipt-sub">Rapid Rail · 2025 results</div>
+        <div class="receipt-rows">
+          <div class="receipt-row"><span>Running costs</span><b>RM1.32B</b></div>
+          <div class="receipt-row"><span>Fares collected</span><b>− RM695M</b></div>
+          <div class="receipt-row"><span>Other income</span><b>− RM27M</b></div>
+        </div>
+        <div class="receipt-total">
+          <span>We pay</span>
+          <span style="color: var(--lane-bus);">RM603M</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra Road Costs Strip -->
+    <div class="stat-grid-2" style="gap: 14px;">
+      <div class="card-yellow" style="padding: 16px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 1;">RM592M / yr</div>
+        <p style="margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.3;">Spent just freezing tolls on 10 highways — nearly KL rail’s entire gap.</p>
+      </div>
+      <div class="card-yellow" style="padding: 16px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 1;">RM5–6B needed</div>
+        <p style="margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.3;">Works Ministry says federal roads actually need double their current budget.</p>
+      </div>
+    </div>
+
+    <!-- 1 MRT Train = 800 Cars Graphic (authentic from /why-trains) -->
+    <div class="card-blue" style="padding: 20px 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <h3 style="font-size: 30px;">1 full MRT train = ~800 cars</h3>
+        <span style="font-family: var(--font-display); font-weight: 900; color: var(--lane-moto); font-size: 24px;">5+ KM TRAFFIC JAM</span>
+      </div>
+
+      <!-- Train SVG -->
+      <svg viewBox="0 0 800 50" style="width: 100%; height: 42px; display: block; margin-top: 8px;">
+        <g transform="translate(2,0)"><rect y="4" width="194" height="36" rx="10" fill="#f4f5f5"/><rect y="27" width="194" height="6" fill="#ffc02e"/><rect x="14" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="62" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="110" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="154" y="10" width="28" height="13" rx="2" fill="#14191f"/></g>
+        <g transform="translate(202,0)"><rect y="4" width="194" height="36" rx="4" fill="#f4f5f5"/><rect y="27" width="194" height="6" fill="#ffc02e"/><rect x="14" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="62" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="110" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="154" y="10" width="28" height="13" rx="2" fill="#14191f"/></g>
+        <g transform="translate(402,0)"><rect y="4" width="194" height="36" rx="4" fill="#f4f5f5"/><rect y="27" width="194" height="6" fill="#ffc02e"/><rect x="14" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="62" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="110" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="154" y="10" width="28" height="13" rx="2" fill="#14191f"/></g>
+        <g transform="translate(602,0)"><rect y="4" width="194" height="36" rx="10" fill="#f4f5f5"/><rect y="27" width="194" height="6" fill="#ffc02e"/><rect x="14" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="62" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="110" y="10" width="28" height="13" rx="2" fill="#14191f"/><rect x="154" y="10" width="28" height="13" rx="2" fill="#14191f"/></g>
+      </svg>
+
+      <!-- 400-car visual mosaic block representing the 800-car queue -->
+      <svg viewBox="0 0 800 130" style="width: 100%; height: 132px; display: block; margin-top: 8px; border-radius: 8px; background: rgba(20,25,31,0.28); padding: 6px;">
+        <defs>
+          <pattern id="carGrid" width="20" height="16" patternUnits="userSpaceOnUse">
+            <rect x="2" y="3" width="16" height="8" rx="2.5" fill="#ffc02e" />
+            <rect x="6.5" y="4" width="6.5" height="6" rx="1" fill="#14191f" />
+          </pattern>
+        </defs>
+        <rect width="800" height="128" fill="url(#carGrid)" />
+      </svg>
+
+      <p style="margin-top: 8px; font-size: 19px; color: #e9f2ff; font-weight: 600;">
+        <strong>1,200 people</strong> on one train vs 800 cars bumper-to-bumper (a 2019 survey found <strong>87% of Klang Valley cars</strong> carry only the driver).
+      </p>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="12"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 13: ONE MORE LANE NEVER WORKS (+ NPE 2)                         -->
+<!-- ===================================================================== -->
+<section class="slide t-night" data-slide="13" data-name="13-one-more-lane">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Induced Demand</span>
+    </div>
+    <div class="section-pill">One More Lane</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl" style="color: #fff;">Just one more lane, bro.<br /><span style="color: var(--lane-moto);">It fills up every time.</span></h2>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 3px solid rgba(255,255,255,0.24);">
+      <img src="/public/img/one-more-lane.webp" alt="Wide jammed highway next to smooth elevated LRT train" />
+      <span class="year-pill y36">HOUSTON KATY FREEWAY: 23 LANES · US$2.8B</span>
+      <div style="position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(16, 38, 63, 0.94); padding: 14px 20px; border-radius: 12px; font-size: 21px; font-weight: 700;">
+        After widening to 23 lanes, evening trips jumped from <span style="color: var(--lane-moto);">47 min → 70 min</span> in 3 years. A UKM researcher warns the Klang Valley faces permanent gridlock if we keep building roads.
+      </div>
+    </div>
+
+    <!-- NPE 2 Malaysia Callout -->
+    <div class="card-yellow" style="padding: 22px 26px;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 28px;">
+        AND WE’RE BUILDING THE NEXT ONE RIGHT NOW: NPE 2
+      </div>
+      <p style="margin-top: 8px; font-size: 21px; line-height: 1.38; font-weight: 600;">
+        <strong>RM1.7 billion</strong> elevated highway from Pantai Dalam to Jalan Istana — a <strong>27-month diversion</strong> (until Mar 2029) in an area that already has KTM &amp; LRT. Even the builder expects 40,000 cars/day + 2–3% growth every year.
+      </p>
+    </div>
+
+    <!-- Train Meme Strip -->
+    <div class="card-white" style="padding: 18px 22px; display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: center;">
+      <img src="/public/img/train-meme.webp" alt="Self-driving cars road meme - that's just trains" style="width: 100%; border-radius: 10px; display: block;" />
+      <div>
+        <p style="font-size: 20px; color: var(--muted); font-weight: 600;">“If only there was a road for self-driving cars that moves thousands with zero traffic jams…”</p>
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 34px; margin-top: 8px; color: #14191f;">
+          my brother that’s just trains 😭
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="13"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 14: WHY DO WE STILL STOP TO PAY TOLLS? (MLFF)                   -->
+<!-- ===================================================================== -->
+<section class="slide t-sky" data-slide="14" data-name="14-tolls-mlff">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Multi-Lane Free Flow</span>
+    </div>
+    <div class="section-pill">Toll Booths → Cameras</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl">Why do we still<br />stop to pay tolls?</h2>
+      <p class="lead" style="margin-top: 8px;">
+        Toll plazas turn roads into giant fields of tarmac just to queue on. Swap booths for overhead cameras — plant trees &amp; bus stops where the queue was.
+      </p>
+    </div>
+
+    <div class="img-frame" style="flex: 1; border: 4px solid #14191f;">
+      <img src="/public/img/tolls.webp" alt="Highway with camera gantry instead of toll booths, lined with trees and bike path" />
+      <span class="year-pill y36">OVERHEAD GANTRY · ZERO BARRIER QUEUE</span>
+    </div>
+
+    <div class="stat-grid-3">
+      <div class="card-dark" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 42px; color: var(--lane-moto); line-height: 1;">&lt;6 wks</div>
+        <p style="margin-top: 8px; font-size: 19px; line-height: 1.35;">To demolish Batu Tiga &amp; Sg Rasau toll booths (2018). Building is fast — <strong>deciding took 20 years</strong>.</p>
+      </div>
+      <div class="card-blue" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 42px; color: var(--lane-moto); line-height: 1;">−76%</div>
+        <p style="margin-top: 8px; font-size: 19px; line-height: 1.35;">Drop in toll-plaza crashes in Florida after going barrier-free. Taiwan cut trips 5–30 min.</p>
+      </div>
+      <div class="card-white" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 32px; color: var(--lane-bike); line-height: 1.05;">ALREADY WORKS</div>
+        <p style="margin-top: 8px; font-size: 19px; line-height: 1.35;">PLUS ANPR plate cameras went live Aug 2026 — yet the barrier is still down!</p>
+      </div>
+    </div>
+
+    <div class="card-white" style="padding: 20px 26px;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 23px; color: var(--lane-bus); margin-bottom: 6px;">HOW TO UNBLOCK IT FAIRLY</div>
+      <p style="font-size: 20px; line-height: 1.38;">
+        <strong>1.</strong> Block road-tax renewal until tolls are paid. <strong>2.</strong> Delete plate photos once paid (strict privacy limit). <strong>3.</strong> Retrain booth staff years ahead for patrol, ops &amp; land care.
+      </p>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="14"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 15: BIG IDEAS — HIGHWAY RULE, ECRL, LOCAL TRAINS & RECYCLING    -->
+<!-- ===================================================================== -->
+<section class="slide t-white" data-slide="15" data-name="15-big-ideas-grid">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Map of Ideas</span>
+    </div>
+    <div class="section-pill">4 More Game-Changers</div>
+  </div>
+
+  <div class="body" style="gap: 16px;">
+    <h2 class="h-lg">Four more ideas connecting the whole country</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; flex: 1;">
+      <!-- 1. Highway Rule -->
+      <div style="background: var(--lane-moto); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 225px; overflow: hidden; background: var(--lane-moto); display: flex; align-items: center; justify-content: center; padding: 8px;">
+          <img src="/public/img/highway-rule.webp" alt="Highway with bus lane and train down the middle" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <div style="padding: 18px 20px; background: #14191f; color: #fff; flex: 1;">
+          <h3 style="font-size: 26px; color: var(--lane-moto);">No highway without transit</h3>
+          <p style="margin-top: 6px; font-size: 19px; line-height: 1.36;">
+            Want approval for a new highway or concession? Include a protected bus lane or median rail (like Perth’s Mandurah Line) on day one.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Intercity Rail / ECRL -->
+      <div style="background: var(--signal); color: #fff; border-radius: 18px; padding: 26px 26px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.92;">INTERCITY RAIL DEMAND</div>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 86px; line-height: 0.94; color: var(--lane-moto); margin-top: 10px;">40,000</div>
+          <h3 style="font-size: 30px; margin-top: 10px;">ECRL tickets sold in 3 hours</h3>
+        </div>
+        <div style="background: rgba(20,25,31,0.28); padding: 14px 16px; border-radius: 12px; font-size: 19px; line-height: 1.36;">
+          <strong>120,000 in week 1</strong> (Dec 2026). Treat balik kampung rail as everyday transport — with timed feeder buses &amp; homes at every stop.
+        </div>
+      </div>
+
+      <!-- 3. Build Trains Locally -->
+      <div style="background: var(--lane-bus); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 225px; overflow: hidden; background: var(--lane-bus); display: flex; align-items: center; justify-content: center; padding: 8px;">
+          <img src="/public/img/trains-here.webp" alt="Malaysian factory assembling trains alongside cars" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <div style="padding: 18px 20px; background: #14191f; color: #fff; flex: 1;">
+          <h3 style="font-size: 26px; color: var(--lane-moto);">Build train parts here</h3>
+          <p style="margin-top: 6px; font-size: 19px; line-height: 1.36;">
+            Prasarana waits <strong>8–12 months</strong> for overseas parts! Link Proton, Perodua, SMH Rail &amp; Hulu Selangor’s rail hub to build stock locally.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Recycle Where You Shop -->
+      <div style="background: var(--lane-bike); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;">
+        <div style="height: 225px; overflow: hidden; background: var(--lane-bike); display: flex; align-items: center; justify-content: center; padding: 8px;">
+          <img src="/public/img/recycling.webp" alt="Kitar Semula wall outside mall entrance" style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+        <div style="padding: 18px 20px; background: #14191f; color: #fff; flex: 1;">
+          <h3 style="font-size: 26px; color: var(--lane-moto);">Recycle where you shop</h3>
+          <p style="margin-top: 6px; font-size: 19px; line-height: 1.36;">
+            Drop-off walls at malls &amp; LRTs paying points or cash (clothes too!). Singapore has 1,000+ machines within 5 min of 90% of HDBs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="15"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 16: CLEAN ENERGY — RUN THE TRAINS ON NUCLEAR                    -->
+<!-- ===================================================================== -->
+<section class="slide t-sky-pale" data-slide="16" data-name="16-clean-energy-nuclear">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Clean Energy</span>
+    </div>
+    <div class="section-pill">Nuclear 101</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl">The scary one is coal.<br /><span style="color: var(--lane-bus);">Nuclear is a giant kettle.</span></h2>
+      <p class="copy" style="margin-top: 8px;">
+        Peninsula Malaysia still runs on <strong>58.6% coal + 33.1% gas</strong>, and electricity is <strong>30–35%</strong> of Rapid KL’s running costs. Trains &amp; factories need clean power at 3 a.m. in the rain.
+      </p>
+    </div>
+
+    <!-- Reactor Cutaway -->
+    <div style="background: #fff; border-radius: 18px; padding: 18px; border: 3px solid #14191f; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+      <img src="/public/img/reactor.webp" alt="Nuclear reactor cutaway powering train" style="width: 100%; height: 390px; object-fit: contain; display: block;" />
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; text-align: center; font-size: 17px; font-weight: 800;">
+        <div style="background: var(--sunk); padding: 10px 6px; border-radius: 10px;"><strong style="color: var(--lane-bus);">1.</strong> Split atom</div>
+        <div style="background: var(--sunk); padding: 10px 6px; border-radius: 10px;"><strong style="color: var(--lane-bus);">2.</strong> Boil water</div>
+        <div style="background: var(--sunk); padding: 10px 6px; border-radius: 10px;"><strong style="color: var(--lane-bus);">3.</strong> Spin turbine</div>
+        <div style="background: var(--sunk); padding: 10px 6px; border-radius: 10px;"><strong style="color: var(--lane-bus);">4.</strong> Make power</div>
+        <div style="background: var(--lane-moto); padding: 10px 6px; border-radius: 10px;"><strong>5.</strong> Run trains</div>
+      </div>
+    </div>
+
+    <!-- OWID Deaths per TWh Chart -->
+    <div class="card-white" style="padding: 24px 26px; border: 3px solid #14191f;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+        <h3 style="font-size: 29px;">Deaths per TWh of electricity</h3>
+        <span style="font-size: 17px; font-weight: 700; color: var(--muted);">Accidents + air pollution · Our World in Data</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: grid; grid-template-columns: 110px 1fr 85px; align-items: center; gap: 14px;">
+          <strong style="font-size: 22px;">Coal</strong>
+          <div class="bar-track" style="height: 32px;"><div class="bar-fill" style="width: 100%; background: #14191f;"></div></div>
+          <span style="font-family: var(--font-display); font-weight: 900; font-size: 26px; text-align: right;">24.62</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 110px 1fr 85px; align-items: center; gap: 14px;">
+          <strong style="font-size: 22px;">Gas</strong>
+          <div class="bar-track" style="height: 32px;"><div class="bar-fill" style="width: 11.5%; background: #4c5763;"></div></div>
+          <span style="font-family: var(--font-display); font-weight: 900; font-size: 26px; text-align: right;">2.82</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 110px 1fr 85px; align-items: center; gap: 14px;">
+          <strong style="font-size: 22px; color: var(--lane-bike);">Nuclear</strong>
+          <div class="bar-track" style="height: 32px;"><div class="bar-fill" style="width: 1.5%; background: var(--lane-bike);"></div></div>
+          <span style="font-family: var(--font-display); font-weight: 900; font-size: 26px; color: var(--lane-bike); text-align: right;">0.03</span>
+        </div>
+      </div>
+      <p style="margin-top: 12px; font-size: 18px; color: var(--muted); font-weight: 600;">
+        Includes Chernobyl &amp; Fukushima. And the white cloud above cooling towers? Just water vapour — same as your kettle.
+      </p>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="16"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 17: NUCLEAR MYTHS VS HONEST WORRIES                             -->
+<!-- ===================================================================== -->
+<section class="slide t-white" data-slide="17" data-name="17-nuclear-fact-check">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Nuclear Fact Check</span>
+    </div>
+    <div class="section-pill">Myths &amp; Honest Worries</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <h2 class="h-lg">“Nuclear? Isn’t that dangerous?”<br /><span style="color: var(--brand);">Let’s be honest about both sides.</span></h2>
+
+    <div style="display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: stretch; flex: 1;">
+      <div style="border-radius: 16px; overflow: hidden; border: 3px solid var(--border); background: #fff; display: flex; align-items: center; padding: 10px;">
+        <img src="/public/img/nuclear-meme.webp" alt="Nuclear boiling water meme" style="width: 100%; height: 100%; object-fit: contain;" />
+      </div>
+
+      <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+        <div style="background: var(--sunk); padding: 20px 22px; border-radius: 14px; border-left: 8px solid var(--signal); flex: 1; display: flex; flex-direction: column; justify-content: center;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--signal);">MYTH: “It can blow up like a bomb.”</div>
+          <p style="font-size: 20px; margin-top: 6px; line-height: 1.38;"><strong>False.</strong> Reactor uranium is 3–5% enriched; a bomb needs ~90%. And waste is solid pellets, not glowing green goo.</p>
+        </div>
+
+        <div style="background: var(--sunk); padding: 20px 22px; border-radius: 14px; border-left: 8px solid var(--lane-bike); flex: 1; display: flex; flex-direction: column; justify-content: center;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--lane-bike);">FACT: Malaysia already has a reactor!</div>
+          <p style="font-size: 20px; margin-top: 6px; line-height: 1.38;">A 1 MW research reactor has run safely in <strong>Bangi, Selangor since 1982</strong> (40+ years). Malaysia’s 4 national studies are underway now.</p>
+        </div>
+
+        <div style="background: var(--sunk); padding: 20px 22px; border-radius: 14px; border-left: 8px solid var(--lane-bus); flex: 1; display: flex; flex-direction: column; justify-content: center;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--lane-bus);">FACT: World already runs on it</div>
+          <p style="font-size: 20px; margin-top: 6px; line-height: 1.38;"><strong>415 reactors</strong> running globally (63 being built). The UAE went from zero to ~25% of its grid with one plant.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Honest Worries Dark Box -->
+    <div class="card-dark" style="padding: 26px 28px;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px; color: var(--lane-moto); margin-bottom: 12px;">
+        IF YOU’RE STILL WORRIED, GOOD. SO AM I.
+      </div>
+      <div class="stat-grid-3" style="font-size: 19px; line-height: 1.38;">
+        <div><strong style="color: #fff;">Waste burial</strong><br /><span style="color: #cfd8e3;">Most countries lack permanent sites (Finland’s Onkalo is first). Must be planned upfront.</span></div>
+        <div><strong style="color: #fff;">Cost &amp; 9-year build</strong><br /><span style="color: #cfd8e3;">Solar is cheaper to build today — keep building solar NOW while nuclear is studied.</span></div>
+        <div><strong style="color: #fff;">Corruption risk</strong><br /><span style="color: #cfd8e3;">Only trust an independent regulator &amp; publish every contract and safety report in full.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="17"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 18: WHO'S ACTUALLY IN CHARGE?                                   -->
+<!-- ===================================================================== -->
+<section class="slide t-asphalt" data-slide="18" data-name="18-whos-in-charge">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Governance</span>
+    </div>
+    <div class="section-pill">Fix The Org Chart</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl" style="color: #fff;">Who’s actually in charge?</h2>
+      <p class="copy" style="margin-top: 6px; color: #cfd8e3;">
+        Try finding the boss of your morning commute. Every piece answers to someone else.
+      </p>
+    </div>
+
+    <!-- Fragmented Org Chart -->
+    <div style="background: #14191f; border-radius: 18px; padding: 14px 28px; border: 2px solid rgba(255,255,255,0.16);">
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 22px;">
+        <span style="color: #cfd8e3;">Trains &amp; Rapid buses</span><strong>MOF Inc. (Finance Ministry)</strong>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 22px;">
+        <span style="color: #cfd8e3;">Licences &amp; rules</span><strong>APAD (Transport Ministry)</strong>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 22px;">
+        <span style="color: #cfd8e3;">Federal roads &amp; tolls</span><strong>Works Ministry</strong>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 22px;">
+        <span style="color: #cfd8e3;">Pavements &amp; city bus lanes</span><strong>Your local town council</strong>
+      </div>
+      <div style="display: grid; grid-template-columns: 1.1fr 1fr; padding: 17px 0; font-family: var(--font-display); font-weight: 900; font-size: 29px; color: var(--lane-moto);">
+        <span>Door-to-train trip</span><span>NOBODY.</span>
+      </div>
+    </div>
+
+    <!-- LRT3 + SPAD Context -->
+    <div class="stat-grid-2">
+      <div style="background: rgba(255,255,255,0.08); border-radius: 16px; padding: 20px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--lane-moto);">THE LRT3 ROLLERCOASTER</div>
+        <p style="margin-top: 8px; font-size: 19px; line-height: 1.38; color: #e2e8f0;">
+          RM9B (2015) → RM31.65B est. → cut to RM16.63B (5 stations shelved) → restored to <strong>RM21.93B</strong> (5 stations ready ~2031). A 10-year line shouldn’t reset every election.
+        </p>
+      </div>
+      <div style="background: rgba(255,255,255,0.08); border-radius: 16px; padding: 20px 22px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--lane-moto);">DON’T JUST COPY SPAD</div>
+        <p style="margin-top: 8px; font-size: 19px; line-height: 1.38; color: #e2e8f0;">
+          SPAD (2010–2018) sat under the Prime Minister’s Dept — never truly independent. We need a new commission built with real guardrails.
+        </p>
+      </div>
+    </div>
+
+    <!-- The Solution -->
+    <div class="road-sign" style="flex: 1; padding: 26px 32px; display: flex; flex-direction: column; justify-content: center;">
+      <div style="font-family: var(--font-display); font-weight: 900; font-size: 29px; color: var(--lane-moto);">
+        MY FIX: ONE INDEPENDENT TRANSPORT COMMISSION
+      </div>
+      <ul class="bullet-list" style="margin-top: 14px; gap: 10px;">
+        <li style="font-size: 21px;"><span class="dot dot-moto"></span><span>One boss over trains, buses &amp; station walkways — no political parking spots (bipartisan MP panel).</span></li>
+        <li style="font-size: 21px;"><span class="dot dot-moto"></span><span>Cancelling or shrinking a signed mega-project requires a public vote in Parliament.</span></li>
+        <li style="font-size: 21px;"><span class="dot dot-moto"></span><span>Pilot it on 1 road first: <strong>KL–Klang Federal Highway</strong> for 1 year, publish results, then scale.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="18"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 19: IS IT WORTH THE MONEY? + DECADE ROADMAP                     -->
+<!-- ===================================================================== -->
+<section class="slide t-yellow" data-slide="19" data-name="19-worth-it-and-roadmap">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>Is It Worth It?</span>
+    </div>
+    <div class="section-pill">2026 → 2036 Roadmap</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-xl">“Who’s going to pay?”<br />We already are.</h2>
+      <p class="lead" style="margin-top: 6px; font-weight: 600;">
+        Doing nothing isn’t free. Here is Malaysia’s current bill for staying car-first:
+      </p>
+    </div>
+
+    <!-- 3 Big Cost Cards -->
+    <div class="stat-grid-3">
+      <div class="card-dark" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 50px; color: var(--lane-moto); line-height: 0.95;">RM30B</div>
+        <div style="font-weight: 800; font-size: 20px; margin-top: 8px;">per year lost to crashes</div>
+        <p style="font-size: 18px; color: #cfd8e3; margin-top: 6px; line-height: 1.35;">6,537 Malaysians killed in 2025 — ~18 deaths every single day.</p>
+      </div>
+      <div class="card-dark" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 50px; color: var(--lane-moto); line-height: 0.95;">RM20B</div>
+        <div style="font-weight: 800; font-size: 20px; margin-top: 8px;">per year lost to KV jams</div>
+        <p style="font-size: 18px; color: #cfd8e3; margin-top: 6px; line-height: 1.35;">250M+ hours of human life stuck in traffic (World Bank est.).</p>
+      </div>
+      <div class="card-dark" style="padding: 22px 20px;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 50px; color: var(--lane-moto); line-height: 0.95;">RM612</div>
+        <div style="font-weight: 800; font-size: 20px; margin-top: 8px;">a month per household</div>
+        <p style="font-size: 18px; color: #cfd8e3; margin-top: 6px; line-height: 1.35;">11% of the average RM5,566 monthly household spend (DOSM).</p>
+      </div>
+    </div>
+
+    <!-- Year by Year 2026-2036 -->
+    <div class="card-white" style="padding: 28px 30px; flex: 1; display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 30px; color: var(--lane-bus);">
+          CHEAP THINGS FIRST · 2026 TO 2036
+        </div>
+        <span style="font-size: 18px; font-weight: 700; color: var(--muted);">One corridor first, publish results</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px 26px; flex: 1;">
+        <div style="border-top: 6px solid var(--lane-bus); padding-top: 14px;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px;">2026–2027 · Paint &amp; kerbs</div>
+          <p style="font-size: 21px; line-height: 1.38; margin-top: 6px;">Night crews add bus lanes, 50 km/h moto lanes &amp; 30 km/h raised crossings. Zero tunnels needed — saves lives first.</p>
+        </div>
+        <div style="border-top: 6px solid var(--lane-bike); padding-top: 14px;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px;">2028–2029 · Dry stops &amp; lifts</div>
+          <p style="font-size: 21px; line-height: 1.38; margin-top: 6px;">Sheltered stops, noise walls, lifts on old jejantas, covered walks to LRT stations &amp; a bus timetable you can trust.</p>
+        </div>
+        <div style="border-top: 6px solid var(--signal); padding-top: 14px;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px;">2030–2032 · Station homes</div>
+          <p style="font-size: 21px; line-height: 1.38; margin-top: 6px;">Station car parks become homes &amp; shops. Klang River paths open. Local train parts &amp; new rail lines start building.</p>
+        </div>
+        <div style="border-top: 6px solid #14191f; padding-top: 14px;">
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 26px;">2033–2036 · Shade &amp; life</div>
+          <p style="font-size: 21px; line-height: 1.38; margin-top: 6px;">Rain trees mature, pasar malam &amp; mamak corners thrive, and clean-powered trains run from one end of the valley to the other.</p>
+        </div>
+      </div>
+
+      <div style="font-size: 17px; color: var(--muted); font-weight: 600; border-top: 2px solid var(--sunk); padding-top: 12px;">
+        Note: Don’t add RM30B + RM20B together (some costs overlap). In London, walkable high streets boosted local shop spend +40% (TfL).
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="19"></div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 20: PEOPLE + EXPLORE IN 3D CTA                                  -->
+<!-- ===================================================================== -->
+<section class="slide t-blue" data-slide="20" data-name="20-people-and-explore-3d">
+  <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
+  <div class="top-bar">
+    <div class="brand-lockup">
+      <img src="/public/img/logo.svg" alt="" />
+      <span>KakiLima</span>
+    </div>
+    <div class="section-pill">Explore &amp; Join In</div>
+  </div>
+
+  <div class="body" style="gap: 18px;">
+    <div>
+      <h2 class="h-lg" style="color: #fff;">I didn’t start this. <span style="color: var(--lane-moto);">They did.</span></h2>
+      <p class="copy" style="margin-top: 6px; color: #e8f1ff;">
+        Follow the Malaysians who were filming, auditing, and fighting for better streets long before I wrote a word:
+      </p>
+    </div>
+
+    <!-- Advocate handles -->
+    <div class="adv-grid">
+      <div class="adv-tag"><span>@kakijalankaki</span><small>Walking</small></div>
+      <div class="adv-tag"><span>@kerjajalan</span><small>Walk Audits</small></div>
+      <div class="adv-tag"><span>@commute.ci</span><small>School Zones</small></div>
+      <div class="adv-tag"><span>@bikecommute.my</span><small>Cycling</small></div>
+      <div class="adv-tag"><span>@urbanist.kuala.lumpur</span><small>City Design</small></div>
+      <div class="adv-tag"><span>@driving4dummies</span><small>Road Culture</small></div>
+    </div>
+    <div style="font-size: 19px; font-weight: 700; color: #dbeafe; text-align: center;">
+      + BEAT (Barrier-free Transport) · OKU Rights Matter · TRANSIT Malaysia · @kakijalankaki.jb
+    </div>
+
+    <!-- 3D Playable Previews -->
+    <div style="background: #20252b; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; flex: 1;">
+      <!-- Split Flap Header -->
+      <div class="flaps" aria-label="EXPLORE IN 3D">
+        <span>E</span><span>X</span><span>P</span><span>L</span><span>O</span><span>R</span><span>E</span><span>&nbsp;</span><span>I</span><span>N</span><span>&nbsp;</span><span>3</span><span>D</span><span>→</span>
+      </div>
+
+      <div class="stat-grid-3" style="gap: 14px; flex: 1;">
+        <div style="background: #14191f; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">
+          <img src="/public/img/drive.webp" alt="Drive my bus 3D game" style="width: 100%; flex: 1; min-height: 150px; object-fit: cover; display: block;" />
+          <div style="padding: 12px 14px;">
+            <div style="font-family: var(--font-display); font-weight: 900; font-size: 21px; color: var(--lane-moto);">Drive my bus</div>
+            <div style="font-size: 16px; color: #cfd8e3; margin-top: 2px;">Feel the 2026 jam vs 2036 bus lane</div>
+          </div>
+        </div>
+        <div style="background: #14191f; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">
+          <img src="/public/img/play.webp" alt="Build your 36m street" style="width: 100%; flex: 1; min-height: 150px; object-fit: cover; display: block;" />
+          <div style="padding: 12px 14px;">
+            <div style="font-family: var(--font-display); font-weight: 900; font-size: 21px; color: var(--lane-moto);">Build a 36m street</div>
+            <div style="font-size: 16px; color: #cfd8e3; margin-top: 2px;">Add lanes, trees &amp; crossings</div>
+          </div>
+        </div>
+        <div style="background: #14191f; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">
+          <img src="/public/img/klang.webp" alt="Fly over Klang Valley 2026 vs 2036" style="width: 100%; flex: 1; min-height: 150px; object-fit: cover; display: block;" />
+          <div style="padding: 12px 14px;">
+            <div style="font-family: var(--font-display); font-weight: 900; font-size: 21px; color: var(--lane-moto);">Fly Klang Valley</div>
+            <div style="font-size: 16px; color: #cfd8e3; margin-top: 2px;">Toggle 2026 → 2036 in 3D</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 4px;">
+        <div>
+          <div style="font-family: var(--font-display); font-weight: 900; font-size: 34px; color: #fff;">kakilima-my.vercel.app</div>
+          <div style="font-size: 19px; color: #cfd8e3;">Personal manifesto by Alif Najmi · All sources linked on site.</div>
+        </div>
+        <div style="background: var(--lane-moto); color: #14191f; padding: 14px 22px; border-radius: 12px; font-family: var(--font-display); font-weight: 900; font-size: 22px; white-space: nowrap;">
+          SAVE &amp; SHARE ★
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rail-footer" data-step="20"></div>
+</section>
+
+<script>
+  // Build the KakiLima transit route progress footer on every slide (01/20 .. 20/20)
+  const TOTAL = 20;
+  document.querySelectorAll('.rail-footer').forEach((el) => {
+    const step = Number(el.dataset.step);
+    const pct = ((step - 1) / (TOTAL - 1)) * 100;
+    const stops = Array.from({ length: TOTAL }, (_, idx) =>
+      `<span class="rail-stop ${idx + 1 <= step ? 'passed' : ''}"></span>`
+    ).join('');
+    const num = String(step).padStart(2, '0');
+    const cta = step === TOTAL ? 'SAVE & SHARE ★' : 'SWIPE →';
+    el.innerHTML = `
+      <span class="rail-count">${num} / ${TOTAL}</span>
+      <div class="rail-track">
+        <div class="rail-stops">${stops}</div>
+        <div class="rail-fill" style="width: ${Math.max(pct, 2)}%">
+          <span class="rail-train"></span>
+        </div>
+      </div>
+      <span class="rail-cta">${cta}</span>
+    `;
+  });
+</script>
+</body>
+</html>
