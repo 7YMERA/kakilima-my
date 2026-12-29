@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `05-three-street-habits` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
 | **Topic** | Three Street Habits |
 | **Closing Visit Page** | `KakiLima — Three Habits` (`https://kakilima-my.vercel.app/#habits`) |
 | **Generator source** | [`tools/instagram/posts/group_2.py`](../../tools/instagram/posts/group_2.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3 tools/instagram/build_series.py --only 05 && python3 tools/instagram/build_docs.py`.
 ```
@@ -39,7 +39,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-three-habits-in-one`
+### Slide 01/08 — `01-three-habits-in-one`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `3 Habits · 1 Glance` · Theme: `t-asphalt-mid`
 - **Static PNG:** [01-three-habits-in-one.png](../../instagram-post-stories/05-three-street-habits/slides/01-three-habits-in-one.png)
@@ -59,7 +59,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Bend the lane with planters, narrow with trees, and raise every crossing.
 > Trialled in MY at RM200k–300k/school.
 
-### Slide 02/07 — `02-habit-1-miros-zebra`
+### Slide 02/08 — `02-habit-1-miros-zebra`
 
 - **Header:** `Habit 1 · Study` · Pill: `MIROS (2018)` · Theme: `t-blue`
 - **Static PNG:** [02-habit-1-miros-zebra.png](../../instagram-post-stories/05-three-street-habits/slides/02-habit-1-miros-zebra.png)
@@ -77,7 +77,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > MOTION PAN · RAISED ZEBRA
 > Paint alone won’t stop a 1.5-tonne car. Raise the crossing to pavement height AND test pedestrian priority on every driving course and licence renewal.
 
-### Slide 03/07 — `03-habit-2-continuous-curb`
+### Slide 03/08 — `03-habit-2-continuous-curb`
 
 - **Header:** `Habit 2 · Study` · Pill: `UWE / Sustrans UK` · Theme: `t-walk`
 - **Static PNG:** [03-habit-2-continuous-curb.png](../../instagram-post-stories/05-three-street-habits/slides/03-habit-2-continuous-curb.png)
@@ -95,7 +95,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > MOTION PAN · LEVEL SIDEWALK CURB
 > Stop dipping the footpath for every driveway. Keep the pavement flat and make turning cars ramp up over it — drivers feel like guests, and wheels never hit a kerb.
 
-### Slide 04/07 — `04-habit-3-30kmh-road`
+### Slide 04/08 — `04-habit-3-30kmh-road`
 
 - **Header:** `Habit 3 · Study` · Pill: `WHO Managing Speed` · Theme: `t-green`
 - **Static PNG:** [04-habit-3-30kmh-road.png](../../instagram-post-stories/05-three-street-habits/slides/04-habit-3-30kmh-road.png)
@@ -115,7 +115,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > RM200K–300K / ZONE
 > Malaysia is expanding slow school zones right now using planters & raised zebras.
 
-### Slide 05/07 — `05-noise-hierarchy`
+### Slide 05/08 — `05-noise-hierarchy`
 
 - **Header:** `Bonus · Acoustic Design` · Pill: `US FHWA & WHO` · Theme: `t-asphalt`
 - **Static PNG:** [05-noise-hierarchy.png](../../instagram-post-stories/05-three-street-habits/slides/05-noise-hierarchy.png)
@@ -139,30 +139,35 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > 6. Trees
 > Shade & comfort — always paired with a solid wall!
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `Three Street Habits` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/05-three-street-habits/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Three Street Habits post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Three Street Habits post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> MIROS (Borneo Post, 2018) Study finding ~74% of Malaysian drivers fail to yield at pedestrian zebra crossings.
-> UWE / Sustrans (UK) University of the West of England field study: 91.7% driver yield rate on continuous sidewalks.
-> WHO (Managing Speed) Global Status Report on Road Safety: pedestrian survival drops sharply above 30 km/h.
-> paultan.org (June 2026) Malaysian school-zone traffic-calming rollout costing RM200,000–RM300,000 per site.
-> US FHWA & WHO Highway noise mitigation guidance (trees alone ~1–2 dB vs solid barriers & quieter pavement).
+> MIROS (Borneo Post, 2018)
+> Study finding ~74% of Malaysian drivers fail to yield at pedestrian zebra crossings.
+> UWE / Sustrans (UK)
+> University of the West of England field study: 91.7% driver yield rate on continuous sidewalks.
+> WHO (Managing Speed)
+> Global Status Report on Road Safety: pedestrian survival drops sharply above 30 km/h.
+> paultan.org (June 2026)
+> Malaysian school-zone traffic-calming rollout costing RM200,000–RM300,000 per site.
+> US FHWA & WHO
+> Highway noise mitigation guidance (trees alone ~1–2 dB vs solid barriers & quieter pavement).
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/05-three-street-habits/slides/visit-more.png)
 - **3D / visual assets:** `public/img/play.webp`, `public/img/still-sidewalk.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Three Habits at kakilima-my.vercel.app/#habits for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Three Habits at kakilima-my.vercel.app/#habits for more' with 3D previews.
 
 **On-slide text:**
 > VISIT KAKILIMA — THREE HABITS FOR MORE
@@ -176,6 +181,20 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Visit KakiLima — Three Habits for more →
 > kakilima-my.vercel.app/#habits
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/05-three-street-habits/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

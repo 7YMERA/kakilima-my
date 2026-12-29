@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `13-ecrl-local-trains-recycling-and-cost` |
-| **Slides** | 8 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
+| **Slides** | 9 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
 | **Topic** | Economy & Big Ideas |
 | **Closing Visit Page** | `Is It Worth It? & Big Ideas` (`https://kakilima-my.vercel.app/worth-it`) |
 | **Generator source** | [`tools/instagram/posts/group_4.py`](../../tools/instagram/posts/group_4.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3 tools/instagram/build_series.py --only 13 && python3 tools/instagram/build_docs.py`.
 ```
@@ -41,7 +41,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/08 — `01-cover-klang-valley-video`
+### Slide 01/09 — `01-cover-klang-valley-video`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `Moving 3D Valley` · Theme: `t-yellow`
 - **Static PNG:** [01-cover-klang-valley-video.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/01-cover-klang-valley-video.png)
@@ -58,7 +58,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Proof Malaysians want trains, building parts here at home, recycling where you shop — and the real bill for staying car-first.
 > 3D FLYOVER · SHAH ALAM → KL
 
-### Slide 02/08 — `02-ecrl-demand-proof`
+### Slide 02/09 — `02-ecrl-demand-proof`
 
 - **Header:** `Intercity Rail Demand` · Pill: `December 2026` · Theme: `t-yellow`
 - **Static PNG:** [02-ecrl-demand-proof.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/02-ecrl-demand-proof.png)
@@ -75,7 +75,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > After 7 days (Malay Mail)120,000
 > Plus 16 extra holiday trips (+6,800 seats, The Vibes). Honest caveat: launch had up to 30% off — real success needs timed buses & homes at every station!
 
-### Slide 03/08 — `03-build-trains-here`
+### Slide 03/09 — `03-build-trains-here`
 
 - **Header:** `Local Rail Industry` · Pill: `Proton · Perodua · SMH` · Theme: `t-blue`
 - **Static PNG:** [03-build-trains-here.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/03-build-trains-here.png)
@@ -96,7 +96,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > SMH Rail built a locomotive for Tanzania; Sept 2026 Selangor launched a Hulu Selangor rail hub near Proton & Perodua (NST). Think Hyundai Rotem!
 > Honest Note A 30-year certified train isn’t a big car — start with local parts, seats & doors led by rail engineers.
 
-### Slide 04/08 — `04-recycle-where-you-shop`
+### Slide 04/09 — `04-recycle-where-you-shop`
 
 - **Header:** `Everyday Sustainability` · Pill: `Kitar Semula` · Theme: `t-green`
 - **Static PNG:** [04-recycle-where-you-shop.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/04-recycle-where-you-shop.png)
@@ -118,7 +118,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > 1,000+ IN SG
 > Singapore 10¢ machines sit within 5 min of >90% of HDBs (NEA). Add clothes too!
 
-### Slide 05/08 — `05-bill-for-doing-nothing`
+### Slide 05/09 — `05-bill-for-doing-nothing`
 
 - **Header:** `Is It Worth It?` · Pill: `Cost of Inaction` · Theme: `t-asphalt`
 - **Static PNG:** [05-bill-for-doing-nothing.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/05-bill-for-doing-nothing.png)
@@ -142,7 +142,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Average household transport spend
 > 11% of the RM5,566 average Malaysian household monthly budget (DOSM 2024 survey).
 
-### Slide 06/08 — `06-second-car-math`
+### Slide 06/09 — `06-second-car-math`
 
 - **Header:** `Household Budget` · Pill: `2nd Car vs My50` · Theme: `t-white`
 - **Static PNG:** [06-second-car-math.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/06-second-car-math.png)
@@ -164,31 +164,37 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > RM15,600
 > Honest note: I haven’t costed the whole 10-year plan — start with paint, kerbs & 1 corridor, publish receipts, then scale.
 
-### Slide 07/08 — `references`
+### Slide 07/09 — `references`
 
 - **Header:** `References & Sources` · Pill: `Economy & Big Ideas` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Economy & Big Ideas post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Economy & Big Ideas post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> NST / Malay Mail / Vibes (2026) ECRL 40k tickets in 3 hrs, 72,646 by midnight, 120k in 7 days, +6,800 holiday seats.
-> NST (Sept–Oct 2026) Prasarana 8–12 mo parts wait; 26 trains Mar 2029; Selangor Hulu Selangor rail hub.
-> Asia News Net / Star / NEA SG 37.9% MY recycling; Selangor 100 AI machines; Singapore 1,000+ deposit machines.
-> The Star (Aug 2026) RM30B/yr socio-economic crash losses; 6,537 Malaysian road deaths in 2025.
-> World Bank (FMT Sept 2025) RM20B/yr & 250M+ hours lost to Klang Valley congestion.
-> DOSM (2024) & TfL / APTA 11% of RM5,566 household spend = RM612/mo; TfL +40% local spend; APTA economic return.
+> NST / Malay Mail / Vibes (2026)
+> ECRL 40k tickets in 3 hrs, 72,646 by midnight, 120k in 7 days, +6,800 holiday seats.
+> NST (Sept–Oct 2026)
+> Prasarana 8–12 mo parts wait; 26 trains Mar 2029; Selangor Hulu Selangor rail hub.
+> Asia News Net / Star / NEA SG
+> 37.9% MY recycling; Selangor 100 AI machines; Singapore 1,000+ deposit machines.
+> The Star (Aug 2026)
+> RM30B/yr socio-economic crash losses; 6,537 Malaysian road deaths in 2025.
+> World Bank (FMT Sept 2025)
+> RM20B/yr & 250M+ hours lost to Klang Valley congestion.
+> DOSM (2024) & TfL / APTA
+> 11% of RM5,566 household spend = RM612/mo; TfL +40% local spend; APTA economic return.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 08/08 — `visit-more`
+### Slide 08/09 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/visit-more.png)
 - **3D / visual assets:** `public/img/drive.webp`, `public/img/klang.webp`, `public/img/play.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Is It Worth It? at kakilima-my.vercel.app/worth-it for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Is It Worth It? at kakilima-my.vercel.app/worth-it for more' with 3D previews.
 
 **On-slide text:**
 > VISIT IS IT WORTH IT? FOR MORE
@@ -204,6 +210,20 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Visit Is It Worth It? for more →
 > kakilima-my.vercel.app/worth-it
 > SAVE & SHARE ★
+
+### Slide 09/09 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

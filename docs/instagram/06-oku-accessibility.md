@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `06-oku-accessibility` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
 | **Topic** | OKU Safety |
 | **Closing Visit Page** | `OKU Safety` (`https://kakilima-my.vercel.app/oku-safety`) |
 | **Generator source** | [`tools/instagram/posts/group_2.py`](../../tools/instagram/posts/group_2.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3 tools/instagram/build_series.py --only 06 && python3 tools/instagram/build_docs.py`.
 ```
@@ -39,7 +39,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-cover-crossing-video`
+### Slide 01/08 — `01-cover-crossing-video`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `OKU Accessibility` · Theme: `t-white`
 - **Static PNG:** [01-cover-crossing-video.png](../../instagram-post-stories/06-oku-accessibility/slides/01-cover-crossing-video.png)
@@ -57,7 +57,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > ANIMATED · RAISED CROSSING
 > OKU, parents with strollers, nenek after knee surgery — universal access helps everyone.
 
-### Slide 02/07 — `02-five-link-showcase-video`
+### Slide 02/08 — `02-five-link-showcase-video`
 
 - **Header:** `5 Unbroken Links` · Pill: `Multi-Angle Showcase` · Theme: `t-sky-pale`
 - **Static PNG:** [02-five-link-showcase-video.png](../../instagram-post-stories/06-oku-accessibility/slides/02-five-link-showcase-video.png)
@@ -78,7 +78,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > 4Level bus
 > 5Roll-on rail
 
-### Slide 03/07 — `03-what-every-link-needs`
+### Slide 03/08 — `03-what-every-link-needs`
 
 - **Header:** `Design Checklist` · Pill: `No Detours` · Theme: `t-white`
 - **Static PNG:** [03-what-every-link-needs.png](../../instagram-post-stories/06-oku-accessibility/slides/03-what-every-link-needs.png)
@@ -94,7 +94,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > 4. Level bus bay & 5. Roll-on train
 > Bus and train floors flush with platforms; live times on screen AND spoken aloud; lifts to every platform with working backups.
 
-### Slide 04/07 — `04-copy-singapore`
+### Slide 04/08 — `04-copy-singapore`
 
 - **Header:** `Regional Proof` · Pill: `Same Rain, Same Heat` · Theme: `t-asphalt`
 - **Static PNG:** [04-copy-singapore.png](../../instagram-post-stories/06-oku-accessibility/slides/04-copy-singapore.png)
@@ -115,7 +115,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Lifts retrofitted onto old jejantas
 > 77 done (+30 planned). Zero new footbridges without lifts; retrofit busiest first.
 
-### Slide 05/07 — `05-local-start-and-advocates`
+### Slide 05/08 — `05-local-start-and-advocates`
 
 - **Header:** `Ask The Users` · Pill: `Local Progress` · Theme: `t-white`
 - **Static PNG:** [05-local-start-and-advocates.png](../../instagram-post-stories/06-oku-accessibility/slides/05-local-start-and-advocates.png)
@@ -133,31 +133,37 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > BEATBarrier-free Environment & Accessible Transport (co-founded by Christine Lee)
 > OKU Rights MatterExplaining disability & transit access as a legal duty, not charity
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `OKU Accessibility` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/06-oku-accessibility/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this OKU Accessibility post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this OKU Accessibility post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> Singapore LTA (2025) ~200 km of sheltered walkways added since 2018 (400 m around every MRT station).
-> Singapore MOT (2022) 1,008 Green Man+ card-tap crossings; 77 footbridges fitted with lifts (+30 planned).
-> Media Selangor (Aug 2026) Prasarana OKU passenger accessibility survey of an LRT3 Shah Alam Line station.
-> Media Selangor (Dec 2026) 87 km existing Selangor pedestrian paths + 30 km more planned in Shah Alam & Klang.
-> The Star & Malaysiakini BEAT advocacy for inclusive, barrier-free public transit services.
-> okurightsmatter.com Malaysia disability & public transport rights resource.
+> Singapore LTA (2025)
+> ~200 km of sheltered walkways added since 2018 (400 m around every MRT station).
+> Singapore MOT (2022)
+> 1,008 Green Man+ card-tap crossings; 77 footbridges fitted with lifts (+30 planned).
+> Media Selangor (Aug 2026)
+> Prasarana OKU passenger accessibility survey of an LRT3 Shah Alam Line station.
+> Media Selangor (Dec 2026)
+> 87 km existing Selangor pedestrian paths + 30 km more planned in Shah Alam & Klang.
+> The Star & Malaysiakini
+> BEAT advocacy for inclusive, barrier-free public transit services.
+> okurightsmatter.com
+> Malaysia disability & public transport rights resource.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/06-oku-accessibility/slides/visit-more.png)
 - **3D / visual assets:** `public/img/link-crossing.webp`, `public/img/link-platform.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit OKU Safety at kakilima-my.vercel.app/oku-safety for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit OKU Safety at kakilima-my.vercel.app/oku-safety for more' with 3D previews.
 
 **On-slide text:**
 > VISIT OKU SAFETY FOR MORE
@@ -171,6 +177,20 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Visit OKU Safety for more →
 > kakilima-my.vercel.app/oku-safety
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/06-oku-accessibility/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

@@ -1,6 +1,6 @@
 # Stack the Cars: Giving PPR & Shop Lot Ground Back to People
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/jalan-kita#flats  
 **Agent Review Doc:** [`docs/instagram/08-stack-the-cars-ppr-and-shoplots.md`](../../docs/instagram/08-stack-the-cars-ppr-and-shoplots.md)
 
@@ -56,5 +56,6 @@ Visit Jalan Kita at kakilima-my.vercel.app/jalan-kita#flats for more.
 3. **03-why-ppr-garages-empty.png**: Data slide explaining why DBKL's RM30M PPR car parks sit half-empty: RM60/mo fee vs RM124/mo rent (KPKT), RM45 trial boosting demand, plus 6 fair rules to fix it.
 4. **04-shoplots-moving.png** _(animated MP4 + GIF)_: Side-by-side moving showcase of Malaysian shop lots choked with double-parked cars vs edge solar parking garage and shaded walkable dining rows.
 5. **05-weekend-trial-rollout.png**: Four-step rollout plan for shop owners: build stacked edge parking first, close one street on weekends, count real customers, then make it permanent.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Stack the Cars post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Flats & Shop Lots at kakilima-my.vercel.app/jalan-kita#flats for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Stack the Cars post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Flats & Shop Lots at kakilima-my.vercel.app/jalan-kita#flats for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

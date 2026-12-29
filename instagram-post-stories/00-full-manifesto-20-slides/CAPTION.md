@@ -60,7 +60,9 @@ Cross safely, and don’t count on luck.
 17. **17-nuclear-fact-check.png**: Nuclear boiling-water meme alongside three myth/fact cards (3–5% reactor enrichment can’t explode like a bomb; Malaysia’s 1 MW research reactor in Bangi has run since 1982; 415 reactors operate worldwide) and a dark box addressing honest worries on waste, solar speed, and corruption.
 18. **18-whos-in-charge.png**: Fragmented Malaysian transport org chart showing trains under MOF Inc., licences under APAD, federal roads under Works Ministry, pavements under local councils, and "Door-to-train trip: NOBODY." Summarizes the LRT3 cost rollercoaster and proposes one independent Transport Commission piloted on the Federal Highway.
 19. **19-worth-it-and-roadmap.png**: Yellow data slide highlighting the cost of doing nothing (RM30B/year road crashes with 6,537 deaths in 2025, RM20B/year Klang Valley jams, RM612/month average household transport spend) above the 2026–2036 four-phase roadmap starting with paint and kerbs.
-20. **20-people-and-explore-3d.png**: Closing highway-blue slide crediting Malaysian urbanism advocates (@kakijalankaki, @kerjajalan, @commute.ci, @bikecommute.my, @urbanist.kuala.lumpur, @driving4dummies, BEAT, OKU Rights Matter, TRANSIT Malaysia) above a split-flap board reading "EXPLORE IN 3D" with previews of Drive my bus, Build a 36m street, and Fly Klang Valley at kakilima-my.vercel.app.
+20. **20-references.png**: Reference page with five individually boxed source summaries (yellow topic title on top, details directly beneath) covering every major government budget, study, and news article cited across KakiLima.
+21. **21-people-and-explore-3d.png**: Highway-blue Visit CTA slide crediting Malaysian urbanism advocates (@kakijalankaki, @kerjajalan, @commute.ci, @bikecommute.my, @urbanist.kuala.lumpur, @driving4dummies, BEAT, OKU Rights Matter, TRANSIT Malaysia) above a split-flap board reading "EXPLORE IN 3D" with previews of Drive my bus, Build a 36m street, and Fly Klang Valley, and "Visit KakiLima for more -> kakilima-my.vercel.app".
+22. **22-promo-kakilima.png**: Full-bleed KakiLima yellow promotional end-card in 4:5 Instagram portrait ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline "Streets Malaysia could have. Dreamed up by Alif Najmi.", Malay motto "Lintas dengan selamat dan tak harapkan nasib.", and independent concepts disclaimer.
 
 ---
 
@@ -72,4 +74,4 @@ Edit copy, colors, or images in `tools/instagram/slides.html`, then run:
 python3 tools/instagram/render.py
 ```
 
-This regenerates all 20 PNGs (`1080 × 1350`) in `instagram-post/slides/` and updates `instagram-post/contact-sheet.jpg`, checking automatically for zero overflow and broken images.
+This regenerates all 22 PNGs (`1080 × 1350`), the hero `01-cover.mp4` + `01-cover.gif`, and `contact-sheet.jpg`, checking automatically for zero overflow and broken images.

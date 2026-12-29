@@ -5,7 +5,7 @@
   04: Bring Back the KL–Klang BRT
 """
 
-from helpers import ae, make_reference_slide, make_visit_slide
+from helpers import ae, make_promo_slide, make_reference_slide, make_visit_slide
 
 POSTS_1 = [
     # =========================================================================
@@ -240,6 +240,7 @@ Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more (ful
                 ],
                 flap_text="WHY TRAINS? 3D",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -417,6 +418,7 @@ Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for the full 
                 ],
                 flap_text="ONE MORE LANE?",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -620,6 +622,7 @@ Visit Drive My Bus at kakilima-my.vercel.app/3d/drive to feel the 2026 jam vs th
                 ],
                 flap_text="DRIVE MY BUS →",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -800,6 +803,7 @@ Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt and walk insid
                 ],
                 flap_text="BRING BACK BRT",
             ),
+            make_promo_slide(),
         ],
     },
 ]

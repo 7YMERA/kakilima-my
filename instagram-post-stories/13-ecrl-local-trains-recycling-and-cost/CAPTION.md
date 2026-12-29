@@ -1,6 +1,6 @@
 # 40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs
 
-**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 9 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/worth-it  
 **Agent Review Doc:** [`docs/instagram/13-ecrl-local-trains-recycling-and-cost.md`](../../docs/instagram/13-ecrl-local-trains-recycling-and-cost.md)
 
@@ -57,5 +57,6 @@ Visit Is It Worth It at kakilima-my.vercel.app/worth-it to try the 2nd-car calcu
 4. **04-recycle-where-you-shop.png** _(animated MP4 + GIF)_: Animated slow-pan render of a covered Kitar Semula recycling wall outside a mall entrance citing Malaysia's 37.9% rate, Selangor's 100 AI machines, and Singapore's 1,000+ deposit machines.
 5. **05-bill-for-doing-nothing.png**: Three stark data cards showing Malaysia's cost of doing nothing: RM30B/year lost to road crashes (6,537 deaths in 2025), RM20B/year lost to Klang Valley jams (250M+ hours), and RM612/month household transport spend.
 6. **06-second-car-math.png**: Receipt-style breakdown comparing an example second car costing RM1,350/month (RM16,200/year) against a RM50/month My50 pass (RM600/year), saving RM15,600/year, plus honest note on costing.
-7. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Economy & Big Ideas post.
-8. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Is It Worth It? at kakilima-my.vercel.app/worth-it for more' with 3D previews.
+7. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Economy & Big Ideas post.
+8. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Is It Worth It? at kakilima-my.vercel.app/worth-it for more' with 3D previews.
+9. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

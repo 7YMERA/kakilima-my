@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `04-bring-back-the-kl-klang-brt` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
 | **Topic** | KL–Klang BRT |
 | **Closing Visit Page** | `Bring Back the BRT` (`https://kakilima-my.vercel.app/bring-back-brt`) |
 | **Generator source** | [`tools/instagram/posts/group_1.py`](../../tools/instagram/posts/group_1.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3 tools/instagram/build_series.py --only 04 && python3 tools/instagram/build_docs.py`.
 ```
@@ -38,7 +38,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-cover-brt-video`
+### Slide 01/08 — `01-cover-brt-video`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `KL–Klang BRT` · Theme: `t-blue`
 - **Static PNG:** [01-cover-brt-video.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/01-cover-brt-video.png)
@@ -55,7 +55,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > 60% of Klang Valley homes sit 1–3 km from rail (The Star). A bus in its own highway lane is the fastest, cheapest way to reach them.
 > MOVING 3D · FEDERAL HIGHWAY BRT
 
-### Slide 02/07 — `02-seventh-of-the-price`
+### Slide 02/08 — `02-seventh-of-the-price`
 
 - **Header:** `Cost Per Kilometre` · Pill: `~1/7th The Price` · Theme: `t-yellow`
 - **Static PNG:** [02-seventh-of-the-price.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/02-seventh-of-the-price.png)
@@ -78,7 +78,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Shah Alam Line / LRT3 (RM16.63B)~RM440M / km
 > High-capacity rail opened June 2026 — works even better with BRT feeding stations!
 
-### Slide 03/07 — `03-federal-highway-timelapse`
+### Slide 03/08 — `03-federal-highway-timelapse`
 
 - **Header:** `Federal Highway` · Pill: `Toll-Free Since 2018` · Theme: `t-sky`
 - **Static PNG:** [03-federal-highway-timelapse.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/03-federal-highway-timelapse.png)
@@ -95,7 +95,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > TIMELAPSE · NO BUILDINGS DEMOLISHED
 > My 3D concept (tight stretches need proper survey). Works Ministry already said buying new land costs too much (Dec 2025).
 
-### Slide 04/07 — `04-only-4-shared-stops`
+### Slide 04/08 — `04-only-4-shared-stops`
 
 - **Header:** `Why Was It Cancelled?` · Pill: `Only 4 Shared Stops` · Theme: `t-white`
 - **Static PNG:** [04-only-4-shared-stops.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/04-only-4-shared-stops.png)
@@ -132,7 +132,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Berkeley
 > KlangLRT3
 
-### Slide 05/07 — `05-guard-the-lane`
+### Slide 05/08 — `05-guard-the-lane`
 
 - **Header:** `40 Years of Lessons` · Pill: `Bus-Mounted Cameras` · Theme: `t-asphalt`
 - **Static PNG:** [05-guard-the-lane.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/05-guard-the-lane.png)
@@ -154,32 +154,39 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Guarded KL lanes doubled rush-hour speeds (10 → 20 km/h), saving 5–20 min! 47 km more planned. (The Star)
 > Include KL–Klang BRT in the RM50 My50 pass — and let bus-mounted cameras auto-fine encroachers!
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `KL–Klang BRT` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this KL–Klang BRT post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this KL–Klang BRT post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> The Star (Sept 2022) ~60% of Klang Valley homes are 1–3 km from rail stations.
-> The Edge (2017) RM2B KL–Klang BRT estimate (~RM59M/km), 34 km, 25 stops, 40 min, 400k trips/day; Sunway BRT RM117M/km.
-> The Star (June 2026) LRT3 Shah Alam Line RM16.63B for 37.8 km (~RM440M/km).
-> Malay Mail (2017–18) Parliament reply cancelling BRT for LRT3 overlap; Federal Highway toll-free 1 Jan 2018.
-> Barter (2004) / Meliti (2011) NUS & EASTS papers documenting KL’s unenforced 1980s & 1997 bus lanes.
-> Berita Harian & The Star (2026) 1,300+ encroachers caught on camera test vs 23 DBKL fines; guarded bus lanes doubled speeds 10→20 km/h.
-> The Star (2025–26) 1970s Federal Highway bike/moto strip; RM20M + 800 solar lights; no land-buy widening planned.
+> The Star (Sept 2022)
+> ~60% of Klang Valley homes are 1–3 km from rail stations.
+> The Edge (2017)
+> RM2B KL–Klang BRT estimate (~RM59M/km), 34 km, 25 stops, 40 min, 400k trips/day; Sunway BRT RM117M/km.
+> The Star (June 2026)
+> LRT3 Shah Alam Line RM16.63B for 37.8 km (~RM440M/km).
+> Malay Mail (2017–18)
+> Parliament reply cancelling BRT for LRT3 overlap; Federal Highway toll-free 1 Jan 2018.
+> Barter (2004) / Meliti (2011)
+> NUS & EASTS papers documenting KL’s unenforced 1980s & 1997 bus lanes.
+> Berita Harian & The Star (2026)
+> 1,300+ encroachers caught on camera test vs 23 DBKL fines; guarded bus lanes doubled speeds 10→20 km/h.
+> The Star (2025–26)
+> 1970s Federal Highway bike/moto strip; RM20M + 800 solar lights; no land-buy widening planned.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/visit-more.png)
 - **3D / visual assets:** `public/img/brt.webp`, `public/img/federal-highway.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt for more' with 3D previews.
 
 **On-slide text:**
 > VISIT BRING BACK THE BRT FOR MORE
@@ -193,6 +200,20 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Visit Bring Back the BRT for more →
 > kakilima-my.vercel.app/bring-back-brt
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/04-bring-back-the-kl-klang-brt/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

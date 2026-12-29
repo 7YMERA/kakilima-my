@@ -1,15 +1,15 @@
-# 00 · Full KakiLima Manifesto (20-Slide Overview)
+# 00 · Full KakiLima Manifesto (22-Slide Overview)
 
 > **Back to index:** [`docs/INSTAGRAM-POSTS.md`](../INSTAGRAM-POSTS.md) · **Owner prompts:** [`OWNER-PROMPTS-VERBATIM.md`](OWNER-PROMPTS-VERBATIM.md) · **Guidelines:** [`GUIDELINES.md`](GUIDELINES.md) · **Slide assets:** [`instagram-post-stories/00-full-manifesto-20-slides/`](../../instagram-post-stories/00-full-manifesto-20-slides/) · **Live site page:** https://kakilima-my.vercel.app/
 
-![Contact sheet for Full KakiLima Manifesto (20-Slide Overview)](../../instagram-post-stories/00-full-manifesto-20-slides/contact-sheet.jpg)
+![Contact sheet for Full KakiLima Manifesto (22-Slide Overview)](../../instagram-post-stories/00-full-manifesto-20-slides/contact-sheet.jpg)
 
 ## Metadata & Review Controls
 
 | Field | Value |
 |---|---|
 | **Post ID** | `00-full-manifesto-20-slides` |
-| **Slides** | 20 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
+| **Slides** | 22 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
 | **Topic** | Full Manifesto |
 | **Closing Visit Page** | `KakiLima` (`https://kakilima-my.vercel.app/`) |
 | **Generator source** | [`tools/instagram/slides.html`](../../tools/instagram/slides.html) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/slides.html and re-run `python3 tools/instagram/render.py && python3 tools/instagram/build_docs.py`.
 ```
@@ -45,7 +45,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/20 — `01-cover`
+### Slide 01/22 — `01-cover`
 
 - **Header:** `KakiLima` · Pill: `2026 → 2036 Manifesto` · Theme: `t-sky`
 - **Static PNG:** [01-cover.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/01-cover.png)
@@ -61,10 +61,10 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > What if I had 10 years to fix Malaysian streets?
 > Own lanes for buses & motorbikes. Homes around stations. Car parks turned into hangouts. Step-free OKU access. Clean power for the trains. Nothing gets torn down.
 > Lintas dengan selamat dan tak harapkan nasib.
-> 20-SLIDE DEEP DIVE →
+> 22-SLIDE DEEP DIVE →
 > Cross safely, and don’t count on luck. kakilima-my.vercel.app
 
-### Slide 02/20 — `02-the-commute`
+### Slide 02/22 — `02-the-commute`
 
 - **Header:** `KakiLima` · Pill: `01 · Why This Started` · Theme: `t-asphalt`
 - **Static PNG:** [02-the-commute.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/02-the-commute.png)
@@ -82,7 +82,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > THE CORE RULE
 > Every highway we’ve built stays open. What changes is who gets the space on the street, around the station, and in the car park.
 
-### Slide 03/20 — `03-goal-1-own-lanes`
+### Slide 03/22 — `03-goal-1-own-lanes`
 
 - **Header:** `Jalan Kita · Goal 1 of 3` · Pill: `Streets & Safety` · Theme: `t-white`
 - **Static PNG:** [03-goal-1-own-lanes.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/03-goal-1-own-lanes.png)
@@ -101,7 +101,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Inspired by daily bus rides along Shah Alam → KL
 > Honest Trade-Off Cars give up one outer lane each way. No existing highway comes down.
 
-### Slide 04/20 — `04-goal-2-station-city`
+### Slide 04/22 — `04-goal-2-station-city`
 
 - **Header:** `Jalan Kita · Goal 2 of 3` · Pill: `Transit-Oriented City` · Theme: `t-sky-pale`
 - **Static PNG:** [04-goal-2-station-city.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/04-goal-2-station-city.png)
@@ -120,7 +120,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Under LRT Hang Tuah
 > Honest Trade-Off Station car parks shrink — some commuters take a feeder bus or bike instead of parking beside the platform.
 
-### Slide 05/20 — `05-goal-3-car-parks`
+### Slide 05/22 — `05-goal-3-car-parks`
 
 - **Header:** `Jalan Kita · Goal 3 of 3` · Pill: `Reclaim The Tarmac` · Theme: `t-sky`
 - **Static PNG:** [05-goal-3-car-parks.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/05-goal-3-car-parks.png)
@@ -139,7 +139,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Shah Alam
 > Honest Trade-Off You park in a shaded building a 2-minute walk away, instead of right outside the shutter.
 
-### Slide 06/20 — `06-use-existing-shade`
+### Slide 06/22 — `06-use-existing-shade`
 
 - **Header:** `Jalan Kita · Wasted Shade` · Pill: `Zero New Land Needed` · Theme: `t-asphalt`
 - **Static PNG:** [06-use-existing-shade.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/06-use-existing-shade.png)
@@ -158,7 +158,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Keep the highway standing with a bus lane on top. Below: futsal courts, seats, bike trail, and stepped Klang River banks for flood room.
 > Proof: Toronto turned dead parking under its Gardiner Expressway into a thriving public trail — The Bentway.
 
-### Slide 07/20 — `07-flats-and-shoplots`
+### Slide 07/22 — `07-flats-and-shoplots`
 
 - **Header:** `Jalan Kita · Everyday Land` · Pill: `PPRs & Shop Lots` · Theme: `t-white`
 - **Static PNG:** [07-flats-and-shoplots.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/07-flats-and-shoplots.png)
@@ -178,7 +178,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Keep every shop: Stack cars at the edge with solar roofs. Trial weekend car-free streets first — a Spain card study showed walkable streets lift café sales.
 > Sources: The Star (May 2026), KPKT, Eco-Business (Singapore HDB roof gardens since 2009), EdgeProp, Yoshimura et al. (Cities, 2022)
 
-### Slide 08/20 — `08-courtyard-flats`
+### Slide 08/22 — `08-courtyard-flats`
 
 - **Header:** `Courtyard Flats` · Pill: `Future Housing` · Theme: `t-sky`
 - **Static PNG:** [08-courtyard-flats.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/08-courtyard-flats.png)
@@ -197,7 +197,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Sarawak by-laws allow single-staircase blocks up to 12 m (~5 floors). Stacked parking beside keeps cars off the grass.
 > Honest Catch 5 storeys hold fewer homes than an 18-storey tower, and lifts at every entry cost more — build beside towers, not instead of them.
 
-### Slide 09/20 — `09-three-habits`
+### Slide 09/22 — `09-three-habits`
 
 - **Header:** `Everyday Design` · Pill: `Cheap Fixes First` · Theme: `t-asphalt-mid`
 - **Static PNG:** [09-three-habits.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/09-three-habits.png)
@@ -216,7 +216,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > A speed sign on a wide straight road is a suggestion. Bend the lane with planters, narrow it with trees, and raise crossings.
 > Already trialled outside Malaysian schools at RM200k–RM300k each.
 
-### Slide 10/20 — `10-oku-safety`
+### Slide 10/22 — `10-oku-safety`
 
 - **Header:** `OKU Safety` · Pill: `Zero-Step Chain` · Theme: `t-white`
 - **Static PNG:** [10-oku-safety.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/10-oku-safety.png)
@@ -239,7 +239,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Green Man+ tap card 1,008 crossings give seniors & OKU extra time.
 > Lifts on old bridges 77 footbridges retrofitted. Zero new jejantas without lifts.
 
-### Slide 11/20 — `11-bring-back-brt`
+### Slide 11/22 — `11-bring-back-brt`
 
 - **Header:** `Buses & Trains` · Pill: `Federal Highway` · Theme: `t-blue`
 - **Static PNG:** [11-bring-back-brt.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/11-bring-back-brt.png)
@@ -266,7 +266,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > GUARD THE LANE
 > 2025 camera test caught 1,300+ encroachers — yet DBKL fined only 23 all year. Put auto-fine cameras on buses.
 
-### Slide 12/20 — `12-trains-vs-roads-bill`
+### Slide 12/22 — `12-trains-vs-roads-bill`
 
 - **Header:** `The Real Bill` · Pill: `Receipts` · Theme: `t-asphalt`
 - **Static PNG:** [12-trains-vs-roads-bill.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/12-trains-vs-roads-bill.png)
@@ -296,7 +296,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > 5+ KM TRAFFIC JAM
 > 1,200 people on one train vs 800 cars bumper-to-bumper (a 2019 survey found 87% of Klang Valley cars carry only the driver).
 
-### Slide 13/20 — `13-one-more-lane`
+### Slide 13/22 — `13-one-more-lane`
 
 - **Header:** `Induced Demand` · Pill: `One More Lane` · Theme: `t-night`
 - **Static PNG:** [13-one-more-lane.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/13-one-more-lane.png)
@@ -312,7 +312,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > “If only there was a road for self-driving cars that moves thousands with zero traffic jams…”
 > my brother that’s just trains
 
-### Slide 14/20 — `14-tolls-mlff`
+### Slide 14/22 — `14-tolls-mlff`
 
 - **Header:** `Multi-Lane Free Flow` · Pill: `Toll Booths → Cameras` · Theme: `t-sky`
 - **Static PNG:** [14-tolls-mlff.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/14-tolls-mlff.png)
@@ -332,7 +332,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > HOW TO UNBLOCK IT FAIRLY
 > 1. Block road-tax renewal until tolls are paid. 2. Delete plate photos once paid (strict privacy limit). 3. Retrain booth staff years ahead for patrol, ops & land care.
 
-### Slide 15/20 — `15-big-ideas-grid`
+### Slide 15/22 — `15-big-ideas-grid`
 
 - **Header:** `Map of Ideas` · Pill: `4 More Game-Changers` · Theme: `t-white`
 - **Static PNG:** [15-big-ideas-grid.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/15-big-ideas-grid.png)
@@ -352,7 +352,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Recycle where you shop
 > Drop-off walls at malls & LRTs paying points or cash (clothes too!). Singapore has 1,000+ machines within 5 min of 90% of HDBs.
 
-### Slide 16/20 — `16-clean-energy-nuclear`
+### Slide 16/22 — `16-clean-energy-nuclear`
 
 - **Header:** `Clean Energy` · Pill: `Nuclear 101` · Theme: `t-sky-pale`
 - **Static PNG:** [16-clean-energy-nuclear.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/16-clean-energy-nuclear.png)
@@ -377,7 +377,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > 0.03
 > Includes Chernobyl & Fukushima. And the white cloud above cooling towers? Just water vapour — same as your kettle.
 
-### Slide 17/20 — `17-nuclear-fact-check`
+### Slide 17/22 — `17-nuclear-fact-check`
 
 - **Header:** `Nuclear Fact Check` · Pill: `Myths & Honest Worries` · Theme: `t-white`
 - **Static PNG:** [17-nuclear-fact-check.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/17-nuclear-fact-check.png)
@@ -397,7 +397,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Cost & 9-year build Solar is cheaper to build today — keep building solar NOW while nuclear is studied.
 > Corruption risk Only trust an independent regulator & publish every contract and safety report in full.
 
-### Slide 18/20 — `18-whos-in-charge`
+### Slide 18/22 — `18-whos-in-charge`
 
 - **Header:** `Governance` · Pill: `Fix The Org Chart` · Theme: `t-asphalt`
 - **Static PNG:** [18-whos-in-charge.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/18-whos-in-charge.png)
@@ -421,7 +421,7 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Cancelling or shrinking a signed mega-project requires a public vote in Parliament.
 > Pilot it on 1 road first: KL–Klang Federal Highway for 1 year, publish results, then scale.
 
-### Slide 19/20 — `19-worth-it-and-roadmap`
+### Slide 19/22 — `19-worth-it-and-roadmap`
 
 - **Header:** `Is It Worth It?` · Pill: `2026 → 2036 Roadmap` · Theme: `t-yellow`
 - **Static PNG:** [19-worth-it-and-roadmap.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/19-worth-it-and-roadmap.png)
@@ -452,12 +452,35 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > Rain trees mature, pasar malam & mamak corners thrive, and clean-powered trains run from one end of the valley to the other.
 > Note: Don’t add RM30B + RM20B together (some costs overlap). In London, walkable high streets boosted local shop spend +40% (TfL).
 
-### Slide 20/20 — `20-people-and-explore-3d`
+### Slide 20/22 — `20-references`
+
+- **Header:** `References & Sources` · Pill: `Full Manifesto` · Theme: `t-asphalt`
+- **Static PNG:** [20-references.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/20-references.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Reference page with five individually boxed source summaries (yellow topic title on top, details directly beneath) covering every major government budget, study, and news article cited across KakiLima.
+
+**On-slide text:**
+> CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
+> References & primary sources
+> Every number across this manifesto links to public data or published research:
+> Roads, Trains & Induced Demand
+> Budget 2027 RM8.2B roads & RM592M toll freeze (The Star), Rapid Rail RM603M (The Edge), Duranton & Turner (AER 2011), Houston 23-lane Katy Freeway, NPE 2 (Malay Mail/Star).
+> Bus Lanes, Motorbike Safety & KL–Klang BRT
+> PDRM & MIROS (>60% moto deaths), ITDP/NACTO projections, The Edge (2017 RM2B BRT), Berita Harian (1,300+ encroachers vs 23 fines), The Star (LRT3 ~RM440M/km).
+> Streets, Curbs & OKU Accessibility
+> MIROS (74% zebra non-yield), UWE/Sustrans (91.7% continuous sidewalk yield), WHO 30 km/h, Singapore LTA (200 km roofs) & MOT (1,008 Green Man+, 77 lifts), Media Selangor.
+> Car Parks, PPRs, Courtyard Flats & Land Use
+> EdgeProp (70% parking), Yoshimura et al. (Cities 2022), TfL (+40% spend), The Star/KPKT (RM60 vs RM124), Taylor’s Univ. (2022), Archnet-IJAR, Sarawak By-Laws Sec. 182, WEF Xiamen.
+> Nuclear, MLFF Tolls, Governance & Economy
+> Our World in Data (24.62 vs 0.03), Bernama (Bangi 1982), Lazard 2026, Abuzwidah & Abdel-Aty (−76% Florida), NST (40k ECRL), World Bank (RM20B), Works Ministry (RM30B), DOSM (RM612/mo).
+> Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
+
+### Slide 21/22 — `21-people-and-explore-3d`
 
 - **Header:** `KakiLima` · Pill: `Explore & Join In` · Theme: `t-blue`
-- **Static PNG:** [20-people-and-explore-3d.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/20-people-and-explore-3d.png)
+- **Static PNG:** [21-people-and-explore-3d.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/21-people-and-explore-3d.png)
 - **3D / visual assets:** `public/img/drive.webp`, `public/img/klang.webp`, `public/img/play.webp`
-- **Alt text:** Closing highway-blue slide crediting Malaysian urbanism advocates (@kakijalankaki, @kerjajalan, @commute.ci, @bikecommute.my, @urbanist.kuala.lumpur, @driving4dummies, BEAT, OKU Rights Matter, TRANSIT Malaysia) above a split-flap board reading "EXPLORE IN 3D" with previews of Drive my bus, Build a 36m street, and Fly Klang Valley at kakilima-my.vercel.app.
+- **Alt text:** Highway-blue Visit CTA slide crediting Malaysian urbanism advocates (@kakijalankaki, @kerjajalan, @commute.ci, @bikecommute.my, @urbanist.kuala.lumpur, @driving4dummies, BEAT, OKU Rights Matter, TRANSIT Malaysia) above a split-flap board reading "EXPLORE IN 3D" with previews of Drive my bus, Build a 36m street, and Fly Klang Valley, and "Visit KakiLima for more -> kakilima-my.vercel.app".
 
 **On-slide text:**
 > I didn’t start this. They did.
@@ -486,6 +509,20 @@ If edits are needed, update tools/instagram/slides.html and re-run `python3 tool
 > kakilima-my.vercel.app
 > Personal manifesto by Alif Najmi · All primary sources & references linked live.
 > SAVE & SHARE ★
+
+### Slide 22/22 — `22-promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `` · Theme: `t-yellow full-bleed`
+- **Static PNG:** [22-promo-kakilima.png](../../instagram-post-stories/00-full-manifesto-20-slides/slides/22-promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional end-card in 4:5 Instagram portrait ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline "Streets Malaysia could have. Dreamed up by Alif Najmi.", Malay motto "Lintas dengan selamat dan tak harapkan nasib.", and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 
@@ -526,4 +563,4 @@ Cross safely, and don’t count on luck.
 
 ## Cited Studies & Articles
 
-- **All Site Sources** — Every figure across the 20-slide overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and topic docs 01–13.
+- **All Site Sources** — Every figure across the overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and topic docs 01–13.

@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `03-own-lanes-for-buses-and-motorbikes` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
 | **Topic** | Own Lanes · Goal 1 |
 | **Closing Visit Page** | `Jalan Kita & Drive My Bus` (`https://kakilima-my.vercel.app/jalan-kita#goal-1`) |
 | **Generator source** | [`tools/instagram/posts/group_1.py`](../../tools/instagram/posts/group_1.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3 tools/instagram/build_series.py --only 03 && python3 tools/instagram/build_docs.py`.
 ```
@@ -39,7 +39,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-cover-moving-bus`
+### Slide 01/08 — `01-cover-moving-bus`
 
 - **Header:** `Jalan Kita · Goal 1` · Pill: `Moving Traffic` · Theme: `t-blue`
 - **Static PNG:** [01-cover-moving-bus.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/01-cover-moving-bus.png)
@@ -56,7 +56,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > LIVE MOTION · BLUE BUS LANE
 > “You can add a bus every second, but if it still shares congestion with cars, what’s the point?”
 
-### Slide 02/07 — `02-commute-math`
+### Slide 02/08 — `02-commute-math`
 
 - **Header:** `Shah Alam to KL` · Pill: `270 Hours Back/Yr` · Theme: `t-asphalt`
 - **Static PNG:** [02-commute-math.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/02-commute-math.png)
@@ -76,7 +76,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > 11.2 full days back every year (75 → ~40 min door-to-door with express lane & green-light priority).
 > *Projection (42–49 km/h highway express; frequent-stop buses avg 25–35 km/h).
 
-### Slide 03/07 — `03-moving-street-lanes`
+### Slide 03/08 — `03-moving-street-lanes`
 
 - **Header:** `36-Metre Street` · Pill: `Moving Multi-Lane View` · Theme: `t-white`
 - **Static PNG:** [03-moving-street-lanes.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/03-moving-street-lanes.png)
@@ -95,7 +95,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > 3.3 m motorbike lane (50 km/h) — wide, lit, dry underpasses at junctions.
 > Green bike track beside the footpath — never mixed with motorbikes.
 
-### Slide 04/07 — `04-surge-vs-my50`
+### Slide 04/08 — `04-surge-vs-my50`
 
 - **Header:** `Fleet Shortage` · Pill: `RM16 vs RM50` · Theme: `t-yellow`
 - **Static PNG:** [04-surge-vs-my50.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/04-surge-vs-my50.png)
@@ -114,7 +114,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > 30 days unlimited Rapid KL trains, buses & Sunway BRT — vs RM16 for one surge ride home outside Stadium Shah Alam LRT.
 > Bus every 10 min + live times at sheltered stops.
 
-### Slide 05/07 — `05-honest-tradeoff`
+### Slide 05/08 — `05-honest-tradeoff`
 
 - **Header:** `No Hidden Downsides` · Pill: `Honest Trade-Off` · Theme: `t-white`
 - **Static PNG:** [05-honest-tradeoff.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/05-honest-tradeoff.png)
@@ -133,30 +133,35 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > 1. Road Space Cars give up one outer lane each way so buses & motorbikes never mix with jammed car queues.
 > 2. Operating Cost More buses need drivers, depots & yearly budgets — and without their own lane first, extra buses just join the same jam.
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `Own Lanes · Goal 1` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Own Lanes · Goal 1 post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Own Lanes · Goal 1 post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> Personal Audit (18 km) Shah Alam to KL by bus: 60–90 min door-to-door (12–18 km/h). Only measured trip time on site.
-> ITDP & NACTO Bus speed benchmarks behind the 75 → ~40 min (~270 hrs/yr saved) express lane projection.
-> PDRM & MIROS Annual crash data: motorcyclists & passengers account for >60% (>4,000/yr) of Malaysia’s road deaths.
-> Yahoo News MY / Wiki Anthony Loke: KL needs 3,000–5,000 buses vs ~1,390 Rapid Bus fleet across multiple cities.
-> paultan.org (2025–26) 250 EV buses by Mar 2027 (1,600 by 2031, mostly replacements); My50 pass remains RM50/30 days.
+> Personal Audit (18 km)
+> Shah Alam to KL by bus: 60–90 min door-to-door (12–18 km/h). Only measured trip time on site.
+> ITDP & NACTO
+> Bus speed benchmarks behind the 75 → ~40 min (~270 hrs/yr saved) express lane projection.
+> PDRM & MIROS
+> Annual crash data: motorcyclists & passengers account for >60% (>4,000/yr) of Malaysia’s road deaths.
+> Yahoo News MY / Wiki
+> Anthony Loke: KL needs 3,000–5,000 buses vs ~1,390 Rapid Bus fleet across multiple cities.
+> paultan.org (2025–26)
+> 250 EV buses by Mar 2027 (1,600 by 2031, mostly replacements); My50 pass remains RM50/30 days.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/visit-more.png)
 - **3D / visual assets:** `public/img/drive.webp`, `public/img/play.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Drive My Bus & Jalan Kita at kakilima-my.vercel.app/3d/drive for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Drive My Bus & Jalan Kita at kakilima-my.vercel.app/3d/drive for more' with 3D previews.
 
 **On-slide text:**
 > VISIT DRIVE MY BUS & JALAN KITA FOR MORE
@@ -170,6 +175,20 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Visit Drive My Bus & Jalan Kita for more →
 > kakilima-my.vercel.app/3d/drive
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/03-own-lanes-for-buses-and-motorbikes/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `11-nuclear-and-clean-energy` |
-| **Slides** | 8 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
+| **Slides** | 9 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
 | **Topic** | Clean Energy & Nuclear |
 | **Closing Visit Page** | `Nuclear Crash Course & Clean Energy` (`https://kakilima-my.vercel.app/nuclear-101`) |
 | **Generator source** | [`tools/instagram/posts/group_4.py`](../../tools/instagram/posts/group_4.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3 tools/instagram/build_series.py --only 11 && python3 tools/instagram/build_docs.py`.
 ```
@@ -40,7 +40,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/08 — `01-cover-reactor-motion`
+### Slide 01/09 — `01-cover-reactor-motion`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `Clean Energy & Nuclear` · Theme: `t-sky-pale`
 - **Static PNG:** [01-cover-reactor-motion.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/01-cover-reactor-motion.png)
@@ -57,7 +57,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Why I’d run Malaysia’s trains — and future factories — on nuclear alongside solar, backed by real energy & safety numbers.
 > CUTAWAY · STEAM TURBINE → ELECTRIC TRAIN
 
-### Slide 02/08 — `02-malaysia-power-grid`
+### Slide 02/09 — `02-malaysia-power-grid`
 
 - **Header:** `Malaysia’s Grid Today` · Pill: `Coal, Gas & Rail Bills` · Theme: `t-asphalt`
 - **Static PNG:** [02-malaysia-power-grid.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/02-malaysia-power-grid.png)
@@ -79,7 +79,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Projected demand by 2050
 > Industry uses ~50% of Malaysia’s power (plus booming data centres). Factories & trains need clean power at 3 a.m. in the rain.
 
-### Slide 03/08 — `03-deaths-per-twh`
+### Slide 03/09 — `03-deaths-per-twh`
 
 - **Header:** `Safety Comparison` · Pill: `Our World in Data` · Theme: `t-white`
 - **Static PNG:** [03-deaths-per-twh.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/03-deaths-per-twh.png)
@@ -95,7 +95,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Nuclear (incl. Chernobyl & Fukushima) 0.03
 > >99% fewer deaths than coal and ~99% fewer than gas — right alongside wind and solar as the safest power ever made.
 
-### Slide 04/08 — `04-giant-kettle-and-myths`
+### Slide 04/09 — `04-giant-kettle-and-myths`
 
 - **Header:** `True or False · Part 1` · Pill: `Smithsonian · US DOE · OWID` · Theme: `t-white`
 - **Static PNG:** [04-giant-kettle-and-myths.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/04-giant-kettle-and-myths.png)
@@ -112,7 +112,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > 1 death officially linked to radiation — panicked evacuation killed 2,313 via stress. Good planning matters! (OWID)
 > That white cloud rising above cooling towers? Literally clean water vapour — zero smoke.
 
-### Slide 05/08 — `05-bangi-1982-and-world`
+### Slide 05/09 — `05-bangi-1982-and-world`
 
 - **Header:** `True or False · Part 2` · Pill: `Bangi Since 1982!` · Theme: `t-blue`
 - **Static PNG:** [05-bangi-1982-and-world.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/05-bangi-1982-and-world.png)
@@ -133,7 +133,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Oct 2026: Federal gov to decide after 4 studies (12 mo). Selangor is scouting coast from Kuala Langat to Sabak Bernam (no site picked).
 > Bernama & Malay Mail (2026)
 
-### Slide 06/08 — `06-lazard-and-honest-worries`
+### Slide 06/09 — `06-lazard-and-honest-worries`
 
 - **Header:** `Honest Worries` · Pill: `Lazard 2026 · Onkalo` · Theme: `t-asphalt`
 - **Static PNG:** [06-lazard-and-honest-worries.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/06-lazard-and-honest-worries.png)
@@ -156,31 +156,37 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > CORRUPTION RISK
 > Demand an independent regulator that can shut plants down, plus 100% public contracts & safety reports.
 
-### Slide 07/08 — `references`
+### Slide 07/09 — `references`
 
 - **Header:** `References & Sources` · Pill: `Clean Energy & Nuclear` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Clean Energy & Nuclear post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Clean Energy & Nuclear post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> The Star (2025–26) & Enerdata Peninsula 58.6% coal, 33.1% gas; electricity is 30–35% of Rapid KL costs.
-> Energy Ministry / Asia Daily Peninsular power demand projected 22.6 GW (2027) → 49.8 GW (2050).
-> Our World in Data Deaths/TWh: Coal 24.62, Gas 2.82, Nuclear 0.03; Fukushima 1 radiation vs 2,313 evacuation.
-> Smithsonian & US DOE 3–5% vs 90% enrichment; all US commercial spent fuel fits on 1 football field <10 yds deep.
-> Bernama & IAEA PRIS Bangi 1 MW TRIGA reactor since 1982; 415 global reactors (63 building); UAE Barakah.
-> Utility Dive (Lazard 2026) LCOE/MWh: Solar $40–98 vs Nuclear $175–255; 4 MY national studies (Bernama/Malay Mail 2026).
+> The Star (2025–26) & Enerdata
+> Peninsula 58.6% coal, 33.1% gas; electricity is 30–35% of Rapid KL costs.
+> Energy Ministry / Asia Daily
+> Peninsular power demand projected 22.6 GW (2027) → 49.8 GW (2050).
+> Our World in Data
+> Deaths/TWh: Coal 24.62, Gas 2.82, Nuclear 0.03; Fukushima 1 radiation vs 2,313 evacuation.
+> Smithsonian & US DOE
+> 3–5% vs 90% enrichment; all US commercial spent fuel fits on 1 football field <10 yds deep.
+> Bernama & IAEA PRIS
+> Bangi 1 MW TRIGA reactor since 1982; 415 global reactors (63 building); UAE Barakah.
+> Utility Dive (Lazard 2026)
+> LCOE/MWh: Solar $40–98 vs Nuclear $175–255; 4 MY national studies (Bernama/Malay Mail 2026).
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 08/08 — `visit-more`
+### Slide 08/09 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/visit-more.png)
 - **3D / visual assets:** `public/img/klang.webp`, `public/img/reactor.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 for more' with 3D previews.
 
 **On-slide text:**
 > VISIT NUCLEAR CRASH COURSE FOR MORE
@@ -194,6 +200,20 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Visit Nuclear Crash Course for more →
 > kakilima-my.vercel.app/nuclear-101
 > SAVE & SHARE ★
+
+### Slide 09/09 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/11-nuclear-and-clean-energy/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

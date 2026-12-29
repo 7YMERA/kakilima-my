@@ -1,6 +1,6 @@
 # “Trains Lose Money.” So Do Roads.
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/why-trains  
 **Agent Review Doc:** [`docs/instagram/01-trains-lose-money-so-do-roads.md`](../../docs/instagram/01-trains-lose-money-so-do-roads.md)
 
@@ -57,5 +57,6 @@ Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more (ful
 3. **03-hidden-road-bills.png**: Three bold cards showing RM5–6B federal road maintenance need, RM592M annual toll freeze bill, and RM100M federal streetlights budget, plus side-by-side train vs road upkeep table.
 4. **04-mrt-vs-800-cars-animated.png** _(animated MP4 + GIF)_: Animated video slide showing a 4-car MRT train gliding smoothly across the screen above a creeping 800-car mosaic stretching over 5 km (87% solo drivers in Klang Valley).
 5. **05-honest-answers.png**: Honest answers explaining that trains let you skip the jam rather than emptying roads, and that ambulances, buses, and lorries still need well-maintained roads.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Roads vs Trains post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Roads vs Trains post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

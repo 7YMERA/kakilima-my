@@ -1,6 +1,6 @@
 # The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear
 
-**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 9 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/nuclear-101  
 **Agent Review Doc:** [`docs/instagram/11-nuclear-and-clean-energy.md`](../../docs/instagram/11-nuclear-and-clean-energy.md)
 
@@ -58,5 +58,6 @@ Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 to take the 7-q
 4. **04-giant-kettle-and-myths.png**: Nuclear boiling-water meme alongside three sourced fact-checks debunking the atomic bomb myth (3–5% vs 90%), glowing green liquid myth (solid pellets fit on 1 football field), and Fukushima death toll (1 radiation vs 2,313 evacuation).
 5. **05-bangi-1982-and-world.png**: Blue fact slide revealing Malaysia has operated a 1 MW research reactor in Bangi, Selangor since 1982 (40+ years), alongside 415 reactors worldwide and Malaysia's 4 national studies.
 6. **06-lazard-and-honest-worries.png**: Dark slide comparing Lazard 2026 power costs (solar US$40–98/MWh vs new nuclear US$175–255/MWh) and addressing three valid worries: permanent waste burial, 9-year build time, and corruption.
-7. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Clean Energy & Nuclear post.
-8. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 for more' with 3D previews.
+7. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Clean Energy & Nuclear post.
+8. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 for more' with 3D previews.
+9. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

@@ -1,6 +1,6 @@
 # Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge
 
-**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 9 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/who-decides  
 **Agent Review Doc:** [`docs/instagram/12-tolls-mlff-and-governance.md`](../../docs/instagram/12-tolls-mlff-and-governance.md)
 
@@ -61,5 +61,6 @@ Visit Who’s In Charge at kakilima-my.vercel.app/who-decides and /tolls for mor
 4. **04-find-the-boss.png**: Dark slide listing Malaysia's fragmented transport governance: trains & Rapid Bus under MOF Inc., licences under APAD, highways under Works Ministry, pavements under local councils, and 'door-to-train: NOBODY'.
 5. **05-lrt3-rollercoaster.png**: Timeline of LRT3 Shah Alam Line showing costs bouncing from RM9B (2015) to RM31.65B (2018), cut to RM16.63B shelving 5 stations, and restored to RM21.93B with those 5 stations ready around 2031.
 6. **06-independent-commission.png**: Six rules for a truly independent Malaysian Transport Commission — explaining why we shouldn't simply revive SPAD (which sat under the PM's Department) and proposing a 1-year Federal Highway pilot first.
-7. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Tolls & Governance post.
-8. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Who’s In Charge? & Tolls at kakilima-my.vercel.app/who-decides for more' with 3D previews.
+7. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Tolls & Governance post.
+8. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Who’s In Charge? & Tolls at kakilima-my.vercel.app/who-decides for more' with 3D previews.
+9. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

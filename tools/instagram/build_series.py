@@ -50,7 +50,14 @@ def build_html(post: dict) -> str:
     total = len(post["slides"])
     sections = []
     for idx, s in enumerate(post["slides"], start=1):
-        sections.append(f"""
+        if s.get("full_bleed"):
+            sections.append(f"""
+<section class="slide {s['theme']} full-bleed" data-slide="{idx:02d}" data-name="{s['name']}">
+  {s['html']}
+</section>
+""")
+        else:
+            sections.append(f"""
 <section class="slide {s['theme']}" data-slide="{idx:02d}" data-name="{s['name']}">
   <div class="lane-ribbon"><span></span><span></span><span></span><span></span></div>
   <div class="top-bar">
@@ -181,10 +188,10 @@ def write_caption_md(post: dict, post_dir: Path):
 
 def write_catalog_readme():
     rows = [
-        "| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 20 slides (1 video) | Complete 2026→2036 tour covering every section of the site | [Caption](00-full-manifesto-20-slides/CAPTION.md) · [Review Doc](../docs/instagram/00-full-manifesto-20-slides.md) |"
+        "| 00 | **[Full KakiLima Manifesto (Overview)](00-full-manifesto-20-slides/)** | 22 slides (1 MP4/GIF) | Complete 2026→2036 tour covering every section of the site + Boxed References + Full Promo Card | [Caption](00-full-manifesto-20-slides/CAPTION.md) · [Review Doc](../docs/instagram/00-full-manifesto-20-slides.md) |"
     ]
     previews = [
-        "### 00 · Full KakiLima Manifesto (20 Slides + Hero Cover Video)\n\n[![Full Manifesto Contact Sheet](00-full-manifesto-20-slides/contact-sheet.jpg)](00-full-manifesto-20-slides/CAPTION.md)"
+        "### 00 · Full KakiLima Manifesto (22 Slides + Hero Cover Video)\n\n[![Full Manifesto Contact Sheet](00-full-manifesto-20-slides/contact-sheet.jpg)](00-full-manifesto-20-slides/CAPTION.md)"
     ]
     total_videos = 1
     for i, post in enumerate(ALL_POSTS, start=1):
@@ -202,16 +209,20 @@ def write_catalog_readme():
             f"### {num} · {post['title']} ({n_slides} Slides{vid_tag})\n\n[![{post['title']} Contact Sheet]({slug}/contact-sheet.jpg)]({slug}/CAPTION.md)"
         )
 
-    total_slides = 20 + sum(len(p["slides"]) for p in ALL_POSTS)
+    total_slides = 22 + sum(len(p["slides"]) for p in ALL_POSTS)
     readme = f"""# KakiLima — Instagram Post Stories Series (Motion Video Bundle + Carousels)
 
 A complete library of **{len(ALL_POSTS) + 1} Instagram carousel posts ({total_slides} slides total, including {total_videos} animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
 
+- **Standalone Full Promotional End-Card (`1080 × 1350` 4:5):** [`kakilima-promo-card.png`](kakilima-promo-card.png)
 - **Agent & human review docs (with embedded animated GIFs):** [`docs/INSTAGRAM-POSTS.md`](../docs/INSTAGRAM-POSTS.md)
 - **Owner’s verbatim prompts (word-for-word):** [`docs/instagram/OWNER-PROMPTS-VERBATIM.md`](../docs/instagram/OWNER-PROMPTS-VERBATIM.md)
 - **Production guidelines & rules:** [`docs/instagram/GUIDELINES.md`](../docs/instagram/GUIDELINES.md)
 
-Every topic post finishes with two mandatory pages: a **References & Sources** slide (`N-1 / N`) and a site-styled **Visit `[Page Name]` for more** closing slide (`N / N`).
+Every post finishes with the mandatory 3-slide closing sequence:
+1. **`N-2 / N` — References & Sources** (individually boxed sources with yellow title on top and details directly underneath)
+2. **`N-1 / N` — Visit `[Page Name]` · `kakilima-my.vercel.app/[path]` for more** (site-styled road sign + split-flap board)
+3. **`N / N` — Full-Bleed KakiLima Promotional End-Card** (`promo-kakilima.png`, pure centered logo, wordmark, URL badge, tagline & disclaimer in 4:5 Instagram ratio)
 
 ## Posts Index
 
@@ -303,7 +314,7 @@ def main():
                     sdef = post["slides"][i]
                     name = el.get_attribute("data-name") or f"slide-{i+1:02d}"
                     metrics = el.evaluate("""(node) => {
-                        const body = node.querySelector('.body');
+                        const body = node.querySelector('.body') || node;
                         return {
                             w: Math.round(node.getBoundingClientRect().width),
                             h: Math.round(node.getBoundingClientRect().height),
@@ -312,6 +323,8 @@ def main():
                     }""")
                     out_file = slides_dir / f"{name}.png"
                     el.screenshot(path=str(out_file), type="png")
+                    if name == "promo-kakilima":
+                        (OUT_ROOT / "kakilima-promo-card.png").write_bytes(out_file.read_bytes())
                     exported.append(out_file)
                     flag = ""
                     if metrics["overflow"] > 2:

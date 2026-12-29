@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `07-carparks-into-hangouts` |
-| **Slides** | 6 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
+| **Slides** | 7 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
 | **Topic** | Goal 3 · Car Parks |
 | **Closing Visit Page** | `KakiLima — Car Park` (`https://kakilima-my.vercel.app/#carpark`) |
 | **Generator source** | [`tools/instagram/posts/group_2.py`](../../tools/instagram/posts/group_2.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3 tools/instagram/build_series.py --only 07 && python3 tools/instagram/build_docs.py`.
 ```
@@ -39,7 +39,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/06 — `01-carpark-timelapse-video`
+### Slide 01/07 — `01-carpark-timelapse-video`
 
 - **Header:** `Jalan Kita · Goal 3` · Pill: `Timelapse Video` · Theme: `t-sky`
 - **Static PNG:** [01-carpark-timelapse-video.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/01-carpark-timelapse-video.png)
@@ -55,7 +55,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > TIMELAPSE · TARMAC → PRETTY SHOPS
 > Same hypermarket in Shah Alam, kept open. Stack the cars in one building — turn the front yard into life.
 
-### Slide 02/06 — `02-how-it-happens`
+### Slide 02/07 — `02-how-it-happens`
 
 - **Header:** `How It Works` · Pill: `Policy + Design` · Theme: `t-white`
 - **Static PNG:** [02-how-it-happens.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/02-how-it-happens.png)
@@ -71,7 +71,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Day & night life: futsal courts, playground, pasar malam stalls, and an outdoor cinema where hot tarmac was.
 > Honest Trade-Off You park in a shaded building a 2-minute walk away instead of right outside the shutter.
 
-### Slide 03/06 — `03-70-percent-parking-rule`
+### Slide 03/07 — `03-70-percent-parking-rule`
 
 - **Header:** `Why So Much Tarmac?` · Pill: `EdgeProp Analysis` · Theme: `t-yellow`
 - **Static PNG:** [03-70-percent-parking-rule.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/03-70-percent-parking-rule.png)
@@ -88,7 +88,7 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > SHOP (100%)
 > PARKING (~70%)
 
-### Slide 04/06 — `04-retail-sales-studies`
+### Slide 04/07 — `04-retail-sales-studies`
 
 - **Header:** `Retail Evidence` · Pill: `Spain & London Studies` · Theme: `t-blue`
 - **Static PNG:** [04-retail-sales-studies.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/04-retail-sales-studies.png)
@@ -108,28 +108,31 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > more people walking on improved high streets.
 > You can’t stop for a kopi at 90 km/h.
 
-### Slide 05/06 — `references`
+### Slide 05/07 — `references`
 
 - **Header:** `References & Sources` · Pill: `Goal 3 · Car Parks` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Goal 3 · Car Parks post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Goal 3 · Car Parks post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> EdgeProp Malaysia “Reduce parking, reduce traffic congestion” — 2 bays/1,000 sq ft (~70% of usable building footprint).
-> Yoshimura et al. (2022) Cities journal (DOI 10.1016/j.cities.2021.103468): Spain card-payment study on pedestrianised retail sales.
-> Transport for London TfL high-street audit (via road.cc): +40% monthly local spend by walkers/transit riders; +93% footfall.
+> EdgeProp Malaysia
+> “Reduce parking, reduce traffic congestion” — 2 bays/1,000 sq ft (~70% of usable building footprint).
+> Yoshimura et al. (2022)
+> Cities journal (DOI 10.1016/j.cities.2021.103468): Spain card-payment study on pedestrianised retail sales.
+> Transport for London
+> TfL high-street audit (via road.cc): +40% monthly local spend by walkers/transit riders; +93% footfall.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 06/06 — `visit-more`
+### Slide 06/07 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/visit-more.png)
 - **3D / visual assets:** `public/img/carpark-2036.webp`, `public/img/map.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Car Park at kakilima-my.vercel.app/#carpark for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Car Park at kakilima-my.vercel.app/#carpark for more' with 3D previews.
 
 **On-slide text:**
 > VISIT KAKILIMA — CAR PARK FOR MORE
@@ -143,6 +146,20 @@ If edits are needed, update tools/instagram/posts/group_2.py and re-run `python3
 > Visit KakiLima — Car Park for more →
 > kakilima-my.vercel.app/#carpark
 > SAVE & SHARE ★
+
+### Slide 07/07 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/07-carparks-into-hangouts/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

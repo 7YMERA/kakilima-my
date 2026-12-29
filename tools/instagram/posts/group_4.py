@@ -4,7 +4,7 @@
   13: 40,000 ECRL Tickets, Made-in-Malaysia Trains, Recycling & Cost of Inaction
 """
 
-from helpers import ae, make_reference_slide, make_visit_slide
+from helpers import ae, make_promo_slide, make_reference_slide, make_visit_slide
 
 POSTS_4 = [
     # =========================================================================
@@ -278,6 +278,7 @@ Visit Nuclear Crash Course at kakilima-my.vercel.app/nuclear-101 to take the 7-q
                 ],
                 flap_text="NUCLEAR 101  ?",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -524,6 +525,7 @@ Visit Who’s In Charge at kakilima-my.vercel.app/who-decides and /tolls for mor
                 ],
                 flap_text="WHO DECIDES? →",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -795,6 +797,7 @@ Visit Is It Worth It at kakilima-my.vercel.app/worth-it to try the 2nd-car calcu
                 ],
                 flap_text="IS IT WORTH IT",
             ),
+            make_promo_slide(),
         ],
     },
 ]

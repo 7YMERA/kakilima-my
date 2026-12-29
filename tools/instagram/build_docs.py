@@ -172,11 +172,11 @@ def parse_manifesto_20() -> dict:
 
     return {
         "slug": "00-full-manifesto-20-slides",
-        "title": "Full KakiLima Manifesto (20-Slide Overview)",
+        "title": "Full KakiLima Manifesto (22-Slide Overview)",
         "topic_badge": "Full Manifesto",
         "url_path": "/",
         "page_name": "KakiLima",
-        "summary": "Complete 20-slide deep dive covering every section of KakiLima — Goals 1–3, wasted shade, PPRs & courtyard flats, street habits, OKU safety, KL–Klang BRT, road vs train receipts, one more lane, tolls, nuclear 101, governance, cost of inaction, and 3D explorer.",
+        "summary": "Complete 22-slide deep dive covering every section of KakiLima — Goals 1–3, wasted shade, PPRs & courtyard flats, street habits, OKU safety, KL–Klang BRT, road vs train receipts, one more lane, tolls, nuclear 101, governance, cost of inaction, boxed References, Visit CTA, and full-bleed KakiLima Promo End-Card.",
         "check_files": [
             "app/page.tsx",
             "app/about/page.tsx",
@@ -192,7 +192,7 @@ def parse_manifesto_20() -> dict:
         "sources": [
             (
                 "All Site Sources",
-                "Every figure across the 20-slide overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and topic docs 01–13.",
+                "Every figure across the overview links to primary sources documented in content/plan.ts, content/ways.ts, content/access.ts, content/ideas.ts, content/crash-course.ts, src/evidence.js, and topic docs 01–13.",
             ),
         ],
         "slides": slides,
@@ -271,7 +271,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update {gen_file} and re-run `{rerender_cmd}`.
 ```
@@ -318,10 +318,12 @@ def render_master_index(all_posts: list[dict]) -> str:
 
 All **{len(all_posts)} Instagram video-bundle & carousel posts ({total_slides} slides total, {total_videos} animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
 
+- **Standalone Full-Bleed KakiLima Promotional End-Card (`1080 × 1350`):** [`instagram-post-stories/kakilima-promo-card.png`](../instagram-post-stories/kakilima-promo-card.png)
+
 > [!IMPORTANT]
 > **Mandatory Reading Before Creating or Editing Any Post:**
 > 1. **[Owner’s Verbatim Prompts (`OWNER-PROMPTS-VERBATIM.md`)](instagram/OWNER-PROMPTS-VERBATIM.md)** — Every single user instruction preserved word-for-word so no agent ever loses context.
-> 2. **[Post Production Guidelines (`GUIDELINES.md`)](instagram/GUIDELINES.md)** — Motion specs, Apple emoji rule, mandatory Reference (`N-1`) & Visit (`N`) slides, and rendering pipeline.
+> 2. **[Post Production Guidelines (`GUIDELINES.md`)](instagram/GUIDELINES.md)** — Motion specs, Apple emoji rule, boxed Reference slide (`N-2`), Visit CTA (`N-1`), full-bleed KakiLima Promo End-Card (`N`), and rendering pipeline.
 > 3. **[Repo Privacy Guardrails (`AGENTS.md`)](../AGENTS.md)** — Non-negotiable privacy checklist.
 
 > [!CAUTION]
@@ -346,12 +348,12 @@ All **{len(all_posts)} Instagram video-bundle & carousel posts ({total_slides} s
 Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic doc (or the entire folder):
 
 - **Single-topic fact check:** *"Read `docs/instagram/GUIDELINES.md` and `docs/instagram/11-nuclear-and-clean-energy.md`, and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
-- **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, Reference/Visit slides, and factual accuracy against `app/` and `content/`."*
+- **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, 3-slide closing sequence, and factual accuracy against `app/` and `content/`."*
 - **Editing & re-rendering:**
   1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), or `tools/instagram/slides.html` (Post 00).
   2. Re-render PNGs (`0px` overflow verified), `1080 × 1350` MP4 videos, `400 × 500` preview GIFs, and Markdown docs:
      ```bash
-     python3 tools/instagram/render.py        # Rebuilds Post 00 (20-slide overview + hero MP4/GIF)
+     python3 tools/instagram/render.py        # Rebuilds Post 00 (22-slide overview + hero MP4/GIF)
      python3 tools/instagram/build_series.py  # Rebuilds Posts 01–13 (PNGs + MP4s + GIFs)
      python3 tools/instagram/build_docs.py    # Syncs docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
      ```
@@ -360,7 +362,10 @@ Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic
 
 When reviewing any doc in [`docs/instagram/`](instagram/):
 - [ ] **Privacy:** Zero mentions of Section 13 / Seksyen 13, author age, employers, or hypermarket brand.
-- [ ] **Mandatory Final 2 Pages:** Slide `N-1` is the **References & Sources** page; Slide `N` is the site-styled **`Visit [Page Name] · [URL] for more`** page.
+- [ ] **Mandatory Final 3 Pages:**
+  - `N-2 / N`: **References & Sources** with individual stacked boxes (yellow topic/source title on top, newline, details directly underneath inside each box).
+  - `N-1 / N`: Site-styled **`Visit [Page Name] · [URL] for more`** CTA slide.
+  - `N / N`: Full-bleed minimalist **KakiLima Promotional End-Card** (`promo-kakilima.png`, 4:5 Instagram ratio, centered logo + wordmark + URL badge + tagline + disclaimer, zero header/footer chrome).
 - [ ] **Motion & Media:** Every motion slide has both `videos/<name>.mp4` (for Instagram) and `gifs/<name>.gif` (embedded in docs), paced smoothly ("not too fast, not too slow").
 - [ ] **Apple Emoji Only:** Any emoji graphic rendered on slides comes from local Apple PNGs (`tools/instagram/emoji/`), never Linux Noto.
 - [ ] **Numbers & Sources:** Every stat matches the linked website source files; projections/estimates are clearly labelled.

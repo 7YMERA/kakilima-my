@@ -1,6 +1,6 @@
 # Three Street Habits That Work Anywhere
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/#habits  
 **Agent Review Doc:** [`docs/instagram/05-three-street-habits.md`](../../docs/instagram/05-three-street-habits.md)
 
@@ -52,5 +52,6 @@ Visit KakiLima at kakilima-my.vercel.app/#habits for more.
 3. **03-habit-2-continuous-curb.png** _(animated MP4 + GIF)_: Animated slow-pan slide of a continuous level sidewalk over an office driveway citing the UWE/Sustrans study 91.7% driver yield rate.
 4. **04-habit-3-30kmh-road.png** _(animated MP4 + GIF)_: Animated slow-pan slide of a narrow planter-bent 30 km/h Malaysian street citing WHO survival science and RM200k–300k slow school zone trials.
 5. **05-noise-hierarchy.png**: 6-step road noise reduction hierarchy citing US FHWA and WHO showing trees alone only cut 1–2 dB and must pair with lower speeds, quiet asphalt, electric buses, and a 1.2 m solid planted wall.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Three Street Habits post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Three Habits at kakilima-my.vercel.app/#habits for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Three Street Habits post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Three Habits at kakilima-my.vercel.app/#habits for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

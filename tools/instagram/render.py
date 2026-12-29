@@ -37,7 +37,9 @@ def start_server(directory: Path):
 
 
 def build_contact_sheet(paths: list[Path], out_path: Path):
-    cols, rows = 5, 4
+    import math
+    cols = 5
+    rows = math.ceil(len(paths) / cols)
     tw, th = 432, 540  # 40% scale of 1080x1350
     pad = 16
     sheet = Image.new("RGB", (cols * tw + (cols + 1) * pad, rows * th + (rows + 1) * pad), (17, 20, 24))
@@ -50,6 +52,8 @@ def build_contact_sheet(paths: list[Path], out_path: Path):
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for old in OUT_DIR.glob("*.png"):
+        old.unlink()
     httpd, port = start_server(REPO_ROOT)
     url = f"http://127.0.0.1:{port}/tools/instagram/slides.html"
     exported: list[Path] = []
@@ -87,7 +91,7 @@ def main():
                 el = slides.nth(i)
                 name = el.get_attribute("data-name") or f"slide-{i+1:02d}"
                 metrics = el.evaluate("""(node) => {
-                    const body = node.querySelector('.body');
+                    const body = node.querySelector('.body') || node;
                     const rect = node.getBoundingClientRect();
                     return {
                         slideW: Math.round(rect.width),

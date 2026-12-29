@@ -1,6 +1,6 @@
 # Goal 1: Own Lanes for Buses & Motorbikes
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/jalan-kita#goal-1  
 **Agent Review Doc:** [`docs/instagram/03-own-lanes-for-buses-and-motorbikes.md`](../../docs/instagram/03-own-lanes-for-buses-and-motorbikes.md)
 
@@ -55,5 +55,6 @@ Visit Drive My Bus at kakilima-my.vercel.app/3d/drive to feel the 2026 jam vs th
 3. **03-moving-street-lanes.png** _(animated MP4 + GIF)_: Animated 3D street video showing moving traffic across separated blue bus lane, yellow 50 km/h motorbike lane, and green bike track, citing PDRM & MIROS >60% motorbike fatality rate.
 4. **04-surge-vs-my50.png**: Yellow slide explaining why surge ride-hailing hits RM16 outside an LRT station while KL has ~1,390 Rapid buses against Anthony Loke's 3,000–5,000 bus requirement, vs the RM50 My50 monthly pass.
 5. **05-honest-tradeoff.png** _(animated MP4 + GIF)_: Side-by-side 2026 vs 2036 street render with slow motion pan explaining the honest trade-off: cars give up one outer lane each way, extra buses need drivers/depots, and lanes must come first.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Own Lanes · Goal 1 post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Drive My Bus & Jalan Kita at kakilima-my.vercel.app/3d/drive for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Own Lanes · Goal 1 post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Drive My Bus & Jalan Kita at kakilima-my.vercel.app/3d/drive for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

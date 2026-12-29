@@ -1,6 +1,6 @@
 # OKU Accessibility: Front Door to Train Seat, Zero Steps
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/oku-safety  
 **Agent Review Doc:** [`docs/instagram/06-oku-accessibility.md`](../../docs/instagram/06-oku-accessibility.md)
 
@@ -58,5 +58,6 @@ Visit OKU Safety at kakilima-my.vercel.app/oku-safety for the interactive scroll
 3. **03-what-every-link-needs.png**: Clear checklist of physical requirements for each of the 5 OKU links: two wheelchairs wide, covered drains, one main covered slope, audio arrival boards, and level train boarding.
 4. **04-copy-singapore.png**: Three proven initiatives from Singapore LTA and MOT: 200 km of sheltered walkways (400 m around MRTs), 1,008 Green Man+ tap crossings, and 77 footbridges retrofitted with lifts.
 5. **05-local-start-and-advocates.png**: Slide highlighting local progress in Selangor (LRT3 OKU audit; 87 km + 30 km paths) and crediting disabled Malaysian groups BEAT and OKU Rights Matter.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this OKU Accessibility post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit OKU Safety at kakilima-my.vercel.app/oku-safety for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this OKU Accessibility post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit OKU Safety at kakilima-my.vercel.app/oku-safety for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

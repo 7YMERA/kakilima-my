@@ -1,6 +1,6 @@
 # Use the Shade We Already Built: Station Cities, Under-LRT & Highways
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/jalan-kita#beams  
 **Agent Review Doc:** [`docs/instagram/10-land-use-shade-and-station-cities.md`](../../docs/instagram/10-land-use-shade-and-station-cities.md)
 
@@ -55,5 +55,6 @@ Visit Jalan Kita at kakilima-my.vercel.app/jalan-kita#beams for more!
 3. **03-four-real-cities.png**: Four real-world examples of using elevated transit shade: Xiamen 7.6 km sky bikeway (WEF), KLCC–Bukit Bintang 1.17 km walk, Miami 10-mile The Underline (designboom), and Penang Jelutong LRT pillars (Bernama).
 4. **04-under-highway-before-after.png** _(animated MP4 + GIF)_: Side-by-side moving showcase comparing 2026 gravel parking under DASH by the Klang River with 2036 futsal courts, playground, bike trail, and stepped flood-safe banks, plus honest engineering catches.
 5. **05-highway-transit-rule.png** _(animated MP4 + GIF)_: Animated pan of a highway with protected blue bus lanes and a median railway station, citing Perth's Mandurah Line and Selangor Exco Ng Sze Han opposing new tolled Federal Highway bids.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Land Use & Shade post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Wasted Shade at kakilima-my.vercel.app/jalan-kita#beams for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Land Use & Shade post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Wasted Shade at kakilima-my.vercel.app/jalan-kita#beams for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

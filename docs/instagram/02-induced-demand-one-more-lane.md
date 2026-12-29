@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `02-induced-demand-one-more-lane` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 2 animated MP4 + preview GIF) |
 | **Topic** | Induced Demand |
 | **Closing Visit Page** | `“Trains Lose Money”` (`https://kakilima-my.vercel.app/why-trains`) |
 | **Generator source** | [`tools/instagram/posts/group_1.py`](../../tools/instagram/posts/group_1.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3 tools/instagram/build_series.py --only 02 && python3 tools/instagram/build_docs.py`.
 ```
@@ -39,7 +39,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-cover-video`
+### Slide 01/08 — `01-cover-video`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `Induced Demand` · Theme: `t-night`
 - **Static PNG:** [01-cover-video.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/01-cover-video.png)
@@ -56,7 +56,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Why widening highways never beats congestion — from Houston’s 23-lane freeway to Malaysia’s RM1.7B NPE 2 right now.
 > ANIMATED · WATCH IT FILL UP
 
-### Slide 02/07 — `02-watch-one-more-lane`
+### Slide 02/08 — `02-watch-one-more-lane`
 
 - **Header:** `3D Simulation` · Pill: `Step by Step` · Theme: `t-asphalt`
 - **Static PNG:** [02-watch-one-more-lane.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/02-watch-one-more-lane.png)
@@ -73,7 +73,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > TIMELAPSE · ONE MORE LANE
 > Illustrative traffic model (cars react to each other; shows how induced demand works, not a forecast for one road).
 
-### Slide 03/07 — `03-peer-reviewed-studies`
+### Slide 03/08 — `03-peer-reviewed-studies`
 
 - **Header:** `Real Research` · Pill: `AER 2011 · Houston · UKM` · Theme: `t-white`
 - **Static PNG:** [03-peer-reviewed-studies.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/03-peer-reviewed-studies.png)
@@ -90,7 +90,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > EXPERTS WARN ABOUT KLANG VALLEY TOO
 > A UKM road researcher warned the Klang Valley faces permanent gridlock because every new highway invites new traffic. (Sinar Daily)
 
-### Slide 04/07 — `04-npe2-right-now`
+### Slide 04/08 — `04-npe2-right-now`
 
 - **Header:** `Happening Right Now` · Pill: `NPE 2 · RM1.7B` · Theme: `t-yellow`
 - **Static PNG:** [04-npe2-right-now.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/04-npe2-right-now.png)
@@ -107,7 +107,7 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > The same company expects 40,000 vehicles/day in Year 1, then +2–3% more every year. Even their own plan has it getting busier.
 > “I hope it works. I’d just like the next RM1.7 billion to move people — not only cars.”
 
-### Slide 05/07 — `05-just-trains-meme`
+### Slide 05/08 — `05-just-trains-meme`
 
 - **Header:** `Be Real For A Second` · Pill: `Dedicated Meme Page` · Theme: `t-white`
 - **Static PNG:** [05-just-trains-meme.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/05-just-trains-meme.png)
@@ -118,31 +118,37 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > “if only there was a road for self-driving cars that can bring many people at once and doesn’t have to experience traffic jams…”
 > my brother thats just trains
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `Induced Demand` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Induced Demand post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Induced Demand post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> Duranton & Turner (2011) “The Fundamental Law of Road Congestion”, American Economic Review, 101(6): 2616–2652.
-> Streetsblog USA (2015) Houston’s 23-lane Katy Freeway (US$2.8B): evening commute rose 47 min (2011) → 70 min (2014).
-> Sinar Daily UKM road researcher warns Klang Valley risks permanent traffic gridlock from induced traffic.
-> Malay Mail (Dec 2026) NPE 2: 27-month traffic diversion at Pantai Dalam / Pantai Sentral through 31 March 2029.
-> The Star (June 2026) NPE 2 RM1.7B elevated highway targeted for Oct 2029; builder’s 40% Jalan Bangsar claim.
-> The Edge (2026) Builder traffic forecast: 40,000 vehicles/day in Year 1, growing 2–3% annually.
+> Duranton & Turner (2011)
+> “The Fundamental Law of Road Congestion”, American Economic Review, 101(6): 2616–2652.
+> Streetsblog USA (2015)
+> Houston’s 23-lane Katy Freeway (US$2.8B): evening commute rose 47 min (2011) → 70 min (2014).
+> Sinar Daily
+> UKM road researcher warns Klang Valley risks permanent traffic gridlock from induced traffic.
+> Malay Mail (Dec 2026)
+> NPE 2: 27-month traffic diversion at Pantai Dalam / Pantai Sentral through 31 March 2029.
+> The Star (June 2026)
+> NPE 2 RM1.7B elevated highway targeted for Oct 2029; builder’s 40% Jalan Bangsar claim.
+> The Edge (2026)
+> Builder traffic forecast: 40,000 vehicles/day in Year 1, growing 2–3% annually.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/visit-more.png)
 - **3D / visual assets:** `public/img/highway-rule.webp`, `public/img/one-more-lane.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit “Trains Lose Money” at kakilima-my.vercel.app/why-trains for more' with 3D previews.
 
 **On-slide text:**
 > VISIT “TRAINS LOSE MONEY” FOR MORE
@@ -156,6 +162,20 @@ If edits are needed, update tools/instagram/posts/group_1.py and re-run `python3
 > Visit “Trains Lose Money” for more →
 > kakilima-my.vercel.app/why-trains
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/02-induced-demand-one-more-lane/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

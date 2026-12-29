@@ -4,7 +4,7 @@
   10: Land Use & Shade — Side-by-Side Moving "Use the Shade We Already Built" + Station Cities + Highway Rule
 """
 
-from helpers import ae, make_reference_slide, make_visit_slide
+from helpers import ae, make_promo_slide, make_reference_slide, make_visit_slide
 
 POSTS_3 = [
     # =========================================================================
@@ -225,6 +225,7 @@ Visit Jalan Kita at kakilima-my.vercel.app/jalan-kita#flats for more.
                 ],
                 flap_text="STACK THE CARS",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -411,6 +412,7 @@ Visit Courtyard Flats at kakilima-my.vercel.app/courtyard-flats to scrub the ful
                 ],
                 flap_text="COURTYARD  3D ",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -653,6 +655,7 @@ Visit Jalan Kita at kakilima-my.vercel.app/jalan-kita#beams for more!
                 ],
                 flap_text="USE THE SHADE!",
             ),
+            make_promo_slide(),
         ],
     },
 ]

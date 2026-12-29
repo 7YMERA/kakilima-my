@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `08-stack-the-cars-ppr-and-shoplots` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 3 animated MP4 + preview GIF) |
 | **Topic** | Stack the Cars |
 | **Closing Visit Page** | `Jalan Kita — Flats & Shop Lots` (`https://kakilima-my.vercel.app/jalan-kita#flats`) |
 | **Generator source** | [`tools/instagram/posts/group_3.py`](../../tools/instagram/posts/group_3.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3 tools/instagram/build_series.py --only 08 && python3 tools/instagram/build_docs.py`.
 ```
@@ -38,7 +38,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-drone-showcase-cover`
+### Slide 01/08 — `01-drone-showcase-cover`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `Drone Showcase` · Theme: `t-asphalt`
 - **Static PNG:** [01-drone-showcase-cover.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/01-drone-showcase-cover.png)
@@ -56,7 +56,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > DRONE SHOWCASE · PPRS & SHOP LOTS
 > Zero homes or shops knocked down. Reclaim the gravel lot & double-parked rows.
 
-### Slide 02/07 — `02-ppr-flats-moving`
+### Slide 02/08 — `02-ppr-flats-moving`
 
 - **Header:** `PPRs & Condos` · Pill: `2026 → 2036 Motion` · Theme: `t-white`
 - **Static PNG:** [02-ppr-flats-moving.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/02-ppr-flats-moving.png)
@@ -75,7 +75,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > One stacked garage with lifts, enough bays for real car counts, and a green roof park on top.
 > Playground, futsal, wakafs & shaded walks straight to the bus stop — plus a clear bomba & OKU lane.
 
-### Slide 03/07 — `03-why-ppr-garages-empty`
+### Slide 03/08 — `03-why-ppr-garages-empty`
 
 - **Header:** `Real Reporting` · Pill: `The Star (May 2026)` · Theme: `t-asphalt`
 - **Static PNG:** [03-why-ppr-garages-empty.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/03-why-ppr-garages-empty.png)
@@ -96,7 +96,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Behind on rent? Keep your bay while repaying in small instalments.
 > Day 1 it opens, plant the ground: kerbs & bollards replace gravel; tow abandoned wrecks first; 2nd/3rd cars pay full rate.
 
-### Slide 04/07 — `04-shoplots-moving`
+### Slide 04/08 — `04-shoplots-moving`
 
 - **Header:** `Malaysian Shop Lots` · Pill: `Seri Iskandar View` · Theme: `t-sky-pale`
 - **Static PNG:** [04-shoplots-moving.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/04-shoplots-moving.png)
@@ -115,7 +115,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > One stacked car park at the edge topped with solar panels — keep every shop lot intact.
 > Back lanes stay open for delivery vans; OKU bays stay right beside shops; bus stop & raised crossing out front.
 
-### Slide 05/07 — `05-weekend-trial-rollout`
+### Slide 05/08 — `05-weekend-trial-rollout`
 
 - **Header:** `Zero-Shock Rollout` · Pill: `4-Step Trial` · Theme: `t-yellow`
 - **Static PNG:** [05-weekend-trial-rollout.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/05-weekend-trial-rollout.png)
@@ -134,30 +134,35 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > 4. Only THEN plant mature trees & make permanent
 > Add playgrounds, stalls & a raised zebra straight to the bus stop.
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `Stack the Cars` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Stack the Cars post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Stack the Cars post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> The Star (May 2026) DBKL ~RM30M PPR car parks half-empty at RM60/mo; dropping to RM45 boosted uptake.
-> KPKT (Housing Ministry) PPR public housing monthly rent starts at RM124/month.
-> Eco-Business Singapore HDB public housing car parks built with green rooftop gardens since 2009.
-> EdgeProp Malaysia 2 parking bays per 1,000 sq ft rule makes parking ~70% as big as usable shop floor.
-> Yoshimura et al. (Cities 2022) Spain bank-card data study: pedestrianised streets tend to lift café & restaurant sales.
+> The Star (May 2026)
+> DBKL ~RM30M PPR car parks half-empty at RM60/mo; dropping to RM45 boosted uptake.
+> KPKT (Housing Ministry)
+> PPR public housing monthly rent starts at RM124/month.
+> Eco-Business
+> Singapore HDB public housing car parks built with green rooftop gardens since 2009.
+> EdgeProp Malaysia
+> 2 parking bays per 1,000 sq ft rule makes parking ~70% as big as usable shop floor.
+> Yoshimura et al. (Cities 2022)
+> Spain bank-card data study: pedestrianised streets tend to lift café & restaurant sales.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/visit-more.png)
 - **3D / visual assets:** `public/img/flats-2036.webp`, `public/img/shops-2036.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Flats & Shop Lots at kakilima-my.vercel.app/jalan-kita#flats for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Flats & Shop Lots at kakilima-my.vercel.app/jalan-kita#flats for more' with 3D previews.
 
 **On-slide text:**
 > VISIT JALAN KITA — FLATS & SHOP LOTS FOR MORE
@@ -171,6 +176,20 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Visit Jalan Kita — Flats & Shop Lots for more →
 > kakilima-my.vercel.app/jalan-kita#flats
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/08-stack-the-cars-ppr-and-shoplots/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `12-tolls-mlff-and-governance` |
-| **Slides** | 8 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
+| **Slides** | 9 (`1080 × 1350 px` PNG · 1 animated MP4 + preview GIF) |
 | **Topic** | Tolls & Governance |
 | **Closing Visit Page** | `Who’s In Charge? & Tolls` (`https://kakilima-my.vercel.app/who-decides`) |
 | **Generator source** | [`tools/instagram/posts/group_4.py`](../../tools/instagram/posts/group_4.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3 tools/instagram/build_series.py --only 12 && python3 tools/instagram/build_docs.py`.
 ```
@@ -38,7 +38,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/08 — `01-cover-tolls-video`
+### Slide 01/09 — `01-cover-tolls-video`
 
 - **Header:** `KakiLima · Deep Dive` · Pill: `Moving 3D Gantry` · Theme: `t-sky`
 - **Static PNG:** [01-cover-tolls-video.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/01-cover-tolls-video.png)
@@ -55,7 +55,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > The cameras already work. So why has MLFF stalled 20 years — and why does nobody own your trip from door to train?
 > LIVE 3D · CAMERAS UP · BOOTHS OUT
 
-### Slide 02/08 — `02-six-weeks-vs-20-years`
+### Slide 02/09 — `02-six-weeks-vs-20-years`
 
 - **Header:** `MLFF Timeline` · Pill: `6 Weeks vs 20 Years` · Theme: `t-white`
 - **Static PNG:** [02-six-weeks-vs-20-years.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/02-six-weeks-vs-20-years.png)
@@ -75,7 +75,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > 2025–2026
 > Ministry cites overlapping contracts & says highway firms must agree among themselves first (The Star, Sept 2026).
 
-### Slide 03/08 — `03-global-toll-studies`
+### Slide 03/09 — `03-global-toll-studies`
 
 - **Header:** `Global Proof & Fair Fixes` · Pill: `Safety & Privacy` · Theme: `t-blue`
 - **Static PNG:** [03-global-toll-studies.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/03-global-toll-studies.png)
@@ -99,7 +99,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > “Who pays RM3.46B?” Let each highway build its own under 1 national standard, 1 account & 1 deadline.
 > “Privacy & booth jobs?” Delete plate photos once paid (court order only) + retrain staff years ahead!
 
-### Slide 04/08 — `04-find-the-boss`
+### Slide 04/09 — `04-find-the-boss`
 
 - **Header:** `Who’s In Charge?` · Pill: `Broken Org Chart` · Theme: `t-asphalt`
 - **Static PNG:** [04-find-the-boss.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/04-find-the-boss.png)
@@ -115,7 +115,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Pavements & city bus lanesYour city or town council
 > Door-to-train tripNOBODY.
 
-### Slide 05/08 — `05-lrt3-rollercoaster`
+### Slide 05/09 — `05-lrt3-rollercoaster`
 
 - **Header:** `Case Study · LRT3` · Pill: `2015 → 2031` · Theme: `t-yellow`
 - **Static PNG:** [05-lrt3-rollercoaster.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/05-lrt3-rollercoaster.png)
@@ -137,7 +137,7 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Line opens June 2026 (RM21.93B total); the 5 stations built beside live tracks won’t be ready till ~2031.
 > Both sides can be right — cutting saved billions, and cutting deprived stations people needed. Signed 10-year transit shouldn’t flip-flop every election.
 
-### Slide 06/08 — `06-independent-commission`
+### Slide 06/09 — `06-independent-commission`
 
 - **Header:** `The Fix` · Pill: `6 Guardrails` · Theme: `t-white`
 - **Static PNG:** [06-independent-commission.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/06-independent-commission.png)
@@ -160,31 +160,37 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > 6. Cameras with privacy limits
 > Bus & toll cameras auto-fine encroachers; non-offender photos deleted same day.
 
-### Slide 07/08 — `references`
+### Slide 07/09 — `references`
 
 - **Header:** `References & Sources` · Pill: `Tolls & Governance` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Tolls & Governance post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Tolls & Governance post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> Malay Mail (2018 & 2026) Batu Tiga/Sg Rasau booths gone in <6 weeks; PLUS JustGo ANPR live on NSE (Aug 2026).
-> The Edge & The Star (2024–26) RM3.46B MLFF plan, 13 highway pushbacks, 20-year debate; MOF Inc. transit ownership.
-> Abuzwidah & Abdel-Aty (2015) UCF study: Florida barrier-free tolling cut toll-plaza crashes by ~76%.
-> AmCham / Harvard / WGAL Taiwan 319 gantries (−5–30 min); Mass Turnpike 1-weekend switch; PA US$229M unpaid toll audit.
-> Malay Mail / NST / Star (2026) LRT3 cost timeline RM9B → RM31.65B → RM16.63B → RM21.93B (5 stations ~2031).
-> FMT & Malay Mail (2017–25) SPAD flaws under PM's Dept; mobility commission governance reform.
+> Malay Mail (2018 & 2026)
+> Batu Tiga/Sg Rasau booths gone in <6 weeks; PLUS JustGo ANPR live on NSE (Aug 2026).
+> The Edge & The Star (2024–26)
+> RM3.46B MLFF plan, 13 highway pushbacks, 20-year debate; MOF Inc. transit ownership.
+> Abuzwidah & Abdel-Aty (2015)
+> UCF study: Florida barrier-free tolling cut toll-plaza crashes by ~76%.
+> AmCham / Harvard / WGAL
+> Taiwan 319 gantries (−5–30 min); Mass Turnpike 1-weekend switch; PA US$229M unpaid toll audit.
+> Malay Mail / NST / Star (2026)
+> LRT3 cost timeline RM9B → RM31.65B → RM16.63B → RM21.93B (5 stations ~2031).
+> FMT & Malay Mail (2017–25)
+> SPAD flaws under PM's Dept; mobility commission governance reform.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 08/08 — `visit-more`
+### Slide 08/09 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/visit-more.png)
 - **3D / visual assets:** `public/img/brt.webp`, `public/img/tolls.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Who’s In Charge? & Tolls at kakilima-my.vercel.app/who-decides for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Who’s In Charge? & Tolls at kakilima-my.vercel.app/who-decides for more' with 3D previews.
 
 **On-slide text:**
 > VISIT WHO’S IN CHARGE? & TOLLS FOR MORE
@@ -198,6 +204,20 @@ If edits are needed, update tools/instagram/posts/group_4.py and re-run `python3
 > Visit Who’s In Charge? & Tolls for more →
 > kakilima-my.vercel.app/who-decides
 > SAVE & SHARE ★
+
+### Slide 09/09 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/12-tolls-mlff-and-governance/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

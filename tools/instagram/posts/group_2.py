@@ -4,7 +4,7 @@
   07: Car Parks Into Places for People (Timelapse video transformation — NOT static side-by-side!)
 """
 
-from helpers import ae, make_reference_slide, make_visit_slide
+from helpers import ae, make_promo_slide, make_reference_slide, make_visit_slide
 
 POSTS_2 = [
     # =========================================================================
@@ -186,6 +186,7 @@ Visit KakiLima at kakilima-my.vercel.app/#habits for more.
                 ],
                 flap_text="THREE HABITS →",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -393,6 +394,7 @@ Visit OKU Safety at kakilima-my.vercel.app/oku-safety for the interactive scroll
                 ],
                 flap_text="OKU SAFETY  3D",
             ),
+            make_promo_slide(),
         ],
     },
 
@@ -549,6 +551,7 @@ Visit KakiLima at kakilima-my.vercel.app/#carpark to scrub the full timelapse & 
                 ],
                 flap_text="CAR PARKS → 3D",
             ),
+            make_promo_slide(),
         ],
     },
 ]

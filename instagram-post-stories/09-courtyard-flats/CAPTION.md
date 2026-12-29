@@ -1,6 +1,6 @@
 # Courtyard Flats: Every Kitchen Should Look Onto a Garden
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/courtyard-flats  
 **Agent Review Doc:** [`docs/instagram/09-courtyard-flats.md`](../../docs/instagram/09-courtyard-flats.md)
 
@@ -54,5 +54,6 @@ Visit Courtyard Flats at kakilima-my.vercel.app/courtyard-flats to scrub the ful
 3. **03-malaysian-by-laws.png** _(animated MP4 + GIF)_: Animated slow-pan render of courtyard flats explaining Sarawak Building By-Laws Section 182 permitting single-staircase blocks up to 12 m (~5 storeys), adapted with kaki lima shops, lifts, and bomba gap.
 4. **04-four-honest-catches.png**: Four honest catches of courtyard flats: fewer homes than 18-storey towers, lift maintenance cost per entry, courtyard acoustics, and opening bomba/parking on day one.
 5. **05-credit-where-due.png**: Dark credit slide thanking @mossfieldnotes and Alicia Pederson's Courtyard Urbanist for the original courtyard housing spark, adapted for Malaysian heat, rain, kaki lima, and lifts.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Courtyard Flats post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Courtyard Flats at kakilima-my.vercel.app/courtyard-flats for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Courtyard Flats post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Courtyard Flats at kakilima-my.vercel.app/courtyard-flats for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

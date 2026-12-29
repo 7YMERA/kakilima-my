@@ -1,6 +1,6 @@
 # Car Parks Into Places for People (Timelapse)
 
-**Format:** 6 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/#carpark  
 **Agent Review Doc:** [`docs/instagram/07-carparks-into-hangouts.md`](../../docs/instagram/07-carparks-into-hangouts.md)
 
@@ -51,5 +51,6 @@ Visit KakiLima at kakilima-my.vercel.app/#carpark to scrub the full timelapse & 
 2. **02-how-it-happens.png**: Breakdown of Goal 3: tax breaks for landowners who stack parking, curved cafés around a fountain garden, futsal/playground/pasar malam/outdoor cinema, and honest 2-minute walk trade-off.
 3. **03-70-percent-parking-rule.png**: Bold yellow data slide explaining Malaysia's 2 bays per 1,000 sq ft rule makes parking nearly 70% as big as the usable shop space inside (EdgeProp).
 4. **04-retail-sales-studies.png**: Two studies showing walkable streets help retail: Yoshimura et al. (Cities, 2022) Spain card-payment study and Transport for London (+40% monthly local shop spend, +93% foot traffic).
-5. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this Goal 3 · Car Parks post.
-6. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Car Park at kakilima-my.vercel.app/#carpark for more' with 3D previews.
+5. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Goal 3 · Car Parks post.
+6. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit KakiLima — Car Park at kakilima-my.vercel.app/#carpark for more' with 3D previews.
+7. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.

@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `10-land-use-shade-and-station-cities` |
-| **Slides** | 7 (`1080 × 1350 px` PNG · 4 animated MP4 + preview GIF) |
+| **Slides** | 8 (`1080 × 1350 px` PNG · 4 animated MP4 + preview GIF) |
 | **Topic** | Land Use & Shade |
 | **Closing Visit Page** | `Jalan Kita — Wasted Shade` (`https://kakilima-my.vercel.app/jalan-kita#beams`) |
 | **Generator source** | [`tools/instagram/posts/group_3.py`](../../tools/instagram/posts/group_3.py) |
@@ -24,7 +24,7 @@ Cross-check every slide against the site source files listed below:
 (1) Zero "Section 13" / "Seksyen 13" or other privacy leaks (use "Shah Alam" / "Shah Alam to KL" only),
 (2) Every statistic, date, and source matches the site files accurately,
 (3) Projections & examples are clearly labelled as such,
-(4) Second-to-last slide is a References page and final slide reads "Visit [Page] [Link] for more" in site styling,
+(4) Closing 3 slides follow the exact structure: N-2 = References & Sources (individual boxes: yellow title on top, newline, details below), N-1 = Visit [Page] [Link] for more in site styling, N = Full-bleed KakiLima promotional end-card (logo, wordmark, URL badge, tagline, disclaimer in 4:5),
 (5) Any emojis use Apple emoji PNGs (not Noto), and motion pacing is calm (not too fast, not too slow).
 If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3 tools/instagram/build_series.py --only 10 && python3 tools/instagram/build_docs.py`.
 ```
@@ -38,7 +38,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 
 ## Slide-by-Slide Copy Transcript & Animated Previews
 
-### Slide 01/07 — `01-use-shade-moving-side-by-side`
+### Slide 01/08 — `01-use-shade-moving-side-by-side`
 
 - **Header:** `Jalan Kita · Wasted Shade` · Pill: `Moving Side-by-Side` · Theme: `t-asphalt`
 - **Static PNG:** [01-use-shade-moving-side-by-side.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/01-use-shade-moving-side-by-side.png)
@@ -62,7 +62,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Keep the highway standing with a bus lane on top; put futsal, seats & stepped flood-safe Klang River paths below.
 > Proof: Toronto turned Gardiner parking into The Bentway.
 
-### Slide 02/07 — `02-station-cities-moving`
+### Slide 02/08 — `02-station-cities-moving`
 
 - **Header:** `Goal 2 · Land Use` · Pill: `800 m Walk Radius` · Theme: `t-sky-pale`
 - **Static PNG:** [02-station-cities-moving.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/02-station-cities-moving.png)
@@ -82,7 +82,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Grand tropical stations: shade roofs, heritage arches, plazas & step-free bus/bike hubs at the door.
 > Honest Trade-Off Station car parks shrink — more people arrive by feeder bus, bicycle, or shaded walk.
 
-### Slide 03/07 — `03-four-real-cities`
+### Slide 03/08 — `03-four-real-cities`
 
 - **Header:** `Global & Local Proofs` · Pill: `4 Real Cities` · Theme: `t-blue`
 - **Static PNG:** [03-four-real-cities.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/03-four-real-cities.png)
@@ -109,7 +109,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Jelutong’s bike path is shut till Oct 2029 for Mutiara LRT pillars — reopen it right underneath the shaded track!
 > Bernama
 
-### Slide 04/07 — `04-under-highway-before-after`
+### Slide 04/08 — `04-under-highway-before-after`
 
 - **Header:** `Under The Highway` · Pill: `DASH · Klang River` · Theme: `t-white`
 - **Static PNG:** [04-under-highway-before-after.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/04-under-highway-before-after.png)
@@ -127,7 +127,7 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > 2036 · RIVER PARK
 > Engineering & Upkeep Old LRT beams need load checks (some need own columns); under-highway parks need real lighting, flood drainage & yearly cleaning budgets — and ground zebras stay open!
 
-### Slide 05/07 — `05-highway-transit-rule`
+### Slide 05/08 — `05-highway-transit-rule`
 
 - **Header:** `The Highway Rule` · Pill: `No Transit, No Approval` · Theme: `t-yellow`
 - **Static PNG:** [05-highway-transit-rule.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/05-highway-transit-rule.png)
@@ -147,31 +147,37 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > MATTERS RIGHT NOW
 > Nov 2026: Selangor Exco Ng Sze Han opposed new Federal Highway toll bids, backing BRT instead (FMT).
 
-### Slide 06/07 — `references`
+### Slide 06/08 — `references`
 
 - **Header:** `References & Sources` · Pill: `Land Use & Shade` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/references.png)
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Reference page listing all primary studies, government figures, and news articles cited in this Land Use & Shade post.
+- **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Land Use & Shade post.
 
 **On-slide text:**
 > CHECK THE RECEIPTS · Public Sources & Peer-Reviewed Studies
 > References & primary sources
 > Don’t take my word for it — every number in this post comes from public data or published research:
-> World Economic Forum (2017) Xiamen 7.6 km elevated sky bikeway hung directly beneath its elevated BRT line.
-> Discover ASR KLCC to Pavilion Bukit Bintang 1.17 km covered elevated walkway.
-> designboom (2021) Miami’s 10-mile The Underline linear park and trail underneath elevated Metrorail.
-> Bernama Penang Jelutong coastal cycling path closed until Oct 2029 for Mutiara LRT pillars.
-> Wikipedia Toronto’s The Bentway under Gardiner Expressway; Perth’s Mandurah Line on Kwinana Freeway.
-> FMT & CJ.my (Nov 2026) Selangor Exco Ng Sze Han opposed new Federal Highway tolled roads, backing BRT.
+> World Economic Forum (2017)
+> Xiamen 7.6 km elevated sky bikeway hung directly beneath its elevated BRT line.
+> Discover ASR
+> KLCC to Pavilion Bukit Bintang 1.17 km covered elevated walkway.
+> designboom (2021)
+> Miami’s 10-mile The Underline linear park and trail underneath elevated Metrorail.
+> Bernama
+> Penang Jelutong coastal cycling path closed until Oct 2029 for Mutiara LRT pillars.
+> Wikipedia
+> Toronto’s The Bentway under Gardiner Expressway; Perth’s Mandurah Line on Kwinana Freeway.
+> FMT & CJ.my (Nov 2026)
+> Selangor Exco Ng Sze Han opposed new Federal Highway tolled roads, backing BRT.
 > Every clickable URL & full calculation is linked live on kakilima-my.vercel.app. Projections & examples are labelled as such.
 
-### Slide 07/07 — `visit-more`
+### Slide 07/08 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/visit-more.png)
 - **3D / visual assets:** `public/img/beams-2036.webp`, `public/img/play.webp`
-- **Alt text:** Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Wasted Shade at kakilima-my.vercel.app/jalan-kita#beams for more' with 3D previews.
+- **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Jalan Kita — Wasted Shade at kakilima-my.vercel.app/jalan-kita#beams for more' with 3D previews.
 
 **On-slide text:**
 > VISIT JALAN KITA — WASTED SHADE FOR MORE
@@ -185,6 +191,20 @@ If edits are needed, update tools/instagram/posts/group_3.py and re-run `python3
 > Visit Jalan Kita — Wasted Shade for more →
 > kakilima-my.vercel.app/jalan-kita#beams
 > SAVE & SHARE ★
+
+### Slide 08/08 — `promo-kakilima`
+
+- **Header:** `KakiLima` · Pill: `Promotional End-Card` · Theme: `t-yellow`
+- **Static PNG:** [promo-kakilima.png](../../instagram-post-stories/10-land-use-shade-and-station-cities/slides/promo-kakilima.png)
+- **3D / visual assets:** _Typography / vector SVG only_
+- **Alt text:** Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
+
+**On-slide text:**
+> KakiLima
+> kakilima-my.vercel.app
+> Streets Malaysia could have. Dreamed up by Alif Najmi.
+> Lintas dengan selamat dan tak harapkan nasib.
+> Independent concepts, not Prasarana, MRT Corp, KTMB, DBKL or government projects. Personal manifesto with public sources & 3D scenes · Nothing gets torn down.
 
 ---
 

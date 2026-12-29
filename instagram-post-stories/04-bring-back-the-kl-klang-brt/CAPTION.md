@@ -1,6 +1,6 @@
 # Bring Back the KL–Klang BRT
 
-**Format:** 7 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
+**Format:** 8 slides · `1080 × 1350 px` (4:5 Instagram portrait PNG + 30fps H.264 MP4)  
 **Website page:** https://kakilima-my.vercel.app/bring-back-brt  
 **Agent Review Doc:** [`docs/instagram/04-bring-back-the-kl-klang-brt.md`](../../docs/instagram/04-bring-back-the-kl-klang-brt.md)
 
@@ -53,5 +53,6 @@ Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt and walk insid
 3. **03-federal-highway-timelapse.png** _(animated MP4 + GIF)_: Paced 3D timelapse video showing the Federal Highway transformed with a protected median BRT lane, motorbike lane, and bike track without demolishing a single building.
 4. **04-only-4-shared-stops.png**: Route diagram of the cancelled BRT Federal Line showing it met LRT3 at only 4 stops (Stadium Shah Alam, SIRIM, UiTM, Klang), rebutting the 2017 overlap excuse.
 5. **05-guard-the-lane.png**: Timeline from 1980s to 2026 proving KL bus lanes fade without enforcement, highlighting the 2025 camera test catching 1,300+ encroachers while DBKL fined only 23 drivers.
-6. **references.png**: Reference page listing all primary studies, government figures, and news articles cited in this KL–Klang BRT post.
-7. **visit-more.png**: Closing slide in KakiLima's highway-blue and yellow site theme reading 'Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt for more' with 3D previews.
+6. **references.png**: Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this KL–Klang BRT post.
+7. **visit-more.png**: Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt for more' with 3D previews.
+8. **promo-kakilima.png**: Full-bleed KakiLima yellow promotional poster in 4:5 Instagram ratio featuring the centered KakiLima lane logo, bold KakiLima wordmark, cobalt road-sign badge reading kakilima-my.vercel.app, tagline 'Streets Malaysia could have. Dreamed up by Alif Najmi.', and independent concepts disclaimer.
