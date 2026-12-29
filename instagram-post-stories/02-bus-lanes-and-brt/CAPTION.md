@@ -12,7 +12,7 @@
 ```text
 A bus stuck behind cars is just a bigger car. 🚌🛣️
 
-My 18 km commute from Section 13, Shah Alam takes 60 to 90 minutes by bus (12–18 km/h — literally bicycle speed). Give that same express bus its own protected lane + signal priority (ITDP & NACTO benchmarks), and it drops to ~40 minutes — giving commuters ~270 hours (11.2 full days!) back every year.
+My 18 km commute from Shah Alam to KL takes 60 to 90 minutes by bus (12–18 km/h — literally bicycle speed). Give that same express bus its own protected lane + signal priority (ITDP & NACTO benchmarks), and it drops to ~40 minutes — giving commuters ~270 hours (11.2 full days!) back every year.
 
 Swipe for the full breakdown & real articles behind it:
 • About 60% of Klang Valley homes sit 1–3 km from a rail station (The Star, 2022). Too hot to walk, so people drive.

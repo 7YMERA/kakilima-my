@@ -12,7 +12,7 @@ POSTS_B = [
         "summary": "Hypermarket car parks turned into cafés, futsal & pasar malam, the Malaysian 2-bays-per-1,000-sq-ft parking rule (70% as big as the shop!), Yoshimura et al. (Cities 2022) Spain sales study, and Transport for London +40% local spend study.",
         "caption": """Same hypermarket. Same shop lots. Zero buildings torn down. Just a front yard you actually want to stay in. ☕⚽🌳
 
-Near my home in Section 13, Shah Alam sits a hypermarket with a surface car park the size of an entire neighbourhood — baking in the sun, mostly empty, and nobody goes there unless they’re shopping.
+Near my home in Shah Alam sits a hypermarket with a surface car park the size of an entire neighbourhood — baking in the sun, mostly empty, and nobody goes there unless they’re shopping.
 
 And look at Malaysian shop lots from above (like Seri Iskandar): a common rule requires 2 parking bays per 1,000 sq ft of shop or office — making the parking almost 70% as big as the usable space inside the building (EdgeProp)!
 
@@ -56,7 +56,7 @@ Watch the 3D hypermarket transformation at kakilima-my.vercel.app/#carpark (link
             {
                 "name": "02-hypermarket-before-after",
                 "theme": "t-white",
-                "lockup": "Section 13, Shah Alam",
+                "lockup": "Shah Alam",
                 "pill": "2026 → 2036",
                 "alt": "Before and after 2026 empty hypermarket tarmac vs 2036 stacked parking building, curved cafés around a fountain garden, futsal court, pasar malam, and outdoor cinema.",
                 "html": """
@@ -209,7 +209,7 @@ Watch the 3D hypermarket transformation at kakilima-my.vercel.app/#carpark (link
                 "theme": "t-night",
                 "lockup": "KakiLima",
                 "pill": "Watch in 3D",
-                "alt": "Closing slide inviting readers to watch the hypermarket car park turn into a hangout and explore Section 13 on the 3D map at kakilima-my.vercel.app/#carpark.",
+                "alt": "Closing slide inviting readers to watch the hypermarket car park turn into a hangout and explore Shah Alam on the 3D map at kakilima-my.vercel.app/#carpark.",
                 "html": """
                   <div class="road-sign-yellow" style="padding: 34px 38px;">
                     <h2 class="h-xl">You can’t stop for a kopi at 90 km/h.</h2>

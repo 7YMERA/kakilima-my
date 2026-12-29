@@ -89,7 +89,7 @@ export const goals: Goal[] = [
     cost: "You’d park in a shaded building a two-minute walk away, not right outside the shutter.",
     quote: {
       text: "Near my home there’s a hypermarket with a car park the size of a neighbourhood. Most of it sits empty, and nobody goes there unless they’re shopping.",
-      place: "Section 13, Shah Alam",
+      place: "Shah Alam",
     },
     before: "/img/carpark-2026.webp",
     after: "/img/carpark-2036.webp",

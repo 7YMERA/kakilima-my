@@ -7,7 +7,7 @@
  * Commute Race, Decade Build (2026 -> 2036), and Take Action tab.
  *
  * Strictly enforces Section 3 & 5 non-negotiables:
- *   - Privacy: Section 13, Shah Alam only; no author age; no employer, client,
+ *   - Privacy: Shah Alam / Shah Alam to KL ONLY (NEVER mention Section 13 or Seksyen 13); no author age; no employer, client,
  *     or colleague names; no hypermarket brand names; no bus route numbers;
  *     no GitHub repo links; no AI model names.
  *   - Palette: RapidKL Cobalt (#0047AB), Signal Red (#D92332), Tropical Emerald
@@ -25,8 +25,8 @@
 export const DISTRICTS = [
   {
     id: 'section-13',
-    name: 'Section 13, Shah Alam',
-    shortName: 'Section 13',
+    name: 'Shah Alam',
+    shortName: 'Shah Alam',
     malayTag: 'Permulaan pagi · 7:40 a.m.',
     subtitle: 'Where the morning starts',
     badgeColor: '#0047AB',
@@ -47,7 +47,7 @@ export const DISTRICTS = [
       safety: '30 km/h raised zebras & separated bike lanes'
     },
     fieldNote: {
-      place: 'Car park near home · Section 13',
+      place: 'Car park near home · Shah Alam',
       quote:
         '“Near my home there’s a hypermarket with a car park the size of a neighbourhood. Most of it sits empty, and nobody goes there unless they’re shopping.”'
     },
@@ -425,7 +425,7 @@ export const PLAN_CHAPTERS = [
       { label: 'Reclaimed land', value: 'Shared park', sub: 'Futsal, wakaf & pasar malam' }
     ],
     fieldNote: {
-      place: 'Car park near home · Section 13',
+      place: 'Car park near home · Shah Alam',
       quote:
         '“Near my home there’s a hypermarket with a car park the size of a neighbourhood. Most of it sits empty, and nobody goes there unless they’re shopping.”'
     },
@@ -496,7 +496,7 @@ export const PLAN_CHAPTERS = [
       'dreamTransit'
     ],
     promiseIntro:
-      'I’m Alif, a commuter from Section 13, Shah Alam. I’m not a politician yet. Here’s my honest path.',
+      'I’m Alif, a commuter from Shah Alam to KL. I’m not a politician yet. Here’s my honest path.',
     promiseSteps: [
       {
         span: '2026–2027 · Learn the system',

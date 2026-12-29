@@ -140,7 +140,7 @@ async function suiteDialogs() {
     ok('nothing covers the map', await clear(p));
     for (const b of ['#ride', '#next', '[data-mode=under]', '#in']) ok(`${b} can be tapped`, await tapped(p, b));
     await p.click('label:has([name=year][value="1"])'); ok('2036 changes the words and the link', p.url().includes('year=2036') && (await p.textContent('#text')).startsWith('Same valley'));
-    await p.click('#next'); ok('next goes to Section 13', (await p.textContent('#title')).startsWith('Section 13'));
+    await p.click('#next'); ok('next goes to Shah Alam', (await p.textContent('#title')).startsWith('Shah Alam'));
     if (w < 860) { await p.click('#fixes-btn'); ok('the fixes open', await p.isVisible('#tiles')); }
     await p.click('.tile'); ok('a fix switches off', (await p.getAttribute('.tile', 'aria-pressed')) === 'false' && await p.evaluate(() => !window.VALLEY.engine.getLayers().busLane));
     if (w < 860) await p.click('#fixes-btn');

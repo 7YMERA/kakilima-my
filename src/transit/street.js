@@ -76,7 +76,7 @@ export function createCyclist({ rider = true, frame = 'emerald' } = {}) {
 
 /* ---------- Street with island bus stop, bus lane and swinging motorbike lane ---------- */
 
-export function createBusLaneStop({ length = 90, line = 'BUS', name = 'Section 13' } = {}) {
+export function createBusLaneStop({ length = 90, line = 'BUS', name = 'Shah Alam' } = {}) {
   const P = new Parts(); const h = length / 2;
   P.box(length, 0.2, 7, 'asphalt', 0, -0.1, 9.9);                                // two car lanes (z 6.4..13.4)
   P.box(length, 0.2, 3.8, 'cobalt', 0, -0.1, 4.2);                               // bus lane (z 2.3..6.1)
@@ -200,7 +200,7 @@ export function createViaduct({ spans = 4, span = 24, line = 'LRT', deckY = 8 } 
   return g;
 }
 
-export function createViaductStation({ name = 'Stesen Section 13', line = 'LRT', deckY = 8, length = 48 } = {}) {
+export function createViaductStation({ name = 'Stesen Shah Alam', line = 'LRT', deckY = 8, length = 48 } = {}) {
   const v = createViaduct({ spans: 2, span: length / 2, line, deckY });
   // widen look: island platform between the tracks
   const P = new Parts();

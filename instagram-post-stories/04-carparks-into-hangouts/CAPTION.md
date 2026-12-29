@@ -12,7 +12,7 @@
 ```text
 Same hypermarket. Same shop lots. Zero buildings torn down. Just a front yard you actually want to stay in. ☕⚽🌳
 
-Near my home in Section 13, Shah Alam sits a hypermarket with a surface car park the size of an entire neighbourhood — baking in the sun, mostly empty, and nobody goes there unless they’re shopping.
+Near my home in Shah Alam sits a hypermarket with a surface car park the size of an entire neighbourhood — baking in the sun, mostly empty, and nobody goes there unless they’re shopping.
 
 And look at Malaysian shop lots from above (like Seri Iskandar): a common rule requires 2 parking bays per 1,000 sq ft of shop or office — making the parking almost 70% as big as the usable space inside the building (EdgeProp)!
 
@@ -45,4 +45,4 @@ Watch the 3D hypermarket transformation at kakilima-my.vercel.app/#carpark (link
 4. **04-parking-minimums-study.png**: Bold yellow data slide explaining Malaysia's common parking rule of 2 bays per 1,000 sq ft, making parking nearly 70% as big as usable building space (EdgeProp).
 5. **05-do-shops-lose-sales-study.png**: Two peer-reviewed and agency retail studies: Yoshimura et al. (Cities, 2022) Spanish card-payment study and Transport for London finding walkers spend 40% more per month and +93% foot traffic.
 6. **06-how-to-trial-fairly.png**: Four-step rollout plan to win over shop owners: build stacked edge parking first, close one street on weekends, count real footfall and sales, then make permanent.
-7. **07-cta.png**: Closing slide inviting readers to watch the hypermarket car park turn into a hangout and explore Section 13 on the 3D map at kakilima-my.vercel.app/#carpark.
+7. **07-cta.png**: Closing slide inviting readers to watch the hypermarket car park turn into a hangout and explore Shah Alam on the 3D map at kakilima-my.vercel.app/#carpark.

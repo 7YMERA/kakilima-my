@@ -2,6 +2,12 @@
 
 Next.js for the pages, Vite and Three.js for the 3D ones, Blender for the pictures. There are no environment variables, accounts or database.
 
+## Privacy rules (STERN — non-negotiable)
+
+- **NEVER mention "Section 13" or "Seksyen 13"** anywhere in copy, 3D labels, bus/station signs, alt text, captions, or Instagram slides. **Always use "Shah Alam" or "Shah Alam to KL" only.**
+- Never mention the author's age (use years only).
+- Never name employers, clients, colleagues, or the hypermarket brand from Goal 3.
+
 ## Commands
 
 | Command | What it does |

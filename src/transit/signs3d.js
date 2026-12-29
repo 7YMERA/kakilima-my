@@ -58,7 +58,7 @@ export function createWayfindingSign({ rows = [{ text: 'LRT platforms', line: 'L
 }
 
 /** Slim bus stop totem with route badges and a live board that can be updated: g.userData.kit.update(rows). */
-export function createStopTotem({ name = 'Section 13', code = 'SA 4021', routes = ['BUS', 'BRT'], rows } = {}) {
+export function createStopTotem({ name = 'Shah Alam', code = 'SA 4021', routes = ['BUS', 'BRT'], rows } = {}) {
   const P = new Parts();
   P.rbox(0.8, 0.15, 0.8, 0.03, 'concrete', 0, 0.08, 0);
   P.rbox(0.62, 3.3, 0.18, 0.05, 'cobalt', 0, 1.8, 0);

@@ -114,7 +114,7 @@ export const MAP_LAYERS = [
 export const MAP_PLACES = [
   {
     id: 'section-13',
-    name: 'Section 13, Shah Alam',
+    name: 'Shah Alam',
     malayTag: 'Permulaan pagi · 7:40 a.m.',
     district: 'Shah Alam South',
     storyId: 'opening',
@@ -130,8 +130,8 @@ export const MAP_PLACES = [
       sourceId: 'audit'
     },
     fieldNote: '“You can add a bus every second, but if it still shares congestion with cars, what’s the point?”',
-    easterEgg: 'Look south along the horizon at dusk to spot the Blue Mosque silhouette anchoring Section 13.',
-    keywords: ['shah alam', 'section 13', 'seksyen 13', 'start', 'morning', 'jam', 'bus', 'blue mosque']
+    easterEgg: 'Look south along the horizon at dusk to spot the Blue Mosque silhouette anchoring Shah Alam.',
+    keywords: ['shah alam', 'start', 'morning', 'jam', 'bus', 'blue mosque']
   },
   {
     id: 'federal-corridor',
@@ -339,7 +339,7 @@ export const MAP_PLACES = [
     before2026: 'Smog-dulled entry into the city where every commuter funnel chokes into gridlock before reaching the skyline.',
     after2036: 'Crisp blue skies, greened highway decks, free-flowing cobalt bus spine, and Merdeka 118, Menara KL, KLCC and TRX shining on the horizon.',
     metrics: {
-      time: '18 km corridor end-point from Section 13',
+      time: '18 km corridor corridor from Shah Alam to KL',
       safety: 'Grade-separated LRT + lift footbridges',
       noise: 'Cleaner, calmer urban gateway',
       shade: 'Shaded destination plazas & station links',
@@ -776,7 +776,7 @@ export const MAP_DISCOVERIES = [
     id: 'blue-mosque',
     title: 'Shah Alam Blue Mosque Horizon',
     malayTag: 'Masjid Sultan Salahuddin Abdul Aziz',
-    hint: 'Look south from Section 13 along the Shah Alam skyline.',
+    hint: 'Look south from Shah Alam along the Shah Alam skyline.',
     story: 'Anchoring the southern end of the corridor, the cobalt dome and four minarets ground the 18 km commute in real Malaysian geography.',
     camera: { x: -4, z: 162, dist: 96, yaw: 3.14, pitch: 0.28 },
     worldPos: [0, 12, 410],

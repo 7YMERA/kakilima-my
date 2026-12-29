@@ -27,10 +27,10 @@ This is for a Claude project that works on two repos in parallel. Read this file
 
 ## 2. Owner rules (both repos, non-negotiable)
 
-- **Privacy:**
+- **Privacy (STERN — NEVER VIOLATE):**
   - Never mention age; use years only.
   - No employer, client or colleague names.
-  - Residence only as "Section 13, Shah Alam".
+  - **NEVER mention "Section 13" or "Seksyen 13"** anywhere. Always refer to the location only as **"Shah Alam"** or the commute as **"Shah Alam to KL"**.
   - No GitHub source links in the UI.
   - Don't name the hypermarket brand from his Goal 3 story.
 - **English by default.** Malay terms are fine where natural (kaki lima, jalan-jalan, wakaf, pasar malam, Stesen).

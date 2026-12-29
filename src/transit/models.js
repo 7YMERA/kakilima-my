@@ -230,7 +230,7 @@ export function createTrack({ length = 120, ballast = true } = {}) {
 
 /* ---------- Bus stop, floating island shelter (local +Z faces the bus lane) ---------- */
 
-export function createBusStop({ line = 'BUS', name = 'Section 13', rows } = {}) {
+export function createBusStop({ line = 'BUS', name = 'Shah Alam', rows } = {}) {
   const P = new Parts();
   const L = line in LINES ? line : 'BUS';
   P.rbox(11, 0.3, 3.4, 0.08, 'concrete', 0, 0.15, 0);                           // island
@@ -258,7 +258,7 @@ export function createBusStop({ line = 'BUS', name = 'Section 13', rows } = {}) 
   const g = P.build();
   // live board (two faces on a post) and roundel glyph
   const board = labelTexture(() => {}, 256, 160);
-  const rowsDefault = rows || [{ line: L, to: 'KL Sentral', min: 3 }, { line: L, to: 'Section 13', min: 9 }];
+  const rowsDefault = rows || [{ line: L, to: 'KL Sentral', min: 3 }, { line: L, to: 'Shah Alam', min: 9 }];
   const draw = (rs) => {
     board.userData.draw = (c, w, h) => {
       c.fillStyle = '#0a1218'; c.fillRect(0, 0, w, h);
@@ -288,7 +288,7 @@ export function createBusStop({ line = 'BUS', name = 'Section 13', rows } = {}) 
 
 /* ---------- Grand station: tropical umbrella roof + white heritage arcade ---------- */
 
-export function createStation({ name = 'Stesen Section 13', line = 'LRT' } = {}) {
+export function createStation({ name = 'Stesen Shah Alam', line = 'LRT' } = {}) {
   const P = new Parts();
   const L = line in LINES ? line : 'LRT';
   P.rbox(34, 0.5, 12, 0.1, 'concrete', 0, 0.25, 0);

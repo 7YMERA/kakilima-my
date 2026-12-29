@@ -9,7 +9,7 @@ All 20 slides are exported at **1080 × 1350 px (4:5 portrait)** in `instagram-p
 ```text
 What if I had 10 years to fix Malaysian streets? 🚌🚆🌳
 
-Getting to work from Section 13, Shah Alam takes me 60 to 90 minutes for 18 km — not because the bus is slow, but because it sits in the exact same jam as every car.
+Getting to work from Shah Alam to KL takes me 60 to 90 minutes for 18 km — not because the bus is slow, but because it sits in the exact same jam as every car.
 
 So I built KakiLima (kakilima-my.vercel.app) — a 10-year manifesto in interactive 3D, with every number checked against public sources and every honest trade-off laid out. Swipe through all 20 slides for the full deep dive:
 

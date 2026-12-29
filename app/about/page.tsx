@@ -11,7 +11,7 @@ export default function AboutPage() {
     <div className="shell pt-12 pb-24">
       <h1 className="max-w-3xl text-h1">I want to cross the road and feel safe, not lucky</h1>
       <div className="mt-8 grid max-w-2xl gap-5 text-lead">
-        <p>I’m Alif Najmi. I take the bus from Section 13, Shah Alam, and most of what’s on this site started as something I saw on the way.</p>
+        <p>I’m Alif Najmi. I take the bus from Shah Alam to KL, and most of what’s on this site started as something I saw on the way.</p>
         <p>
           A <strong>kaki lima</strong> is the five-foot walkway in front of Malaysian shophouses: covered, shared, and meant for people on foot. Too often it’s
           broken, blocked or missing. That’s where the name comes from.

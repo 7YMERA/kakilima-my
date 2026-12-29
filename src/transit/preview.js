@@ -9,10 +9,10 @@ const $ = (s) => document.querySelector(s);
 $('#icons').innerHTML = ICON_NAMES.map((n) => `<div>${icon(n, { size: 40 })}${n}</div>`).join('');
 $('#badges').innerHTML = Object.keys(LINES).map((k) => lineBadge(k, { size: 'lg' })).join('');
 $('#hero-badges').innerHTML = ['BUS', 'BRT', 'LRT', 'MRT'].map((k) => lineBadge(k)).join('');
-$('#pins').innerHTML = stopMarker('bus', { label: 'Section 13', line: 'BUS' }) + stopMarker('rail', { label: 'Stesen LRT' }) + stopMarker('hub', { label: 'KL Sentral', active: true }) + stopMarker('you', { label: 'You', line: 'BRT' });
+$('#pins').innerHTML = stopMarker('bus', { label: 'Shah Alam', line: 'BUS' }) + stopMarker('rail', { label: 'Stesen LRT' }) + stopMarker('hub', { label: 'KL Sentral', active: true }) + stopMarker('you', { label: 'You', line: 'BRT' });
 $('#trip').innerHTML = tripChips([{ mode: 'walk', min: 4 }, { mode: 'bus', min: 14 }, { mode: 'train', min: 18 }, { mode: 'bike', min: 6 }]);
-$('#route').innerHTML = routeStrip('BUS', [{ name: 'Section 13' }, { name: 'Stadium Shah Alam' }, { name: 'Subang Jaya', hub: true }, { name: 'Bangsar' }, { name: 'KL Sentral', hub: true }], { at: 2 });
-$('#board').innerHTML = arrivalBoard('Section 13', [{ line: 'BUS', to: 'KL Sentral', min: 1 }, { line: 'BRT', to: 'Subang Jaya', min: 4 }, { line: 'T1', to: 'Shah Alam LRT', min: 11 }]);
+$('#route').innerHTML = routeStrip('BUS', [{ name: 'Shah Alam' }, { name: 'Stadium Shah Alam' }, { name: 'Subang Jaya', hub: true }, { name: 'Bangsar' }, { name: 'KL Sentral', hub: true }], { at: 2 });
+$('#board').innerHTML = arrivalBoard('Shah Alam', [{ line: 'BUS', to: 'KL Sentral', min: 1 }, { line: 'BRT', to: 'Subang Jaya', min: 4 }, { line: 'T1', to: 'Shah Alam LRT', min: 11 }]);
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const still = new URLSearchParams(location.search).has('still');
@@ -30,7 +30,7 @@ function stage(canvas, { fov = 32, bg = null } = {}) {
 }
 
 const defs = {
-  stop: () => createBusStop({ name: 'Section 13' }),
+  stop: () => createBusStop({ name: 'Shah Alam' }),
   bus: () => createBus(),
   train: () => createTrain({ cars: 2 }),
   station: () => createStation(),
@@ -64,7 +64,7 @@ const H = hero.scene; H.fog = new THREE.Fog(0xe4eff9, 90, 240);
 const road = new THREE.Mesh(new THREE.PlaneGeometry(400, 30), new THREE.MeshStandardMaterial({ color: 0x3d484e, roughness: 1 })); road.rotation.x = -Math.PI / 2; road.position.z = 6; H.add(road);
 const lane = new THREE.Mesh(new THREE.PlaneGeometry(400, 4.2), new THREE.MeshStandardMaterial({ color: 0x0047AB, roughness: 0.8 })); lane.rotation.x = -Math.PI / 2; lane.position.set(0, 0.02, 5.2); H.add(lane);
 const grass = new THREE.Mesh(new THREE.PlaneGeometry(400, 200), new THREE.MeshStandardMaterial({ color: 0xa9c79a, roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.set(0, -0.05, -70); H.add(grass);
-const stop = createBusStop({ name: 'Section 13' }); stop.position.set(6, 0, 0.4); H.add(stop);
+const stop = createBusStop({ name: 'Shah Alam' }); stop.position.set(6, 0, 0.4); H.add(stop);
 const bus = createBus(); bus.position.set(-8, 0, 5.2); H.add(bus);
 const bus2 = createBus({ line: 'BRT', dest: 'SUBANG' }); bus2.position.set(-52, 0, 5.2); bus2.scale.setScalar(1); H.add(bus2);
 const track = createTrack({ length: 300 }); track.position.set(0, 9, -26); H.add(track);
@@ -138,14 +138,14 @@ $('#s-way').innerHTML = wayfinding([
   { icon: 'lift', text: 'Lift to street level', ms: 'Lif', dir: 'down' },
 ], { title: 'Concourse level' });
 $('#s-platform').innerHTML = platformSign({ platform: 2, line: 'LRT', towards: 'Putra Heights', next: ['2 min', '9 min', '16 min'] });
-$('#s-exit').innerHTML = exitSign({ text: 'Exit 3, Section 13 side', ms: 'Keluar 3', dir: 'up' });
-$('#s-strip').innerHTML = lineStrip('LRT', [{ name: 'Subang Alam' }, { name: 'Section 13' }, { name: 'Stadium', }, { name: 'Glenmarie', hub: true }, { name: 'KL Sentral', hub: true }, { name: 'Bangsar' }], { at: 2 });
-$('#s-flag').innerHTML = stopFlag({ name: 'Section 13', code: 'SA 4021', routes: ['BUS', 'BRT', 'T1'] });
+$('#s-exit').innerHTML = exitSign({ text: 'Exit 3, Shah Alam side', ms: 'Keluar 3', dir: 'up' });
+$('#s-strip').innerHTML = lineStrip('LRT', [{ name: 'Subang Alam' }, { name: 'Shah Alam' }, { name: 'Stadium', }, { name: 'Glenmarie', hub: true }, { name: 'KL Sentral', hub: true }, { name: 'Bangsar' }], { at: 2 });
+$('#s-flag').innerHTML = stopFlag({ name: 'Shah Alam', code: 'SA 4021', routes: ['BUS', 'BRT', 'T1'] });
 const feed = createFeed({ routes: [
   { line: 'BUS', to: 'KL Sentral', headway: 8, offset: 0, delayEvery: 7, delayMin: 3 },
   { line: 'BRT', to: 'Subang Jaya', headway: 6, offset: 2 },
   { line: 'T1', to: 'Shah Alam LRT', headway: 15, offset: 5 },
-  { line: 'BUS', to: 'Section 13 loop', headway: 12, offset: 3 },
+  { line: 'BUS', to: 'Shah Alam loop', headway: 12, offset: 3 },
 ] });
-mountBoard($('#s-live'), 'Section 13', feed);
+mountBoard($('#s-live'), 'Shah Alam', feed);
 $('#s-crowd').innerHTML = [1, 2, 3].map((l) => crowding(l)).join('');
