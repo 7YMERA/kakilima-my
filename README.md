@@ -100,6 +100,25 @@ https://raw.githubusercontent.com/7YMERA/kakilima-my/main/docs/gifs/ride.gif
 
 For a website, use the HD videos in [`docs/clips`](docs/clips) instead. They're smoother and smaller: `ride.mp4`, `drive.mp4`, `car-park.mp4`, `courtyard.mp4` and `crossing.mp4`, all 1280 × 720 with no sound.
 
+## Instagram posts by topic
+
+Every major page on KakiLima has its own carousel deck (`1080 × 1350 px` PNGs in [`instagram-post-stories/`](instagram-post-stories/README.md)) plus a plain-Markdown review doc in [`docs/INSTAGRAM-POSTS.md`](docs/INSTAGRAM-POSTS.md) with full slide text, cited studies, captions, and alt text so you (or another agent) can read and fact-check them directly.
+
+| # | Topic & review doc | Slides | PNGs & caption |
+|---|---|---|---|
+| 00 | [Full KakiLima Manifesto (Overview)](docs/instagram/00-full-manifesto-20-slides.md) | 20 | [`00-full-manifesto-20-slides`](instagram-post-stories/00-full-manifesto-20-slides/) |
+| 01 | [“Trains Lose Money.” So Do Roads. (+ One More Lane)](docs/instagram/01-roads-and-one-more-lane.md) | 8 | [`01-roads-and-one-more-lane`](instagram-post-stories/01-roads-and-one-more-lane/) |
+| 02 | [Give the Bus Its Own Lane + Bring Back the KL–Klang BRT](docs/instagram/02-bus-lanes-and-brt.md) | 8 | [`02-bus-lanes-and-brt`](instagram-post-stories/02-bus-lanes-and-brt/) |
+| 03 | [Sidewalk Curbs, 30 km/h Streets & Zero-Step OKU Safety](docs/instagram/03-sidewalk-curbs-and-oku-safety.md) | 8 | [`03-sidewalk-curbs-and-oku-safety`](instagram-post-stories/03-sidewalk-curbs-and-oku-safety/) |
+| 04 | [Car Parks & Shop Lots → Places People Hang Out](docs/instagram/04-carparks-into-hangouts.md) | 7 | [`04-carparks-into-hangouts`](instagram-post-stories/04-carparks-into-hangouts/) |
+| 05 | [Home Designs: Courtyard Flats & Reclaiming PPR Grounds](docs/instagram/05-home-designs-courtyard-flats.md) | 7 | [`05-home-designs-courtyard-flats`](instagram-post-stories/05-home-designs-courtyard-flats/) |
+| 06 | [Land Use: Station Cities & Using Existing Shade](docs/instagram/06-land-use-shade-and-station-cities.md) | 7 | [`06-land-use-shade-and-station-cities`](instagram-post-stories/06-land-use-shade-and-station-cities/) |
+| 07 | [Clean Energy & Nuclear 101](docs/instagram/07-nuclear-and-clean-energy.md) | 8 | [`07-nuclear-and-clean-energy`](instagram-post-stories/07-nuclear-and-clean-energy/) |
+| 08 | [Barrier-Free Tolls (MLFF) & Who’s Actually in Charge](docs/instagram/08-tolls-mlff-and-governance.md) | 7 | [`08-tolls-mlff-and-governance`](instagram-post-stories/08-tolls-mlff-and-governance/) |
+| 09 | [ECRL Demand, Local Trains, Mall Recycling & Cost of Inaction](docs/instagram/09-intercity-local-trains-and-cost.md) | 8 | [`09-intercity-local-trains-and-cost`](instagram-post-stories/09-intercity-local-trains-and-cost/) |
+
+Start with [`docs/INSTAGRAM-POSTS.md`](docs/INSTAGRAM-POSTS.md) for the review checklist and commands to re-render after edits.
+
 ## Run it yourself
 
 ```bash

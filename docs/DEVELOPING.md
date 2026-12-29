@@ -53,6 +53,7 @@ The README GIFs in `docs/gifs` come from the same frames, except `ride.gif`, whi
 
 ## More notes
 
+- [Instagram posts by topic](INSTAGRAM-POSTS.md): plain-Markdown transcripts, sources, alt text, and agent review checklist for all 10 carousel posts.
 - [Owner's stories](OWNER-STORIES.md): what the ideas are and where they came from. Read it before writing copy.
 - [Build log](CLAUDE-LOG.md): what changed and when.
 - [3D models](../assets/models/CATALOG.md): every model in the repo.
