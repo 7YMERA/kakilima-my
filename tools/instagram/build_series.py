@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build & render all 13 KakiLima topic Instagram carousel posts:
+"""Build & render all 14 KakiLima topic Instagram carousel posts:
   - 1080x1350 PNG slides (with 0px overflow & 0 broken image checks)
   - 1080x1350 30fps H.264 MP4 video slides (for Instagram upload)
   - 400x500 10fps palette-optimized GIF previews (for GitHub Markdown docs)
@@ -27,9 +27,10 @@ from posts.group_1 import POSTS_1
 from posts.group_2 import POSTS_2
 from posts.group_3 import POSTS_3
 from posts.group_4 import POSTS_4
+from posts.group_5 import POSTS_5
 from video_engine import render_slide_video
 
-ALL_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4
+ALL_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4 + POSTS_5
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -184,6 +185,12 @@ def write_caption_md(post: dict, post_dir: Path):
 {chr(10).join(alt_lines)}
 """
     (post_dir / "CAPTION.md").write_text(md, encoding="utf-8")
+    if post.get("linkedin"):
+        (post_dir / "LINKEDIN.md").write_text(
+            f"# LinkedIn: {post['title']}\n\nUpload [`linkedin.pdf`](linkedin.pdf) as a document, or use the film. Paste this:\n\n```text\n{post['linkedin']}\n```\n", encoding="utf-8"
+        )
+        pages = [Image.open(post_dir / "slides" / f"{s['name']}.png").convert("RGB") for s in post["slides"]]
+        pages[0].save(post_dir / "linkedin.pdf", save_all=True, append_images=pages[1:], quality=88, resolution=144)
 
 
 def write_catalog_readme():
@@ -240,11 +247,11 @@ Every post finishes with the mandatory 3-slide closing sequence:
 
 ## Regenerating Slides, Videos, GIFs & Docs
 
-Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_4.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
+Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_5.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
 
 ```bash
 python3 tools/instagram/render.py        # Rebuild Post 00 (20-slide overview + hero video/GIF)
-python3 tools/instagram/build_series.py  # Rebuild Posts 01–13 (PNGs + MP4s + GIFs)
+python3 tools/instagram/build_series.py  # Rebuild Posts 01–14 (PNGs + MP4s + GIFs)
 python3 tools/instagram/build_docs.py    # Sync docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
 ```
 """
@@ -295,6 +302,9 @@ def main():
                 page.goto(url, wait_until="networkidle")
                 page.evaluate("() => document.fonts.ready")
                 page.wait_for_timeout(250)
+
+                # Animated slides: the PNG shows how they end.
+                page.evaluate("() => document.getAnimations().forEach((a) => a.finish())")
 
                 broken = page.evaluate("""() => {
                     return Array.from(document.querySelectorAll('img'))

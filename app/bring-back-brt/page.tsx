@@ -63,6 +63,13 @@ const busLanes = [
   },
 ];
 
+// Word for word from the Dewan Rakyat Hansard, 28 November 2017. The minister is in the Prime Minister's Department.
+const hansard = [
+  ["cadangan projek BRT ini akan bertindih dengan cadangan projek LRT 3.", "This proposed BRT will overlap with the proposed LRT3.", "6"],
+  ["ini tidak bermakna cadangan projek BRT Kuala Lumpur-Klang tidak memberi manfaat.", "This doesn’t mean the proposed KL–Klang BRT has no benefit.", "6"],
+  ["Mula-mula kita merasa hendak membina BRT ini.", "At first we felt we wanted to build this BRT.", "7"],
+];
+
 const brt = [
   ["34 km", "from Pasar Seni to Klang"],
   ["25", "stations, linked to the LRT, MRT and KTM"],
@@ -235,11 +242,19 @@ export default function BringBackBrtPage() {
               <p>
                 The transport commission called it the most important of 12 bus corridors, and asked companies to bid in January 2017. By the middle of the year, a council chaired by the prime minister had dropped it. The bidders got a short notice on a website.
               </p>
-              <p className="mt-4">In November, Parliament asked why. The answer:</p>
-              <blockquote className="mt-4 border-l-4 border-lane-bus pl-5 text-lead font-bold">
-                “The BRT would overlap with LRT3 and both projects can’t be constructed at the same time.”
-              </blockquote>
+              <p className="mt-4">On 28 November 2017, a federal minister told Parliament why. It “overlaps”. This is the Hansard, with my translation:</p>
+              {hansard.map(([malay, english, page]) => (
+                <blockquote key={malay} className="mt-4 border-l-4 border-lane-bus pl-5">
+                  <p lang="ms" className="text-lead font-bold">
+                    “{malay}”
+                  </p>
+                  <p className="mt-1">{english}</p>
+                  <p className="mt-1 text-small text-muted">Hansard, page {page}</p>
+                </blockquote>
+              ))}
+              <p className="mt-4">So it wasn’t useless. They said LRT3 would have the bigger impact, and that they couldn’t build both at that time.</p>
               <p className="flex flex-wrap gap-x-8">
+                <Src s={{ name: "Hansard, 28 November 2017, pages 5 to 7 (PDF, in Malay, unrevised)", href: "https://cljlaw.com/files/hansard/DR/pdf/DR-28112017.pdf#page=7" }} />
                 <Src s={{ name: "Malay Mail, 28 November 2017", href: "https://www.malaymail.com/news/malaysia/2017/11/28/kl-klang-brt-scrubbed-due-to-overlap-with-lrt3-says-putrajaya/1520125" }} />
                 <Src s={{ name: "The Edge, on how it was dropped", href: "https://theedgemalaysia.com/article/rm2b-klklang-busway-shelved" }} />
               </p>

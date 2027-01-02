@@ -1,6 +1,6 @@
 # KakiLima — Instagram Post Stories Series (Motion Video Bundle + Carousels)
 
-A complete library of **14 Instagram carousel posts (128 slides total, including 30 animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
+A complete library of **15 Instagram carousel posts (139 slides total, including 40 animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
 
 - **Standalone Full Promotional End-Card (`1080 × 1350` 4:5):** [`kakilima-promo-card.png`](kakilima-promo-card.png)
 - **Agent & human review docs (with embedded animated GIFs):** [`docs/INSTAGRAM-POSTS.md`](../docs/INSTAGRAM-POSTS.md)
@@ -30,6 +30,7 @@ Every post finishes with the mandatory 3-slide closing sequence:
 | 11 | **[The Scary One Is Coal: Why I’d Run Malaysia’s Trains on Nuclear](11-nuclear-and-clean-energy/)** | 9 slides (1 MP4/GIF) | Animated reactor cutaway, Peninsular Malaysia's 58.6% coal + 33.1% gas grid, 30–35% Rapid KL power cost, Our World in Data deaths/TWh (Coal 24.62 vs Nuclear 0.03), giant-kettle diagram, myth-busting (incl. Bangi's 1982 reactor), Lazard 2026 costs, and honest worries. | [Caption](11-nuclear-and-clean-energy/CAPTION.md) · [Review Doc](../docs/instagram/11-nuclear-and-clean-energy.md) |
 | 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](12-tolls-mlff-and-governance/)** | 9 slides (1 MP4/GIF) | Moving barrier-free toll gantry video, <6 weeks Batu Tiga demolition vs 20 years debating MLFF + PLUS ANPR Aug 2026, Florida −76% crash drop & Taiwan 319 gantries, Malaysia's fragmented transport org chart (door-to-train: NOBODY), LRT3 cost rollercoaster, and 6 guardrails for one independent Transport Commission. | [Caption](12-tolls-mlff-and-governance/CAPTION.md) · [Review Doc](../docs/instagram/12-tolls-mlff-and-governance.md) |
 | 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](13-ecrl-local-trains-recycling-and-cost/)** | 9 slides (3 MP4/GIF) | Moving Klang Valley 3D flyover cover, ECRL launch demand (40k in 3 hrs, 120k in week 1), building train parts locally with Proton/Perodua/SMH Rail/Hulu Selangor, Kitar Semula mall & LRT drop-off walls, the bill for doing nothing (RM30B crashes, RM20B jams, RM612/mo), and 2nd car vs My50 (RM15,600/yr saved). | [Caption](13-ecrl-local-trains-recycling-and-cost/CAPTION.md) · [Review Doc](../docs/instagram/13-ecrl-local-trains-recycling-and-cost.md) |
+| 14 | **[They Said It “Overlaps”](14-they-said-it-overlaps/)** | 11 slides (10 MP4/GIF) | What the federal government told Parliament on 28 November 2017 when it cancelled the KL–Klang BRT, in the Hansard’s own words, the 4 of 23 stops that “overlap”, and the ask: put the Federal Highway back on the bus lane list. | [Caption](14-they-said-it-overlaps/CAPTION.md) · [Review Doc](../docs/instagram/14-they-said-it-overlaps.md) |
 
 ---
 
@@ -92,14 +93,18 @@ Every post finishes with the mandatory 3-slide closing sequence:
 
 [![40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs Contact Sheet](13-ecrl-local-trains-recycling-and-cost/contact-sheet.jpg)](13-ecrl-local-trains-recycling-and-cost/CAPTION.md)
 
+### 14 · They Said It “Overlaps” (11 Slides (10 MP4/GIF))
+
+[![They Said It “Overlaps” Contact Sheet](14-they-said-it-overlaps/contact-sheet.jpg)](14-they-said-it-overlaps/CAPTION.md)
+
 ---
 
 ## Regenerating Slides, Videos, GIFs & Docs
 
-Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_4.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
+Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_5.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
 
 ```bash
 python3 tools/instagram/render.py        # Rebuild Post 00 (20-slide overview + hero video/GIF)
-python3 tools/instagram/build_series.py  # Rebuild Posts 01–13 (PNGs + MP4s + GIFs)
+python3 tools/instagram/build_series.py  # Rebuild Posts 01–14 (PNGs + MP4s + GIFs)
 python3 tools/instagram/build_docs.py    # Sync docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
 ```

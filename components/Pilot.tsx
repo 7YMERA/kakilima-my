@@ -16,7 +16,7 @@ const roads = [
 ];
 
 const history = [
-  { when: "2017", body: "The KL to Klang BRT is dropped. The reason given is that it overlaps with LRT3.", s: malayMail },
+  { when: "2017", body: "The KL to Klang BRT is dropped. The reason given is that it “overlaps” with LRT3.", s: malayMail },
   { when: "March 2023", body: "The transport minister says there’s no plan to bring that BRT back, because the rail network is growing.", s: vibes },
   { when: "October 2024", body: "Rapid Bus plans bus lane trials on Jalan Ipoh, Jalan Gombak, Jalan Cheras and the Federal Highway.", s: star2024 },
   { when: "May 2026", body: "The first three get dates. The article doesn’t mention the Federal Highway.", s: star2026 },

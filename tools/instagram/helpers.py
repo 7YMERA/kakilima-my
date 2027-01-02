@@ -48,7 +48,7 @@ def make_reference_slide(topic_label: str, sources: list[tuple[str, str]], note:
             <h2 class="h-lg" style="color:#fff;margin-top:10px;">References <span class="accent-yellow">&amp; primary sources</span></h2>
             <p class="copy light-sub" style="margin-top:4px;">Don’t take my word for it — every number in this post comes from public data or published research:</p>
           </div>
-          <div style="display:flex;flex-direction:column;gap:{gap};flex:1;min-height:0;">
+          <div class="motion" style="display:flex;flex-direction:column;gap:{gap};flex:1;min-height:0;">
             {boxes_html}
           </div>
           {extra}
@@ -96,7 +96,7 @@ def make_visit_slide(
           </div>
           <div class="card-dark" style="padding:22px 26px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div class="flaps">{flaps}</div>
-            <div class="{cols_cls}" style="gap:14px;flex:1;">
+            <div class="{cols_cls} motion" style="gap:14px;flex:1;">
               {card_html}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid rgba(255,255,255,0.14);padding-top:14px;">

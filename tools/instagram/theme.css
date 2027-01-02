@@ -554,3 +554,18 @@ h1, h2, h3 {
   color: #ffffff;
   white-space: nowrap;
 }
+
+/* Motion for "live" slides. The engine steps the clock frame by frame; the PNG shows the last frame. --d is the delay. */
+.rise { animation: rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) both; }
+.pop { animation: pop .45s cubic-bezier(.3,1.5,.5,1) var(--d, 0s) both; }
+.sweep { background: linear-gradient(var(--lane-moto), var(--lane-moto)) 0 0 / 100% 100% no-repeat; border-radius: 6px; padding: 0 .12em; color: #14191f; animation: sweep .7s ease-out var(--d, 0s) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes sweep { from { background-size: 0 100%; color: #fff; } }
+@keyframes ring { from { background: #fff; transform: scale(1); } 50% { transform: scale(1.7); } }
+.brt-stops.big li { font-size: 28px; padding-bottom: 72px; }
+.brt-stops.big li.late::after { background: var(--lane-moto); animation: ring .7s ease-out 4.6s both; }
+.brt-stops.big .shared-pill { animation: pop .45s cubic-bezier(.3,1.5,.5,1) 5s both; }
+.slide[data-name="references"] .motion > div, .slide[data-name="visit-more"] .motion > div { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+.motion > div:nth-child(1) { animation-delay: .3s !important; } .motion > div:nth-child(2) { animation-delay: .8s !important; } .motion > div:nth-child(3) { animation-delay: 1.3s !important; }
+.motion > div:nth-child(4) { animation-delay: 1.8s !important; } .motion > div:nth-child(5) { animation-delay: 2.3s !important; } .motion > div:nth-child(6) { animation-delay: 2.8s !important; }

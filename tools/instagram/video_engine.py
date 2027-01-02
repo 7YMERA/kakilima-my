@@ -284,6 +284,26 @@ def _render_mrt_vs_cars_clip(w: int, h: int, dur: float, out_clip: Path) -> None
         raise RuntimeError(f"mrt_vs_cars ffmpeg exited with {ret}")
 
 
+def _render_live(slide_el, dur: float, tmp_dir: Path, out_mp4: Path) -> None:
+    """Film the slide's own CSS animations one frame at a time. Frames after the last movement are repeated, not shot."""
+    seek = """(el, ms) => { const all = el.getAnimations({ subtree: true });
+        all.forEach((a) => { a.pause(); a.currentTime = ms; });
+        return Math.max(0, ...all.map((a) => a.effect.getComputedTiming().endTime)); }"""
+    end = slide_el.evaluate(seek, 0) / 1000
+    shots = min(int(dur * FPS), int(end * FPS) + 2)
+    for i in range(shots):
+        slide_el.evaluate(seek, i * 1000 / FPS)
+        slide_el.screenshot(path=str(tmp_dir / f"f{i:04d}.jpg"), type="jpeg", quality=95)
+    slide_el.evaluate(seek, 60_000)
+    _run_ffmpeg([
+        "-framerate", str(FPS), "-i", str(tmp_dir / "f%04d.jpg"),
+        "-vf", f"tpad=stop_mode=clone:stop_duration={dur},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+        "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        "-movflags", "+faststart", "-an", str(out_mp4),
+    ])
+
+
 def render_slide_video(
     repo_root: Path,
     slide_el,
@@ -300,6 +320,11 @@ def render_slide_video(
 
     with tempfile.TemporaryDirectory(prefix="kakilima_vid_") as tmp:
         tmp_dir = Path(tmp)
+        if mode == "live":
+            _render_live(slide_el, dur, tmp_dir, out_mp4)
+            _encode_gif(out_mp4, out_gif, tmp_dir)
+            return
+
         overlay_png = tmp_dir / "overlay.png"
 
         if mode == "dual_pan":

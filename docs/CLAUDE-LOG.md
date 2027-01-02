@@ -6,6 +6,8 @@
 - "No date found" only means the articles read on 2 January 2027 gave no date. Don't write that the Federal Highway lane was cancelled.
 - `components/Player.tsx` is the trailer's player, now shared: no autoplay, nothing downloads before the press, and the site's music steps aside.
 - The film was encoded with BT.601 colours and no tag, so the web copy converts it to BT.709 or the blue comes out wrong: `ffmpeg -i pilot.mp4 -vf scale=1280:-2:in_color_matrix=bt601:out_color_matrix=bt709 -crf 28`, tagged bt709.
+- The cancellation section now quotes the Dewan Rakyat Hansard of 28 November 2017 (pages 5 to 7, the minister in the Prime Minister's Department, so federal). The owner wants "overlaps" in quote marks. The Hansard says the BRT wasn't without benefit; don't turn that into "a good idea".
+- Instagram and LinkedIn post 14, `instagram-post-stories/14-they-said-it-overlaps`, drafted and not posted. Its text slides move too: video mode `live` in `tools/instagram/video_engine.py` films a slide's CSS animations.
 - Open: the real map zoom. `overpass-api.de` dropped every connection from the cloud. The query is ready, not run, in `tools/federal-zoom/query.overpassql`.
 
 ## 2026-12-28 Klang Valley and the street builder, redone
