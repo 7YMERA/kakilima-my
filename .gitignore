@@ -13,3 +13,6 @@ __pycache__/
 
 # Filmed by tools/asia-jaya/film.cjs
 tools/asia-jaya/clips/*.mp4
+
+# Pages that build_series.py writes and re-writes
+tools/instagram/generated/
