@@ -1,0 +1,107 @@
+<!doctype html><meta charset="utf-8"><title>Mid Valley zoom</title>
+<style>
+@font-face{font-family:O;src:url(/node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2);font-weight:100 900}
+body{margin:0;background:#f4efe2}canvas{display:block;width:1920px;height:1080px}
+</style><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Positions are metres from 101.675 E, 3.117 N (see prep.py). render(t) draws the moment t, in seconds.
+const D = await (await fetch("midvalley.json")).json();
+const g = document.getElementById("c").getContext("2d"), W = 1920, H = 1080;
+const INK = "#14191f", LAND = "#f4efe2", BLUE = "#0b55c4", YELLOW = "#ffc02e", RIVER = "#7cc0e8";
+const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => ((v = clamp(v)), v * v * v * (v * (v * 6 - 15) + 10));
+const pop = (v) => ((v = clamp(v)), v ? 1 + 2.7 * (v - 1) ** 3 + 1.7 * (v - 1) ** 2 : 0);
+const where = (list, f) => list.filter(f);
+const fed = where(D.road, (r) => r.n === "Lebuhraya Persekutuan" && r.k === "trunk"), syed = where(D.road, (r) => r.n === "Jalan Syed Putra");
+const old = where(D.road, (r) => r.n === "Jalan Klang Lama"), ktm = where(D.rail, (r) => r.n === "KTM");
+const lrt = where(D.rail, (r) => r.n === "Laluan Kelana Jaya"), erl = where(D.rail, (r) => /ERL|KLIA/.test(r.n));
+const klang = where(D.river, (r) => r.n === "Sungai Klang");
+const MALL = "922804567";
+
+// Abdullah Hukum LRT to the top of Old Klang Road. The crossings are worked out from the map, not placed.
+const A = [-230, 193], B = [416, -400];
+const hit = (lines) => {
+  const found = [];
+  for (const { p } of lines) for (let i = 1; i < p.length; i++) {
+    const [x, y] = p[i - 1], dx = p[i][0] - x, dy = p[i][1] - y, ex = B[0] - A[0], ey = B[1] - A[1], d = ex * dy - ey * dx;
+    const u = ((x - A[0]) * dy - (y - A[1]) * dx) / d, v = ((x - A[0]) * ey - (y - A[1]) * ex) / d;
+    if (u >= 0 && u <= 1 && v >= 0 && v <= 1) found.push(u);
+  }
+  return found.reduce((a, b) => a + b, 0) / found.length;
+};
+const crossings = [["A railway", hit(ktm)], ["A river", hit(klang)], ["A highway", hit(fed)]];
+window.facts = { metres: Math.hypot(B[0] - A[0], B[1] - A[1]), crossings };
+
+const FROM = { x: 0, y: 0, w: 2400 }, TO = { x: 85, y: -98, w: 1680 };
+let cam, S;
+const X = (p) => W / 2 + (p[0] - cam.x) * S, Y = (p) => H / 2 - (p[1] - cam.y) * S;
+const trace = (list, close) => { g.beginPath(); for (const { p } of list) { p.forEach((q, i) => g[i ? "lineTo" : "moveTo"](X(q), Y(q))); if (close) g.closePath(); } };
+const fill = (list, c) => { trace(list, true); g.fillStyle = c; g.fill(); };
+const line = (list, c, metres, least = 1) => { trace(list); g.strokeStyle = c; g.lineWidth = Math.max(least, metres * S); g.stroke(); };
+const bands = [[/^(footway|path|steps|cycleway|pedestrian|track)$/, 2, "#e9e1cd"], [/./, 6, "#ffffff"]];
+const minor = bands.map(([re], i) => where(D.road, (r) => !r.t && re.test(r.k) && !(i && bands[0][0].test(r.k)) && !/motorway|trunk|primary|secondary|tertiary/.test(r.k)));
+const major = where(D.road, (r) => !r.t && /motorway|trunk|primary|secondary|tertiary/.test(r.k));
+
+function plate(text, x, y, k, { bg = INK, fg = "#fff", size = 32, sub } = {}) {
+  if (k <= 0) return;
+  g.save(); g.translate(x, y); g.scale(k, k); g.globalAlpha = clamp(k * 1.5);
+  g.font = `800 ${size}px O`; const w = g.measureText(text).width + 36, h = size + 24;
+  g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8, 14); g.fill();
+  g.fillStyle = bg; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 10); g.fill();
+  g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 0, 3); g.restore();
+}
+function pin(p, k) {
+  if (k <= 0) return;
+  g.beginPath(); g.arc(X(p), Y(p), 17 * k, 0, 7); g.fillStyle = YELLOW; g.fill(); g.lineWidth = 7 * k; g.strokeStyle = INK; g.stroke();
+}
+// name, place on the map, offset of its plate in px, when, style
+const LABELS = [
+  ["Abdullah Hukum LRT", A, -205, -46, 4.4, { bg: "#11875f" }],
+  ["KL Eco City", [-75, 290], 20, -6, 4.8, { bg: "#fff", fg: INK }],
+  ["Mid Valley Megamall", [263, 75], 0, 0, 5.2, { bg: "#fff", fg: INK }],
+  ["Klang River", [66, -400], -120, 0, 5.6, { bg: RIVER, fg: INK }],
+  ["KTM tracks", [-262, -60], -120, 20, 6.0, {}],
+  ["Federal Highway", [-400, -262], -60, 0, 6.4, { bg: BLUE }],
+  ["Old Klang Road", B, 180, 0, 6.8, { bg: YELLOW, fg: INK }],
+];
+window.render = (t) => {
+  const k = ease(t / 5), w = FROM.w * (TO.w / FROM.w) ** k, f = (FROM.w - w) / (FROM.w - TO.w);
+  cam = { x: FROM.x + (TO.x - FROM.x) * f, y: FROM.y + (TO.y - FROM.y) * f, w }; S = W / w;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.lineJoin = "round"; g.lineCap = "round"; g.setLineDash([]);
+  g.fillStyle = LAND; g.fillRect(0, 0, W, H);
+  fill(D.green, "#d3dfbd"); fill(D.water, RIVER); line(D.river, RIVER, 16);
+  minor.forEach((list, i) => line(list, bands[i][2], bands[i][1]));
+  fill(D.building, "#e2d8c2"); fill(where(D.building, (b) => b.id === MALL), "#d2c3a2");
+  line(major, "#cfc5ae", 13, 3); line(major, "#ffffff", 9, 2);
+  line(erl, "#a79f8d", 3, 2); line(lrt, "#11875f", 6, 4);
+  const tracks = (list) => { g.lineCap = "butt"; line(list, INK, 7, 5); g.setLineDash([12, 12]); line(list, "#fff", 3, 2); g.setLineDash([]); g.lineCap = "round"; };
+  tracks(where(ktm, (r) => r.t)); // the railway goes under the roads here
+  line(old, INK, 17, 5); line(old, YELLOW, 12, 3);
+  line([...fed, ...syed], "#fff", 22, 6); line([...fed, ...syed], BLUE, 16, 4);
+  tracks(where(ktm, (r) => !r.t));
+
+  const go = ease((t - 8) / 2.6), at = (u) => [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u];
+  if (go > 0) {
+    const p = at(go); g.beginPath(); g.moveTo(X(A), Y(A)); g.lineTo(X(p), Y(p));
+    g.strokeStyle = "#fff"; g.lineWidth = 15; g.stroke(); g.strokeStyle = "#d92332"; g.lineWidth = 8; g.setLineDash([22, 16]); g.stroke(); g.setLineDash([]);
+  }
+  pin(A, pop((t - 4.3) / 0.5)); pin(B, pop((t - 6.7) / 0.5));
+  for (const [n, p, dx, dy, when, style] of LABELS) plate(n, X(p) + dx, Y(p) + dy, pop((t - when) / 0.45), style);
+  // the three things in between light up as the line reaches them
+  crossings.forEach(([, u], i) => {
+    const since = go >= u ? 1 : 0; if (!since) return;
+    const p = at(u); g.beginPath(); g.arc(X(p), Y(p), 25, 0, 7); g.fillStyle = "#d92332"; g.fill(); g.lineWidth = 5; g.strokeStyle = "#fff"; g.stroke();
+    g.fillStyle = "#fff"; g.font = "900 32px O"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(i + 1, X(p), Y(p) + 3);
+  });
+  const cap = t < 8 ? (t > 7 ? "The two yellow dots look close." : "") : t < 11 ? `About ${Math.round(facts.metres / 100) * 100} metres, in a straight line.` : "1. A railway   2. A river   3. A highway";
+  if (cap) {
+    g.font = "800 52px O"; const cw = g.measureText(cap).width + 72;
+    g.fillStyle = INK; g.beginPath(); g.roundRect((W - cw) / 2, H - 156, cw, 92, 12); g.fill();
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(cap, W / 2, H - 106);
+  }
+  g.font = "700 24px O"; g.textAlign = "right"; g.textBaseline = "middle"; const credit = "© OpenStreetMap contributors", aw = g.measureText(credit).width;
+  g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(W - aw - 36, H - 46, aw + 36, 46); g.fillStyle = INK; g.fillText(credit, W - 18, H - 21);
+};
+await document.fonts.load("800 50px O");
+render(Number(new URLSearchParams(location.search).get("t")) || 0);
+document.body.dataset.ready = "1";
+</script>

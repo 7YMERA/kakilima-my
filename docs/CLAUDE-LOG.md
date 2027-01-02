@@ -8,7 +8,9 @@
 - The film was encoded with BT.601 colours and no tag, so the web copy converts it to BT.709 or the blue comes out wrong: `ffmpeg -i pilot.mp4 -vf scale=1280:-2:in_color_matrix=bt601:out_color_matrix=bt709 -crf 28`, tagged bt709.
 - The cancellation section now quotes the Dewan Rakyat Hansard of 28 November 2017 (pages 5 to 7, the minister in the Prime Minister's Department, so federal). The owner wants "overlaps" in quote marks. The Hansard says the BRT wasn't without benefit; don't turn that into "a good idea".
 - Instagram and LinkedIn post 14, `instagram-post-stories/14-they-said-it-overlaps`, drafted and not posted. Its text slides move too: video mode `live` in `tools/instagram/video_engine.py` films a slide's CSS animations.
-- Open: the real map zoom. `overpass-api.de` dropped every connection from the cloud. The query is ready, not run, in `tools/federal-zoom/query.overpassql`.
+- Map zoom, Mid Valley end only: `tools/federal-zoom`. `prep.py` turns an openstreetmap.org export into `midvalley.json`, `zoom.html` draws it and `film.cjs` films it. Keep "© OpenStreetMap contributors" on screen. The owner sees it before the video is cut again.
+- On the real map, a straight line from Abdullah Hukum LRT to the mall crosses the river and the railway but not the Federal Highway, and there's an indoor footbridge. So the clip uses Abdullah Hukum LRT to Old Klang Road, which crosses all three.
+- Still open: the Klang-to-KL part. `overpass-api.de` and `download.geofabrik.de` both drop every connection from the cloud. The owner can run `tools/federal-zoom/query.overpassql` at overpass-turbo.eu.
 
 ## 2026-12-28 Klang Valley and the street builder, redone
 - On the branch, not merged yet. The owner said both pages were bad on phones, couldn't close the builder's tutorial (every tap went through it), and never knew the pages existed.
