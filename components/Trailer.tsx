@@ -4,6 +4,7 @@ import { Check, Download, Play, Share2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { sound } from "@/src/sound.js";
+import Player from "./Player";
 
 // Two cuts of the same film (tools/trailer): wide, and tall for phones and stories.
 const LINK = "https://kakilima-my.vercel.app/trailer";
@@ -110,28 +111,11 @@ export function TrailerButton({ className }: { className?: string }) {
 
 /** The player on /trailer. */
 export function TrailerPlayer() {
-  const [tall, setTall] = useState<boolean>();
-  const back = useRef(0);
-  useEffect(() => {
-    setTall(isTall());
-    return () => {
-      clearTimeout(back.current);
-      sound.hold(false);
-    };
-  }, []);
-  // Dragging along the film pauses it for a moment, so the site's music waits before it comes back.
-  const onPause = () => {
-    clearTimeout(back.current);
-    back.current = window.setTimeout(() => sound.hold(false), 1200);
-  };
-  const onPlay = () => {
-    clearTimeout(back.current);
-    sound.hold(true);
-  };
-  const t = tall ?? false;
+  const [tall, setTall] = useState(false);
+  useEffect(() => setTall(isTall()), []);
   return (
     <div className="trailer-page">
-      <video key={String(t)} {...film} onPlay={onPlay} onPause={onPause} src={file(t)} poster={`/img/trailer-${t ? "tall" : "wide"}.webp`} className={cn(t && "is-tall")} />
+      <Player key={String(tall)} aria-label={film["aria-label"]} src={file(tall)} poster={`/img/trailer-${tall ? "tall" : "wide"}.webp`} className={cn(tall && "is-tall")} />
       <Actions />
     </div>
   );

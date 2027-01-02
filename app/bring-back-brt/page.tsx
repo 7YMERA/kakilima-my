@@ -4,6 +4,7 @@ import Link from "next/link";
 import BusRoute from "@/components/BusRoute";
 import FederalFilm from "@/components/FederalFilm";
 import { Fold } from "@/components/Fold";
+import Pilot from "@/components/Pilot";
 import Src from "@/components/Src";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -90,9 +91,14 @@ export default function BringBackBrtPage() {
               </a>
             </p>
           </div>
-          <Image src="/img/brt.webp" alt="A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars." width={1280} height={720} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full rounded-md" />
+          <figure>
+            <Image src="/img/brt.webp" alt="A covered flyover leads down to a glass bus platform in the middle of a highway. A bus waits in a blue lane beside jammed cars." width={1280} height={720} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full rounded-md" />
+            <figcaption className="mt-2 text-small">My concept, not an official plan.</figcaption>
+          </figure>
         </div>
       </section>
+
+      <Pilot />
 
       <section aria-labelledby="everyone" className="shell pt-20">
         <h2 id="everyone" className="max-w-4xl text-h1">
@@ -181,7 +187,7 @@ export default function BringBackBrtPage() {
         <FederalFilm />
       </section>
       <div className="bg-asphalt text-paint">
-        <p className="shell py-6 text-small">My idea in 3D, not an official plan. Some stretches are tighter than this, so it would need a proper survey first.</p>
+        <p className="shell py-6 text-small">My concept, not an official plan. Some stretches are tighter than this, so it would need a proper survey first.</p>
         <p className="shell pb-8">
           <a href="/3d/play" className={buttonVariants({ className: "border-lane-moto! bg-lane-moto! text-[#14191f]! hover:underline" })}>
             Fit a bus lane on a street yourself

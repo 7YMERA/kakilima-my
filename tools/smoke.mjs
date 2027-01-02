@@ -228,6 +228,18 @@ async function suiteSound() {
 }
 
 async function suiteFilms() {
+  // The pilot has music, so it must wait for a press and then play with sound, whatever the motion setting.
+  await Promise.all([[390, 844, true], [1280, 800, false]].map(async ([w, h, reduce]) => {
+    const p = await open('bring-back-brt', { w, h, reduce, wait: 1500 }); const name = `pilot ${w}`, sel = 'video[src*=federal-pilot]';
+    const got = []; p.on('request', (r) => r.url().includes('federal-pilot.mp4') && got.push(1));
+    await p.locator(sel).scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+    ok(`${name} waits for a press`, !got.length && await p.$eval(sel, (v) => v.paused && !v.autoplay && v.controls));
+    await p.focus(sel); await p.keyboard.press('Space');
+    await p.waitForFunction((s) => document.querySelector(s).currentTime > 0.5, sel, { timeout: 25000 }).catch(() => {});
+    const v = await p.$eval(sel, (v) => ({ t: v.currentTime, muted: v.muted, w: v.videoWidth, secs: Math.round(v.duration), err: v.error?.message }));
+    ok(`${name} plays with sound`, v.t > 0.5 && !v.muted && v.w === 1280 && v.secs === 77, JSON.stringify(v));
+    await p.close2();
+  }));
   await Promise.all(['', 'courtyard-flats', 'bring-back-brt', 'why-trains', 'tolls'].flatMap((path) => [[390, 844], [1280, 800]].map(async ([w, h]) => {
     const name = `${path || 'home'} ${w}`;
     const p = await open(path, { w, h, reduce: false, wait: 500 });
