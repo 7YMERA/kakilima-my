@@ -36,6 +36,7 @@ export const menu: { title: string; pages: Page[] }[] = [
       { href: "/3d/play", text: "Build your street", note: "You have 36 metres", plain: true },
       { href: "/3d/klang-valley", text: "Klang Valley map", note: "Fly over it, 2026 or 2036", plain: true },
       { href: "/3d/brt", text: "Inside a BRT stop", note: "Flyover, crossing or underground?", plain: true },
+      { href: "/3d/asia-jaya", text: "The stop they cancelled", note: "Their picture in 3D, with my changes", plain: true },
       { href: "/3d/map", text: "Home to KL", note: "Six stops, two years", plain: true },
       { href: "/3d/buses", text: "Run the bus stop", note: "How often should it come?", plain: true },
     ],

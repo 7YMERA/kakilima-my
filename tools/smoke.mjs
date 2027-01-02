@@ -60,7 +60,7 @@ async function open(url, { w = 1440, h = 900, reduce = true, wait = 5000 } = {})
 }
 
 // ── suites ─────────────────────────────────────────────────────────────────
-const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'bring-back-brt', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses', '3d/brt'];
+const PAGES = arg('pages') ? arg('pages').split(',') : ['', 'jalan-kita', 'oku-safety', 'clean-energy', 'ideas', 'bring-back-brt', 'why-trains', 'tolls', 'who-decides', 'worth-it', 'nuclear-101', 'courtyard-flats', 'explore', 'people', 'early-days', 'trailer', 'about', '3d/map', '3d/drive', '3d/klang-valley', '3d/play', '3d/city.html', '3d/buses', '3d/brt', '3d/asia-jaya'];
 
 async function suitePages() {
   for (const url of PAGES) for (const [w, h] of [[1440, 900], [390, 844]]) {
@@ -190,6 +190,14 @@ async function suiteDialogs() {
   await r.evaluate(() => window.BRT.startWalk()); await r.keyboard.press('Escape');
   ok('Escape stops the walk', await r.evaluate(() => !window.BRT.tour));
   await r.close2();
+
+  console.log('dialogs  the cancelled stop');
+  const j = await open('3d/asia-jaya', { w: 390, h: 740, wait: 500, reduce: true }); await j.waitForSelector('body[data-ready]', { timeout: 40000 });
+  ok('it opens on the original', (await j.textContent('#title')) === 'The stop they drew' && await j.isHidden('#views-mine'));
+  await j.click('label:has([value=mine])'); ok('my changes swap the buttons and the words', (await j.textContent('#title')) === 'Their stop, my changes' && await j.isHidden('#views-theirs') && j.url().endsWith('?plan=mine'));
+  for (const [v, t] of [['bridge', 'Take the flyover'], ['crossing', 'Just walk across'], ['under', 'Go under the road']]) { await j.click(`label:has([value=${v}])`); ok(`${v} shows its own step`, (await j.textContent('#title')) === t); }
+  await j.reload(); await j.waitForSelector('body[data-ready]'); ok('the link opens my changes', (await j.textContent('#title')) === 'Their stop, my changes');
+  await j.close2();
 
   for (const [w, h] of [[1280, 800], [390, 740], [360, 600]]) {
     console.log(`dialogs  street builder @${w}`);

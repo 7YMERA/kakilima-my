@@ -1,0 +1,9 @@
+/* The Asia Jaya stop (asia-jaya.html). The layout is brt.css. */
+.ways { grid-template-columns: 1.4fr 1fr 1.2fr; } .ways span { padding-inline: 2px; }
+.ways span { text-align: center; line-height: 1.15; }
+.step figure { margin: 0 0 16px; } .step img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 8px; }
+.step figcaption { margin-top: 4px; font-size: 1rem; } .step figcaption a { color: #fff; text-underline-offset: 4px; }
+@media (max-width: 860px), (orientation: portrait) { .step { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 14px; align-content: start; } .step figure { grid-row: 1 / 3; margin: 0; } .step figcaption { font-size: .9375rem; line-height: 1.3; } }
+.ways[hidden] { display: none; } .ways.plans { grid-template-columns: 1fr 1fr; } #views-mine { grid-template-columns: 1fr 1fr; }
+body[data-plan="mine"] .step { display: block; } body[data-plan="mine"] .step figure { display: none; }
+@media (max-width: 860px), (orientation: portrait) { #views-mine { grid-template-columns: .9fr 1fr 1.1fr 1.5fr; } #views-mine span { padding-inline: 2px; font-size: .9375rem; } .ways span { min-height: 44px; } }

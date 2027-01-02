@@ -73,6 +73,11 @@ const hansard = [
   ["Mula-mula kita merasa hendak membina BRT ini.", "At first we felt we wanted to build this BRT.", "7"],
 ];
 
+const rebuilt = [
+  { href: "/3d/asia-jaya", img: "/img/brt/asia-jaya.webp", title: "Their stop, rebuilt in 3D", text: "I matched their picture from the same spot: the platforms, the canopies and the orange buses. You can turn it around.", alt: "3D model of the same view: white-roofed platforms in the middle of a highway, passing under a flyover, with orange buses beside them." },
+  { href: "/3d/asia-jaya?plan=mine", img: "/img/brt/asia-jaya-mine.webp", title: "The same stop, with my changes", text: "A flyover for people, a crossing and an underpass, with lifts, plus bicycle lanes on both sides.", alt: "The same 3D stop with a blue covered footbridge over the highway, a zebra crossing with lights, a covered path to the platform and green bicycle lanes." },
+];
+
 const brt = [
   ["34 km", "from Pasar Seni to Klang"],
   ["25", "stations, linked to the LRT, MRT and KTM"],
@@ -224,6 +229,18 @@ export default function BringBackBrtPage() {
               <figcaption className="mt-2 text-small">Their version: an artist’s impression of the stop at Asia Jaya. Picture by SPAD, the old transport commission, from Wikipedia.</figcaption>
             </figure>
           </div>
+          <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2">
+            {rebuilt.map((r) => (
+              <li key={r.href}>
+                <a href={r.href} className="group block">
+                  <Image src={r.img} alt={r.alt} width={1200} height={675} className="h-auto w-full rounded-md" />
+                  <h3 className="mt-4 text-h3 underline underline-offset-4 group-hover:no-underline">{r.title}</h3>
+                </a>
+                <p className="mt-2">{r.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-small">My concept, not an official plan. I worked out the sizes from the picture, so they’re estimates.</p>
           <dl className="mt-10 grid grid-cols-2 gap-x-10 gap-y-8 lg:grid-cols-4">
             {brt.map(([n, what]) => (
               <div key={what} className="flex flex-col-reverse justify-end border-t-4 border-[#14191f] pt-3">

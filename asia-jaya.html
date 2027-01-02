@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Asia Jaya BRT stop · KakiLima</title>
+  <meta name="description" content="The cancelled KL to Klang BRT stop at Asia Jaya, rebuilt in 3D from the government’s own picture.">
+  <meta name="theme-color" content="#0b55c4">
+  <meta property="og:title" content="The Asia Jaya BRT stop">
+  <meta property="og:description" content="The cancelled KL to Klang BRT stop at Asia Jaya, rebuilt in 3D from the government’s own picture.">
+  <meta property="og:image" content="https://kakilima-my.vercel.app/img/brt/asia-jaya.webp">
+  <meta property="og:url" content="https://kakilima-my.vercel.app/3d/asia-jaya">
+  <link rel="canonical" href="https://kakilima-my.vercel.app/3d/asia-jaya">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/theme.css">
+  <link rel="stylesheet" href="./src/brt/brt.css">
+  <link rel="stylesheet" href="./src/brt/asia-jaya.css">
+</head>
+<body data-step="0">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Back to KakiLima"><img src="/img/logo.svg" alt="" width="32" height="32"><span class="brand-name">KakiLima</span></a>
+    <div id="sound"></div>
+  </header>
+  <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" role="img" aria-label="3D model of the planned Asia Jaya stop. White-roofed platforms run down the middle of the Federal Highway and under a flyover. Orange buses have a lane on each side. Drag to turn it, scroll or pinch to zoom."></canvas>
+    <div class="tools">
+      <button type="button" id="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+    <p class="hint" id="hint">Drag to look around. Scroll or pinch to zoom.</p>
+  </div>
+  <main class="panel">
+    <h1>The stop they cancelled</h1>
+    <fieldset class="ways plans">
+      <legend>Show</legend>
+      <label><input type="radio" name="plan" value="theirs" checked><span>Their plan</span></label>
+      <label><input type="radio" name="plan" value="mine"><span>My changes</span></label>
+    </fieldset>
+    <fieldset class="ways" id="views-theirs">
+      <legend>Look from</legend>
+      <label><input type="radio" name="view" value="picture" checked><span>Their picture</span></label>
+      <label><input type="radio" name="view" value="stop"><span>The stop</span></label>
+      <label><input type="radio" name="view" value="flyover"><span>The flyover</span></label>
+    </fieldset>
+    <fieldset class="ways" id="views-mine" hidden>
+      <legend>Look at</legend>
+      <label><input type="radio" name="mine" value="whole" checked><span>All of it</span></label>
+      <label><input type="radio" name="mine" value="bridge"><span>Flyover</span></label>
+      <label><input type="radio" name="mine" value="crossing"><span>Crossing</span></label>
+      <label><input type="radio" name="mine" value="under"><span>Underground</span></label>
+    </fieldset>
+    <div class="step">
+      <figure>
+        <img src="/img/brt/spad-asia-jaya.webp" alt="The original picture, seen from the same spot" width="330" height="185">
+        <figcaption>The original, by SPAD, from <a href="https://en.wikipedia.org/wiki/BRT_Federal_Line" target="_blank" rel="noopener noreferrer">Wikipedia<span class="sr"> (opens in a new tab)</span></a></figcaption>
+      </figure>
+      <h2 id="title"></h2>
+      <p id="text" aria-live="polite"></p>
+    </div>
+    <p class="note">My 3D model of a cancelled plan. My concept, not an official plan. <a href="/bring-back-brt#brt">Read about the plan</a></p>
+  </main>
+  <noscript>This page needs JavaScript. The story behind it is at /bring-back-brt.</noscript>
+  <script type="module" src="./src/brt/asia-jaya.js"></script>
+  <script type="module" src="./src/site-menu.js"></script>
+</body>
+</html>
