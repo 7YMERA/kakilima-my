@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export function Fold({ label, topic, children }: { label: string; topic: string; children: ReactNode }) {
   return (
     <details className="fold group">
-      <summary className="edge mt-6 flex min-h-13 cursor-pointer items-center justify-between gap-4 rounded-md border-border px-4 font-bold hover:text-brand">
+      <summary className="edge mt-6 flex min-h-13 cursor-pointer items-center justify-between gap-4 rounded-md border-border px-4 font-bold hover:underline">
         <span>
           {label}
           <span className="sr-only">: {topic}</span>

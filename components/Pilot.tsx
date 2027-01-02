@@ -39,38 +39,40 @@ const transcript = [
   ["1:12", "A yellow end card.", "Put the Federal Highway back on the list. Alif Najmi, KakiLima × Mind the Train. 3D scenes are my own concept, not an official plan."],
 ];
 
-/** The pilot film and what it asks for. Script and sources: personal/video-making/federal-brt in agent-skills-index. */
-export default function Pilot() {
+/** The pilot film. It waits for a press. Script and sources: personal/video-making/federal-brt in agent-skills-index. */
+export function PilotFilm() {
   return (
-    <section aria-labelledby="the-list" className="shell pt-20">
-      <h2 id="the-list" className="max-w-4xl text-h1">
-        Put the Federal Highway back on the list
-      </h2>
-      <p className="mt-5 max-w-3xl text-lead">In October 2024, Rapid Bus said it was planning bus lane trials on four roads. By May 2026, three of them had dates. This is about the fourth.</p>
-
-      <figure className="mt-8 max-w-[calc(80svh*16/9)]">
-        <Player src="/video/federal-pilot.mp4" poster="/video/federal-pilot.webp" aria-label="Put the Federal Highway back on the list, 77 seconds, with music. The words are on the screen and in the transcript below." className="aspect-video w-full rounded-md bg-asphalt" />
-        <figcaption className="mt-2 text-small text-muted">77 seconds, with music. The 3D scenes are my concept, not an official plan.</figcaption>
-      </figure>
-
+    <figure id="film" className="scroll-mt-24">
+      <Player src="/video/federal-pilot.mp4" poster="/video/federal-pilot.webp" aria-label="Put the Federal Highway back on the list, 77 seconds, with music. The words are on the screen and in the transcript below." className="aspect-video w-full rounded-md bg-asphalt" />
+      <figcaption className="mt-2 text-small">77 seconds, with music. The 3D scenes are my concept, not an official plan.</figcaption>
       <Fold label="Read the film instead" topic="transcript">
         <ol className="mt-4">
           {transcript.map(([at, picture, words]) => (
-            <li key={at} className="edge grid grid-cols-[3.5rem_1fr] border-x-0 border-b-0 border-border py-4">
-              <span className="text-small text-muted tabular-nums">{at}</span>
-              <div className="max-w-2xl">
+            <li key={at} className="grid grid-cols-[3.5rem_1fr] border-t border-current/30 py-3">
+              <span className="text-small tabular-nums">{at}</span>
+              <div>
                 <p className="font-bold">{words}</p>
-                <p className="text-small text-muted">{picture}</p>
+                <p className="text-small">{picture}</p>
               </div>
             </li>
           ))}
         </ol>
       </Fold>
+    </figure>
+  );
+}
 
-      <div className="mt-12 grid gap-x-14 gap-y-10 lg:grid-cols-2">
-        <div className="self-start rounded-md bg-lane-bus p-6 text-paint sm:p-8">
-          <h3 className="text-h3">The four roads, as of May 2026</h3>
-          <dl className="mt-4">
+/** The ask: the four roads Rapid Bus named, and the one without a date. */
+export function TheList() {
+  return (
+    <>
+      <h2 id="the-list" className="max-w-4xl text-h1">
+        Put the Federal Highway back on the list
+      </h2>
+      <p className="mt-5 max-w-3xl text-lead">In October 2024, Rapid Bus said it was planning bus lane trials on four roads. By May 2026, three of them had dates.</p>
+      <div className="mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-2">
+        <div>
+          <dl>
             {roads.map(([road, date], i) => (
               <div key={road} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-2 border-paint/40 py-3">
                 <dt className="font-display text-h3 font-extrabold">{road}</dt>
@@ -78,6 +80,7 @@ export default function Pilot() {
               </div>
             ))}
           </dl>
+          <p className="text-small">“No date found” only means the articles read on 2 January 2027 didn’t give one. It doesn’t mean the Federal Highway lane was dropped.</p>
           <p className="flex flex-wrap gap-x-8">
             <Src s={star2024} />
             <Src s={star2026} />
@@ -85,27 +88,28 @@ export default function Pilot() {
         </div>
         <div>
           <h3 className="text-h2">So start small</h3>
-          <p className="mt-4">One lane, at rush hour, for six months. Time the buses and the cars. If it doesn’t work, take it out.</p>
-          <p className="mt-4">Cars lose a lane at rush hour. That’s real, so measure both sides.</p>
-          <p className="mt-4">
-            <strong>“No date found” only means this:</strong> the articles read on 2 January 2027 didn’t give one. It doesn’t mean the Federal Highway lane was dropped.
-          </p>
+          <p className="mt-4 text-lead">One lane, at rush hour, for six months. If it doesn’t work, take it out.</p>
+          <p className="mt-4">Cars lose a lane at rush hour. That’s real, so time the buses and the cars, and publish both.</p>
+          <p className="mt-4">And guard it. KL has tried bus lanes since the 1980s, and cars keep driving in them. Put cameras on the buses, and let them send the fine.</p>
         </div>
       </div>
+    </>
+  );
+}
 
-      <Fold label="How it got here, 2017 to 2026" topic="sources">
-        <ol className="mt-4">
-          {history.map((h) => (
-            <li key={h.when} className="edge grid gap-x-10 gap-y-1 border-x-0 border-b-0 border-border py-5 lg:grid-cols-[12rem_1fr]">
-              <h3 className="text-h3">{h.when}</h3>
-              <div className="max-w-2xl">
-                <p>{h.body}</p>
-                <Src s={h.s} />
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Fold>
-    </section>
+/** 2017 to 2026, one line each. */
+export function History() {
+  return (
+    <ol className="mt-4">
+      {history.map((h) => (
+        <li key={h.when} className="edge grid gap-x-10 gap-y-1 border-x-0 border-b-0 border-border py-5 lg:grid-cols-[12rem_1fr]">
+          <h4 className="text-h3">{h.when}</h4>
+          <div className="max-w-2xl">
+            <p>{h.body}</p>
+            <Src s={h.s} />
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

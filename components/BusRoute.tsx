@@ -31,7 +31,7 @@ const today = [
 
 export default function BusRoute() {
   return (
-    <div className="mt-14 rounded-md bg-[#fff] px-5 py-8 sm:px-8">
+    <div className="mt-6 rounded-md bg-[#fff] px-5 py-8 sm:px-8">
       <h3 className="text-h2">Every stop it would have made</h3>
       <p className="mt-3 max-w-2xl">
         They said it “overlaps” with the Shah Alam Line. The two meet at <strong>4 of these 23 stops</strong>. Look for the yellow ones.
