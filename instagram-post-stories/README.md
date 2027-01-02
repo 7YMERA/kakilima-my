@@ -1,6 +1,6 @@
 # KakiLima — Instagram Post Stories Series (Motion Video Bundle + Carousels)
 
-A complete library of **16 Instagram carousel posts (157 slides total, including 57 animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
+A complete library of **16 Instagram carousel posts (157 slides total, including 54 animated `1080 × 1350` MP4 videos + GitHub-ready preview GIFs)** built in KakiLima’s exact design system (`Overpass` + `Atkinson Hyperlegible Next`, Malaysian highway road-sign plates, route shields, torn receipts, split-flap boards, authentic Apple emojis, and Blender 3D assets from [`public/img/`](../public/img/) and [`public/video/`](../public/video/)).
 
 - **Standalone Full Promotional End-Card (`1080 × 1350` 4:5):** [`kakilima-promo-card.png`](kakilima-promo-card.png)
 - **Agent & human review docs (with embedded animated GIFs):** [`docs/INSTAGRAM-POSTS.md`](../docs/INSTAGRAM-POSTS.md)
@@ -31,7 +31,7 @@ Every post finishes with the mandatory 3-slide closing sequence:
 | 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](12-tolls-mlff-and-governance/)** | 9 slides (1 MP4/GIF) | Moving barrier-free toll gantry video, <6 weeks Batu Tiga demolition vs 20 years debating MLFF + PLUS ANPR Aug 2026, Florida −76% crash drop & Taiwan 319 gantries, Malaysia's fragmented transport org chart (door-to-train: NOBODY), LRT3 cost rollercoaster, and 6 guardrails for one independent Transport Commission. | [Caption](12-tolls-mlff-and-governance/CAPTION.md) · [Review Doc](../docs/instagram/12-tolls-mlff-and-governance.md) |
 | 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](13-ecrl-local-trains-recycling-and-cost/)** | 9 slides (3 MP4/GIF) | Moving Klang Valley 3D flyover cover, ECRL launch demand (40k in 3 hrs, 120k in week 1), building train parts locally with Proton/Perodua/SMH Rail/Hulu Selangor, Kitar Semula mall & LRT drop-off walls, the bill for doing nothing (RM30B crashes, RM20B jams, RM612/mo), and 2nd car vs My50 (RM15,600/yr saved). | [Caption](13-ecrl-local-trains-recycling-and-cost/CAPTION.md) · [Review Doc](../docs/instagram/13-ecrl-local-trains-recycling-and-cost.md) |
 | 14 | **[They Said It “Overlaps”](14-they-said-it-overlaps/)** | 11 slides (10 MP4/GIF) | What the federal government told Parliament on 28 November 2017 when it cancelled the KL–Klang BRT, in the Hansard’s own words, the 4 of 23 stops that “overlap”, and the ask: put the Federal Highway back on the bus lane list. | [Caption](14-they-said-it-overlaps/CAPTION.md) · [Review Doc](../docs/instagram/14-they-said-it-overlaps.md) |
-| 15 | **[Did You Hear About the Gridlock?](15-did-you-hear-about-the-gridlock/)** | 18 slides (17 MP4/GIF) | Post this one first. A traffic expert’s December 2026 warning that parts of the Klang Valley could hit gridlock within five years, the KL–Klang BRT that was dropped in 2017 because it “overlaps” with LRT3, what the Hansard says and leaves out, and why trains still need buses. | [Caption](15-did-you-hear-about-the-gridlock/CAPTION.md) · [Review Doc](../docs/instagram/15-did-you-hear-about-the-gridlock.md) |
+| 15 | **[Did You Hear About the Gridlock?](15-did-you-hear-about-the-gridlock/)** | 18 slides (14 MP4/GIF) | Post this one first. A traffic expert’s December 2026 warning that parts of the Klang Valley could hit gridlock within five years, the KL–Klang BRT that was dropped in 2017 because it “overlaps” with LRT3, what the Hansard says and leaves out, and why trains still need buses. | [Caption](15-did-you-hear-about-the-gridlock/CAPTION.md) · [Review Doc](../docs/instagram/15-did-you-hear-about-the-gridlock.md) |
 
 ---
 
@@ -98,7 +98,7 @@ Every post finishes with the mandatory 3-slide closing sequence:
 
 [![They Said It “Overlaps” Contact Sheet](14-they-said-it-overlaps/contact-sheet.jpg)](14-they-said-it-overlaps/CAPTION.md)
 
-### 15 · Did You Hear About the Gridlock? (18 Slides (17 MP4/GIF))
+### 15 · Did You Hear About the Gridlock? (18 Slides (14 MP4/GIF))
 
 [![Did You Hear About the Gridlock? Contact Sheet](15-did-you-hear-about-the-gridlock/contact-sheet.jpg)](15-did-you-hear-about-the-gridlock/CAPTION.md)
 

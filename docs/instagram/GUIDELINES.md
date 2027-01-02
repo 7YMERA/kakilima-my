@@ -50,6 +50,9 @@ Every topic gets its **own dedicated post** (one post = one deep-dive topic), an
 
 Instagram carousels natively support **video slides (`.mp4`)** mixed with or replacing static images. Build posts as an **informative bundle of moving videos** (`1080 × 1350 px`, 4:5 portrait, 30 fps H.264 `yuv420p`) while keeping **preview `.gif`s** (`400 × 500 px`, 10 fps palette-optimized) embedded inside `docs/instagram/*.md` so humans and reviewers see motion right inside GitHub docs!
 
+### Only the visuals move
+The owner's rule from 2 January 2027: every word is there from the first frame and stays still. Cars, buses, trains, maps and the camera move behind it. No fade-ins, pops or highlighter sweeps on text. Use `_scene` in `tools/instagram/posts/group_6.py` for new slides. The full standard for every website is `personal/agent-skills/techniques/instagram-posts-guideline/SKILL.md` in `agent-skills-index`.
+
 ### Pacing Rule
 - **Not too fast, not too slow** — calm, legible, deliberate motion (`7–12.5 seconds` per looping slide, drone pan, or timelapse) so viewers can read the text while watching the 3D world move.
 

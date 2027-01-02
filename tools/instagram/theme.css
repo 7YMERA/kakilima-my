@@ -569,3 +569,13 @@ h1, h2, h3 {
 .slide[data-name="references"] .motion > div, .slide[data-name="visit-more"] .motion > div { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
 .motion > div:nth-child(1) { animation-delay: .3s !important; } .motion > div:nth-child(2) { animation-delay: .8s !important; } .motion > div:nth-child(3) { animation-delay: 1.3s !important; }
 .motion > div:nth-child(4) { animation-delay: 1.8s !important; } .motion > div:nth-child(5) { animation-delay: 2.3s !important; } .motion > div:nth-child(6) { animation-delay: 2.8s !important; }
+
+/* A moving scene that runs behind the cards. The words in it never move. */
+.scene { position: relative; flex: 1; min-height: 0; margin: 4px -56px -26px; padding: 26px 56px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; overflow: hidden; }
+.scene > img.footage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.scene > *:not(.footage) { position: relative; }
+.scene > .year-pill { position: absolute; top: 20px; left: 56px; }
+mark.hl { white-space: nowrap; background: var(--lane-moto); border-radius: 6px; padding: 0 .12em; color: #14191f; }
+.brt-stops li.shared::after { background: var(--lane-moto); }
+.brt-stops .runner { position: absolute; left: 1px; top: 0; z-index: 3; width: 20px; height: 44px; border-radius: 6px; background: #f08a1c; border: 3px solid #14191f; animation: runner 10s linear var(--d, 0s) 3 both; }
+@keyframes runner { from { top: -44px; } to { top: 100%; } }

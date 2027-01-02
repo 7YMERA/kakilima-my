@@ -284,6 +284,19 @@ def _render_mrt_vs_cars_clip(w: int, h: int, dur: float, out_clip: Path) -> None
         raise RuntimeError(f"mrt_vs_cars ffmpeg exited with {ret}")
 
 
+def _cards_on_top(slide_el, r: dict, overlay_png: Path, tmp_dir: Path) -> None:
+    """Put the cards of a .scene back over the hole, so the footage runs behind words that stay still."""
+    css = "html,body,.slide{background:transparent!important}.footage{visibility:hidden!important}"
+    tag = slide_el.evaluate_handle("(el, css) => { const t = document.createElement('style'); t.textContent = css; document.head.append(t); return t; }", css)
+    shot = tmp_dir / "cards.png"
+    slide_el.screenshot(path=str(shot), type="png", omit_background=True)
+    tag.evaluate("(t) => t.remove()")
+    box = (r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])
+    overlay = Image.open(overlay_png).convert("RGBA")
+    overlay.alpha_composite(Image.open(shot).convert("RGBA").crop(box), box[:2])
+    overlay.save(overlay_png, "PNG")
+
+
 def _render_live(slide_el, dur: float, tmp_dir: Path, out_mp4: Path) -> None:
     """Film the slide's own CSS animations one frame at a time. Frames after the last movement are repeated, not shot."""
     seek = """(el, ms) => { const all = el.getAnimations({ subtree: true });
@@ -338,6 +351,8 @@ def render_slide_video(
             raise RuntimeError(f"Missing video slot selector(s) {selectors} on {slide_png.name}")
 
         build_overlay_png(slide_el, slide_png, rects, overlay_png, tmp_dir)
+        if mode == "clip" and video_spec.get("behind"):
+            _cards_on_top(slide_el, rects[0], overlay_png, tmp_dir)
 
         if mode == "clip":
             src = repo_root / video_spec["src"]

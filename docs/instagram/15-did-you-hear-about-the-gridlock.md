@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Post ID** | `15-did-you-hear-about-the-gridlock` |
-| **Slides** | 18 (`1080 × 1350 px` PNG · 17 animated MP4 + preview GIF) |
+| **Slides** | 18 (`1080 × 1350 px` PNG · 14 animated MP4 + preview GIF) |
 | **Topic** | Klang Valley gridlock |
 | **Closing Visit Page** | `Bring Back the BRT` (`https://kakilima-my.vercel.app/bring-back-brt`) |
 | **Generator source** | [`tools/instagram/posts/group_6.py`](../../tools/instagram/posts/group_6.py) |
@@ -59,15 +59,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `The Warning` · Pill: `28 Dec 2026` · Theme: `t-asphalt`
 - **Static PNG:** [02-three-km-two-hours.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/02-three-km-two-hours.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/02-three-km-two-hours.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/02-three-km-two-hours.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/02-three-km-two-hours.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/02-three-km-two-hours.gif)
 
 ![Animated preview of 02-three-km-two-hours](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/02-three-km-two-hours.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** 3 km could take up to two hours at peak time, a traffic expert told Bernama. Walking 3 km takes about 45 minutes.
+- **3D / visual assets:** `tools/asia-jaya/clips/one-more-lane.jpg`
+- **Alt text:** 3 km could take up to two hours at peak time, a traffic expert told Bernama. Walking 3 km takes about 45 minutes. Behind it, cars crawl along a 3D highway.
 
 **On-slide text:**
 > A traffic expert’s example of how bad it could get
+> My own 3D model
 > 3 km by car, at peak time
 > Up to 2 hours
 > 3 km on foot
@@ -78,15 +79,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `What It Means` · Pill: `“Functional gridlock”` · Theme: `t-yellow`
 - **Static PNG:** [03-functional-gridlock.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/03-functional-gridlock.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/03-functional-gridlock.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/03-functional-gridlock.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/03-functional-gridlock.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/03-functional-gridlock.gif)
 
 ![Animated preview of 03-functional-gridlock](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/03-functional-gridlock.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** What functional gridlock means: cars barely move, you can’t tell when you’ll arrive, and one jam spreads to the next area. It could happen in several areas if nothing changes.
+- **3D / visual assets:** `tools/asia-jaya/clips/federal-highway.jpg`
+- **Alt text:** What functional gridlock means: cars barely move, you can’t tell when you’ll arrive, and one jam spreads to the next area. It could happen in several areas if nothing changes. Behind it, a 3D highway full of slow cars.
 
 **On-slide text:**
 > He calls it “functional gridlock”
+> My own 3D model
 > Cars barely move
 > Not everywhere, all day. In certain places, at certain times.
 > You can’t plan around it
@@ -99,15 +101,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `So Take The Train?` · Pill: `Same expert` · Theme: `t-asphalt`
 - **Static PNG:** [04-he-drives-too.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/04-he-drives-too.png)
-- **Motion video (`live`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/04-he-drives-too.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/04-he-drives-too.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/04-he-drives-too.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/04-he-drives-too.gif)
 
 ![Animated preview of 04-he-drives-too](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/04-he-drives-too.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** The same expert drives to work. He told Bernama: after I get off the train, there’s no bus to the office. Public transport would take him nearly three hours, with about RM8 a day for parking and nearly RM10 for e-hailing.
+- **3D / visual assets:** `tools/asia-jaya/clips/train.jpg`
+- **Alt text:** The same expert drives to work. He told Bernama: after I get off the train, there’s no bus to the office. Public transport would take him nearly three hours, with about RM8 a day for parking and nearly RM10 for e-hailing. Behind it, trains pass above a jammed highway.
 
 **On-slide text:**
 > So take the train, right? He drives too.
+> My own 3D model
 > “After I get off the train, there’s no bus to the office.”
 > Prof Dr Law Teik Hua, to Bernama
 > ~3 hours
@@ -121,12 +124,8 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `Door To Door` · Pill: `Why buses matter` · Theme: `t-blue`
 - **Static PNG:** [05-you-dont-live-at-a-station.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/05-you-dont-live-at-a-station.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/05-you-dont-live-at-a-station.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/05-you-dont-live-at-a-station.gif)
-
-![Animated preview of 05-you-dont-live-at-a-station](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/05-you-dont-live-at-a-station.gif)
-
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** A trip from home to work: home, bus, train, bus, work. The two bus steps appear last, in yellow.
+- **Alt text:** A trip from home to work: home, bus, train, bus, work. The two bus steps are yellow.
 
 **On-slide text:**
 > A train stops at stations. You don’t live at one.
@@ -144,12 +143,12 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `Did You Know?` · Pill: `KL–Klang BRT` · Theme: `t-yellow`
 - **Static PNG:** [06-there-was-a-plan.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/06-there-was-a-plan.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/06-there-was-a-plan.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/06-there-was-a-plan.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/06-there-was-a-plan.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/06-there-was-a-plan.gif)
 
 ![Animated preview of 06-there-was-a-plan](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/06-there-was-a-plan.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** There was a plan for a bus lane from Klang to Pasar Seni: 34 km, 25 stations, 40 minutes instead of 70.
+- **3D / visual assets:** `tools/asia-jaya/clips/map-plan.jpg`
+- **Alt text:** There was a plan for a bus lane from Klang to Pasar Seni: 34 km, 25 stations, 40 minutes instead of 70. Behind it, a simplified map with buses running from Klang to Pasar Seni.
 
 **On-slide text:**
 > There was a plan. Klang to Pasar Seni, by bus.
@@ -181,12 +180,12 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `Parliament, 28 Nov 2017` · Pill: `From the Hansard` · Theme: `t-asphalt`
 - **Static PNG:** [08-dropped.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/08-dropped.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/08-dropped.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/08-dropped.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/08-dropped.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/08-dropped.gif)
 
 ![Animated preview of 08-dropped](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/08-dropped.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Hansard quote: “cadangan projek BRT ini akan bertindih dengan cadangan projek LRT 3.” In English: this proposed BRT will overlap with the proposed LRT3.
+- **3D / visual assets:** `tools/asia-jaya/clips/map-both.jpg`
+- **Alt text:** Hansard quote: “cadangan projek BRT ini akan bertindih dengan cadangan projek LRT 3.” In English: this proposed BRT will overlap with the proposed LRT3. Behind it, a simplified map of the bus lane and LRT3.
 
 **On-slide text:**
 > Then in 2017 they dropped it, because it “overlaps”
@@ -204,7 +203,7 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 ![Animated preview of 09-four-of-23](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/09-four-of-23.gif)
 
 - **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** The cancelled BRT’s 23 traced stops appear one by one. Four turn yellow because LRT3 shares them: Stadium Shah Alam, SIRIM, UiTM and Klang.
+- **Alt text:** The cancelled BRT’s 23 traced stops are listed in three columns while small buses run down the line. Four are yellow because LRT3 shares them: Stadium Shah Alam, SIRIM, UiTM and Klang.
 
 **On-slide text:**
 > It “overlaps” at 4 of 23 stops
@@ -240,15 +239,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `I Read The Whole Answer` · Pill: `From the Hansard` · Theme: `t-asphalt`
 - **Static PNG:** [10-zero-times.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/10-zero-times.png)
-- **Motion video (`live`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/10-zero-times.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/10-zero-times.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/10-zero-times.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/10-zero-times.gif)
 
 ![Animated preview of 10-zero-times](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/10-zero-times.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Words in the minister’s answer. MRT: 4. LRT: 4. Stesen, station: 0. Rumah, home: 0. Jalan kaki, walking: 0.
+- **3D / visual assets:** `tools/asia-jaya/clips/stop.jpg`
+- **Alt text:** Words in the minister’s answer. MRT: 4. LRT: 4. Stesen, station: 0. Rumah, home: 0. Jalan kaki, walking: 0. Behind it, people wait at a 3D copy of the planned bus stop.
 
 **On-slide text:**
 > I counted the words in the minister’s answer
+> My 3D copy of the government’s picture
 > MRT 4
 > LRT 4
 > Stesen station 0
@@ -261,15 +261,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `The Other Reason` · Pill: `From the Hansard` · Theme: `t-asphalt`
 - **Static PNG:** [11-the-trend.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/11-the-trend.png)
-- **Motion video (`live`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/11-the-trend.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/11-the-trend.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/11-the-trend.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/11-the-trend.gif)
 
 ![Animated preview of 11-the-trend](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/11-the-trend.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Two Hansard quotes. “Trendnya lebih kepada menuju MRT”: the trend is more towards the MRT. And “tidak bermakna cadangan projek BRT Kuala Lumpur-Klang tidak memberi manfaat”: this doesn’t mean the BRT has no benefit.
+- **3D / visual assets:** `tools/asia-jaya/clips/trainjam.jpg`
+- **Alt text:** Two Hansard quotes. “Trendnya lebih kepada menuju MRT”: the trend is more towards the MRT. And “tidak bermakna cadangan projek BRT Kuala Lumpur-Klang tidak memberi manfaat”: this doesn’t mean the BRT has no benefit. Behind it, trains and buses pass a jam in 3D.
 
 **On-slide text:**
 > They picked trains because of the “trend”
+> My concept, not an official plan
 > “trendnya lebih kepada menuju MRT.”
 > “The trend is more towards the MRT.”
 > Hansard, page 7
@@ -281,15 +282,16 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `To Be Fair` · Pill: `The Other Side` · Theme: `t-green`
 - **Static PNG:** [12-to-be-fair.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/12-to-be-fair.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/12-to-be-fair.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/12-to-be-fair.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/12-to-be-fair.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/12-to-be-fair.gif)
 
 ![Animated preview of 12-to-be-fair](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/12-to-be-fair.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
-- **Alt text:** Three fair points: the government said LRT3 would have the bigger impact; LRT3 is open and reaches other neighbourhoods; and a bus lane takes a lane from cars.
+- **3D / visual assets:** `tools/asia-jaya/clips/trainwide.jpg`
+- **Alt text:** Three fair points: the government said LRT3 would have the bigger impact; LRT3 is open and reaches other neighbourhoods; and a bus lane takes a lane from cars. Behind it, a train, buses and a jam side by side in 3D.
 
 **On-slide text:**
 > To be fair to them
+> My concept, not an official plan
 > They wanted the bigger impact
 > They looked at how many people each line would cover, and said LRT3 would do more.
 > LRT3 is open, and I’m glad
@@ -333,10 +335,6 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `Your Turn` · Pill: `Tell me below` · Theme: `t-blue`
 - **Static PNG:** [15-your-turn.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/15-your-turn.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/15-your-turn.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/15-your-turn.gif)
-
-![Animated preview of 15-your-turn](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/15-your-turn.gif)
-
 - **3D / visual assets:** _Typography / vector SVG only_
 - **Alt text:** How do you get from home to your station? A: I walk. B: bus. C: I drive and park. D: e-hailing. E: I gave up and drive the whole way.
 
@@ -353,11 +351,11 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 
 - **Header:** `References & Sources` · Pill: `Gridlock & BRT` · Theme: `t-asphalt`
 - **Static PNG:** [references.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/references.png)
-- **Motion video (`live`, ~9.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/references.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/references.gif)
+- **Motion video (`clip`, ~10.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/references.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/references.gif)
 
 ![Animated preview of references](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/references.gif)
 
-- **3D / visual assets:** _Typography / vector SVG only_
+- **3D / visual assets:** `tools/asia-jaya/clips/map-both.jpg`
 - **Alt text:** Reference page with individually boxed sources (yellow title on top, details below) listing all primary studies, government figures, and news articles cited in this Gridlock & BRT post.
 
 **On-slide text:**
@@ -376,16 +374,12 @@ If edits are needed, update tools/instagram/posts/group_6.py and re-run `python3
 > Rapid Bus names four roads for bus lanes. Three got dates. I found none for the Federal Highway as of 2 January 2027, which doesn’t mean it was dropped.
 > The Star, 28 June 2026
 > LRT3 opens as the Shah Alam Line.
-> Every link is in the caption file on GitHub, and the BRT ones are on kakilima-my.vercel.app/bring-back-brt. The 3D scenes are my own models, not an official plan.
+> Every link is in the caption file on GitHub, and the BRT ones are on kakilima-my.vercel.app/bring-back-brt. The 3D scenes are my own models, not an official plan. Map: simplified, rail lines © OpenStreetMap contributors.
 
 ### Slide 17/18 — `visit-more`
 
 - **Header:** `KakiLima` · Pill: `Visit For More` · Theme: `t-blue`
 - **Static PNG:** [visit-more.png](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/slides/visit-more.png)
-- **Motion video (`live`, ~7.0s):** [Download `1080×1350` MP4](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/videos/visit-more.mp4) · [GIF file](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/visit-more.gif)
-
-![Animated preview of visit-more](../../instagram-post-stories/15-did-you-hear-about-the-gridlock/gifs/visit-more.gif)
-
 - **3D / visual assets:** `public/img/brt/asia-jaya.webp`, `public/img/brt/bridge.webp`
 - **Alt text:** Closing CTA slide in KakiLima's highway-blue and yellow site theme reading 'Visit Bring Back the BRT at kakilima-my.vercel.app/bring-back-brt for more' with 3D previews.
 

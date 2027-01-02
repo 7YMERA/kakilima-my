@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:O;src:url(/node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2);font-weight:100 900}
+body{margin:0;width:1080px;height:1000px;overflow:hidden;background:#f4efe2}svg{display:block}
+text{font:800 32px O;fill:#14191f;paint-order:stroke;stroke:#f4efe2;stroke-width:9px;stroke-linejoin:round}
+.s{font-size:19px;font-weight:600}</style>
+<svg viewBox="0 0 1080 1000" width="1080" height="1000"><g id="rail" fill="none" stroke="#d3c9b2" stroke-width="5" stroke-linejoin="round"></g><g id="lrt" fill="none" stroke-linejoin="round"></g><path id="road" fill="none" stroke="#14191f" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path id="lane" fill="none" stroke="#0b55c4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g id="go"></g><g id="text"></g></svg>
+<script type="module">
+// The KL–Klang BRT and LRT3 on a map. Rail lines are real (OpenStreetMap). The bus lane is a smooth line through the stops, so the map says it's simplified.
+const q = new URLSearchParams(location.search), both = q.get('v') === 'both', N = 'http://www.w3.org/2000/svg', $ = (i) => document.getElementById(i);
+const D = await (await fetch('rail.json')).json(), K = 3430, TOP = +q.get('top') || 3.203, pt = (p) => [(p[1] - 101.411) * K, (TOP - p[0]) * K];
+const el = (n, a, to, t) => { const e = document.createElementNS(N, n); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; to.append(e); return e; };
+const line = (g) => 'M' + g.map((p) => pt(p).map((v) => v.toFixed(1)).join(' ')).join('L');
+const STOPS = [[3.142439, 101.69531], [3.132852, 101.687817], [3.127588, 101.679062], [3.1186, 101.6765], [3.1146, 101.6616], [3.1041, 101.6452], [3.1043, 101.6377], [3.0834, 101.6114], [3.0847, 101.5881], [3.0761, 101.5598], [3.0797, 101.5489], [3.0735, 101.5235], [3.0722, 101.5105], [3.0625, 101.5011], [3.0672, 101.4867], [3.062, 101.4508]];
+const P = STOPS.map(pt); let d = `M${P[0]}`; for (let i = 0; i < P.length - 1; i++) { const a = P[i - 1] || P[i], b = P[i], c = P[i + 1], e = P[i + 2] || c; d += `C${b.map((v, j) => v + (c[j] - a[j]) / 6)} ${c.map((v, j) => v - (e[j] - b[j]) / 6)} ${c}`; }
+$('road').setAttribute('d', d); $('lane').setAttribute('d', d);
+const trains = [], train = (p, c, every, v, w) => { const n = p.getTotalLength(); const t = el('path', { d: p.getAttribute('d'), stroke: c, 'stroke-width': w, fill: 'none', 'stroke-dasharray': `26 ${every - 26}`, 'stroke-linejoin': 'round' }, $('go')); trains.push([t, v, every]); };
+for (const g of D.others) { const p = el('path', { d: line(g) }, $('rail')); if (p.getTotalLength() > 260) train(p, '#7d7768', 210, 20, 8); }
+if (both) { const p = el('path', { d: line(D.lrt3[0]), stroke: '#e2231a', 'stroke-width': 11 }, $('lrt')); p.setAttribute('stroke', '#11875f'); train(p, '#fff', 190, 34, 7); train(p, '#14191f', 1e5, 0, 0); }
+const R = $('road'), len = R.getTotalLength(), things = []; const COL = ['#fff', '#c9ccd0', '#d92332', '#8b98a3', '#fff'];
+for (const side of [-1, 1]) { for (let i = 0; i * 15 < len; i++) things.push({ e: el('rect', { x: -4, y: -2.2, width: 8, height: 4.4, rx: 1.4, fill: COL[(i * 7 + (side > 0 ? 2 : 0)) % 5] }, $('go')), at: i * 15 + (i * 37 % 7), v: 4, side, off: 7.6 }); }
+for (const side of [-1, 1]) for (let i = 0; i * 165 < len; i++) things.push({ e: el('rect', { x: -15, y: -5.5, width: 30, height: 11, rx: 3.5, fill: '#ffc02e', stroke: '#14191f', 'stroke-width': 2 }, $('go')), at: i * 165 + (side > 0 ? 80 : 0), v: 46, side, off: 2.4 });
+const label = (x, y, t, a = 'start', c = '') => el('text', { x, y, 'text-anchor': a, class: c }, $('text'), t);
+const dot = (p) => el('circle', { cx: p[0], cy: p[1], r: 12, fill: '#fff', stroke: '#14191f', 'stroke-width': 6 }, $('text'));
+const A = P[0], Z = P[P.length - 1]; dot(A); dot(Z); label(A[0] - 6, A[1] - 30, 'Pasar Seni', 'middle'); label(Z[0] + 4, Z[1] - 30, 'Klang', 'middle');
+const sa = P[+q.get('sa') || 10]; label(sa[0], sa[1] - 36, 'Shah Alam', 'middle');
+if (both) { const t = label(598, 307, 'LRT3', 'end'); t.style.fill = '#0d6a4b'; const b = label(pt([3.085, 101.66])[0], pt([3.083, 101.64])[1] + 20, 'The bus lane', 'middle'); b.style.fill = '#0b55c4'; }
+label(20, 32, 'Simplified map. Rail lines © OpenStreetMap contributors', 'start', 's');
+window.at = (t) => { for (const [e, v, n] of trains) e.setAttribute('stroke-dashoffset', -((v * t) % n)); for (const o of things) { const u = (o.at + o.v * t) % len, s = o.side > 0 ? u : len - u, p = R.getPointAtLength(s), r = R.getPointAtLength(Math.min(len, s + 2)), l = R.getPointAtLength(Math.max(0, s - 2)), a = Math.atan2(r.y - l.y, r.x - l.x); o.e.setAttribute('transform', `translate(${p.x - Math.sin(a) * o.off * o.side} ${p.y + Math.cos(a) * o.off * o.side}) rotate(${a * 57.2958})`); } };
+await document.fonts.load('800 50px O'); at(0); document.body.dataset.ready = '1';
+</script>

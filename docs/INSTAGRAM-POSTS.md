@@ -1,6 +1,6 @@
 # KakiLima — Instagram Posts Documentation & Agent Review Hub
 
-All **16 Instagram video-bundle & carousel posts (157 slides total, 57 animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
+All **16 Instagram video-bundle & carousel posts (157 slides total, 54 animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
 
 - **Standalone Full-Bleed KakiLima Promotional End-Card (`1080 × 1350`):** [`instagram-post-stories/kakilima-promo-card.png`](../instagram-post-stories/kakilima-promo-card.png)
 
@@ -38,7 +38,7 @@ All **16 Instagram video-bundle & carousel posts (157 slides total, 57 animated 
 | 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](instagram/12-tolls-mlff-and-governance.md)** | 9 slides (1 MP4/GIF) | Tolls & Governance | [MP4s, GIFs & PNGs](../instagram-post-stories/12-tolls-mlff-and-governance/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
 | 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](instagram/13-ecrl-local-trains-recycling-and-cost.md)** | 9 slides (3 MP4/GIF) | Economy & Big Ideas | [MP4s, GIFs & PNGs](../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
 | 14 | **[They Said It “Overlaps”](instagram/14-they-said-it-overlaps.md)** | 11 slides (10 MP4/GIF) | KL–Klang BRT | [MP4s, GIFs & PNGs](../instagram-post-stories/14-they-said-it-overlaps/) · [`tools/instagram/posts/group_5.py`](../tools/instagram/posts/group_5.py) |
-| 15 | **[Did You Hear About the Gridlock?](instagram/15-did-you-hear-about-the-gridlock.md)** | 18 slides (17 MP4/GIF) | Klang Valley gridlock | [MP4s, GIFs & PNGs](../instagram-post-stories/15-did-you-hear-about-the-gridlock/) · [`tools/instagram/posts/group_6.py`](../tools/instagram/posts/group_6.py) |
+| 15 | **[Did You Hear About the Gridlock?](instagram/15-did-you-hear-about-the-gridlock.md)** | 18 slides (14 MP4/GIF) | Klang Valley gridlock | [MP4s, GIFs & PNGs](../instagram-post-stories/15-did-you-hear-about-the-gridlock/) · [`tools/instagram/posts/group_6.py`](../tools/instagram/posts/group_6.py) |
 
 ---
 

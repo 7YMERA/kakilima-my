@@ -251,5 +251,5 @@ async function build() {
   move(0); for (const k of Object.keys(sets)) place(k);
   size(); document.querySelector(`[name=plan][value=${plan}]`).checked = true; swap(plan, true); sound.mood({ band: .5, jam: .4, day: .4, night: 0 }); requestAnimationFrame(frame); document.body.dataset.ready = '1';
 }
-window.ASIAJAYA = { look, swap, draw, cam, ctl, set clock(v) { clock = v; } };
+window.ASIAJAYA = { look, swap, draw, cam, ctl, scene, THREE, set clock(v) { clock = v; } };
 build().catch((e) => { console.error(e); $('text').textContent = 'The model didn’t load. Please refresh the page to try again.'; });
