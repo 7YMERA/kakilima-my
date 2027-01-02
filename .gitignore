@@ -10,3 +10,6 @@ next-env.d.ts
 .DS_Store
 *.blend1
 __pycache__/
+
+# Filmed by tools/asia-jaya/film.cjs
+tools/asia-jaya/clips/*.mp4

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build & render all 14 KakiLima topic Instagram carousel posts:
+"""Build & render all 15 KakiLima topic Instagram carousel posts:
   - 1080x1350 PNG slides (with 0px overflow & 0 broken image checks)
   - 1080x1350 30fps H.264 MP4 video slides (for Instagram upload)
   - 400x500 10fps palette-optimized GIF previews (for GitHub Markdown docs)
@@ -28,9 +28,10 @@ from posts.group_2 import POSTS_2
 from posts.group_3 import POSTS_3
 from posts.group_4 import POSTS_4
 from posts.group_5 import POSTS_5
+from posts.group_6 import POSTS_6
 from video_engine import render_slide_video
 
-ALL_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4 + POSTS_5
+ALL_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4 + POSTS_5 + POSTS_6
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -247,11 +248,11 @@ Every post finishes with the mandatory 3-slide closing sequence:
 
 ## Regenerating Slides, Videos, GIFs & Docs
 
-Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_5.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
+Edit any post in [`tools/instagram/posts/`](../tools/instagram/posts/) (`group_1.py`–`group_6.py`) or Post 00 in [`tools/instagram/slides.html`](../tools/instagram/slides.html), then run:
 
 ```bash
 python3 tools/instagram/render.py        # Rebuild Post 00 (20-slide overview + hero video/GIF)
-python3 tools/instagram/build_series.py  # Rebuild Posts 01–14 (PNGs + MP4s + GIFs)
+python3 tools/instagram/build_series.py  # Rebuild Posts 01–15 (PNGs + MP4s + GIFs)
 python3 tools/instagram/build_docs.py    # Sync docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
 ```
 """

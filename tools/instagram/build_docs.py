@@ -29,8 +29,9 @@ from posts.group_2 import POSTS_2
 from posts.group_3 import POSTS_3
 from posts.group_4 import POSTS_4
 from posts.group_5 import POSTS_5
+from posts.group_6 import POSTS_6
 
-ALL_TOPIC_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4 + POSTS_5
+ALL_TOPIC_POSTS = POSTS_1 + POSTS_2 + POSTS_3 + POSTS_4 + POSTS_5 + POSTS_6
 
 GENERATOR_FILE = {
     "00-full-manifesto-20-slides": "tools/instagram/slides.html",
@@ -39,6 +40,7 @@ GENERATOR_FILE = {
     **{p["slug"]: "tools/instagram/posts/group_3.py" for p in POSTS_3},
     **{p["slug"]: "tools/instagram/posts/group_4.py" for p in POSTS_4},
     **{p["slug"]: "tools/instagram/posts/group_5.py" for p in POSTS_5},
+    **{p["slug"]: "tools/instagram/posts/group_6.py" for p in POSTS_6},
 }
 
 
@@ -352,11 +354,11 @@ Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic
 - **Single-topic fact check:** *"Read `docs/instagram/GUIDELINES.md` and `docs/instagram/11-nuclear-and-clean-energy.md`, and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
 - **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, 3-slide closing sequence, and factual accuracy against `app/` and `content/`."*
 - **Editing & re-rendering:**
-  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), `group_5.py` (Post 14), or `tools/instagram/slides.html` (Post 00).
+  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), `group_5.py` (Post 14), `group_6.py` (Post 15), or `tools/instagram/slides.html` (Post 00).
   2. Re-render PNGs (`0px` overflow verified), `1080 × 1350` MP4 videos, `400 × 500` preview GIFs, and Markdown docs:
      ```bash
      python3 tools/instagram/render.py        # Rebuilds Post 00 (22-slide overview + hero MP4/GIF)
-     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–14 (PNGs + MP4s + GIFs)
+     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–15 (PNGs + MP4s + GIFs)
      python3 tools/instagram/build_docs.py    # Syncs docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
      ```
 

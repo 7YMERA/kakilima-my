@@ -1,6 +1,6 @@
 # KakiLima — Instagram Posts Documentation & Agent Review Hub
 
-All **15 Instagram video-bundle & carousel posts (139 slides total, 40 animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
+All **16 Instagram video-bundle & carousel posts (157 slides total, 57 animated `1080 × 1350` MP4s + embedded GitHub preview GIFs)** documented in plain Markdown by topic so both humans and other AI agents can watch the animations inline, read every slide word-for-word, verify facts against website sources, check privacy rules, and request edits cleanly.
 
 - **Standalone Full-Bleed KakiLima Promotional End-Card (`1080 × 1350`):** [`instagram-post-stories/kakilima-promo-card.png`](../instagram-post-stories/kakilima-promo-card.png)
 
@@ -38,6 +38,7 @@ All **15 Instagram video-bundle & carousel posts (139 slides total, 40 animated 
 | 12 | **[Barrier-Free Tolls (MLFF) & Fixing Who’s Actually in Charge](instagram/12-tolls-mlff-and-governance.md)** | 9 slides (1 MP4/GIF) | Tolls & Governance | [MP4s, GIFs & PNGs](../instagram-post-stories/12-tolls-mlff-and-governance/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
 | 13 | **[40,000 ECRL Tickets, Made-in-Malaysia Trains & What Doing Nothing Costs](instagram/13-ecrl-local-trains-recycling-and-cost.md)** | 9 slides (3 MP4/GIF) | Economy & Big Ideas | [MP4s, GIFs & PNGs](../instagram-post-stories/13-ecrl-local-trains-recycling-and-cost/) · [`tools/instagram/posts/group_4.py`](../tools/instagram/posts/group_4.py) |
 | 14 | **[They Said It “Overlaps”](instagram/14-they-said-it-overlaps.md)** | 11 slides (10 MP4/GIF) | KL–Klang BRT | [MP4s, GIFs & PNGs](../instagram-post-stories/14-they-said-it-overlaps/) · [`tools/instagram/posts/group_5.py`](../tools/instagram/posts/group_5.py) |
+| 15 | **[Did You Hear About the Gridlock?](instagram/15-did-you-hear-about-the-gridlock.md)** | 18 slides (17 MP4/GIF) | Klang Valley gridlock | [MP4s, GIFs & PNGs](../instagram-post-stories/15-did-you-hear-about-the-gridlock/) · [`tools/instagram/posts/group_6.py`](../tools/instagram/posts/group_6.py) |
 
 ---
 
@@ -48,11 +49,11 @@ Point any agent (Claude, Codex, Gemini, etc.) at the guidelines + a single topic
 - **Single-topic fact check:** *"Read `docs/instagram/GUIDELINES.md` and `docs/instagram/11-nuclear-and-clean-energy.md`, and verify every figure, date, and source against `content/ideas.ts` and `content/crash-course.ts`."*
 - **Full-series copy & privacy audit:** *"Read `docs/instagram/OWNER-PROMPTS-VERBATIM.md`, `AGENTS.md`, and all files in `docs/instagram/`, and check tone, privacy, 3-slide closing sequence, and factual accuracy against `app/` and `content/`."*
 - **Editing & re-rendering:**
-  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), `group_5.py` (Post 14), or `tools/instagram/slides.html` (Post 00).
+  1. Edit the post in `tools/instagram/posts/group_1.py` (Posts 01–04), `group_2.py` (Posts 05–07), `group_3.py` (Posts 08–10), `group_4.py` (Posts 11–13), `group_5.py` (Post 14), `group_6.py` (Post 15), or `tools/instagram/slides.html` (Post 00).
   2. Re-render PNGs (`0px` overflow verified), `1080 × 1350` MP4 videos, `400 × 500` preview GIFs, and Markdown docs:
      ```bash
      python3 tools/instagram/render.py        # Rebuilds Post 00 (22-slide overview + hero MP4/GIF)
-     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–14 (PNGs + MP4s + GIFs)
+     python3 tools/instagram/build_series.py  # Rebuilds Posts 01–15 (PNGs + MP4s + GIFs)
      python3 tools/instagram/build_docs.py    # Syncs docs/INSTAGRAM-POSTS.md & docs/instagram/*.md
      ```
 
